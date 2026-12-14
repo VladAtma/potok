@@ -2,8 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="text-size-adjust" content="100%">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>流 · Поток — Свиток дня</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#a63a2b">
@@ -11,411 +10,879 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Поток">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}</script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1a1208; --ink-soft:rgba(26,18,8,.78); --ink-faint:rgba(26,18,8,.28);
-  --seal:#a63a2b; --seal-soft:rgba(166,58,43,.14);
-  --good:#2d5a3f; --good-soft:rgba(45,90,63,.14);
+  --ink:#2e2417; --ink-soft:rgba(46,36,23,.55); --ink-faint:rgba(46,36,23,.18);
+  --seal:#a63a2b; --seal-soft:rgba(166,58,43,.12);
   --paper1:#efe3c6; --paper2:#e6d6b2; --paper3:#dcc99f;
   --wood1:#1c1512; --wood2:#0e0a08;
-  --fs-h:2.1rem; --fs-body:1.15rem; --fs-cap:.85rem;
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-brush: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', 'SimSun', serif;
-  --font-kai: 'Noto Serif SC', 'KaiTi', 'STKaiti', serif;
+  --fs-h:34px; --fs-body:18px; --fs-cap:13px;
+  --c-wood:#4a8c4a; --c-fire:#c8503a; --c-earth:#b08a3e; --c-metal:#8a8d96; --c-water:#3d6f9e;
 }
 body.dark{
-  --ink:#f0e6d0; --ink-soft:rgba(240,230,208,.82); --ink-faint:rgba(240,230,208,.28);
+  --ink:#e8dcc0; --ink-soft:rgba(232,220,192,.6); --ink-faint:rgba(232,220,192,.18);
   --paper1:#2a2118; --paper2:#241c12; --paper3:#1d160e;
-  --good:#7fb08a; --good-soft:rgba(127,176,138,.18);
 }
-body.size-small{--fs-h:1.7rem;--fs-body:1rem;--fs-cap:.78rem}
-body.size-medium{--fs-h:2.1rem;--fs-body:1.15rem;--fs-cap:.85rem}
-body.size-large{--fs-h:2.6rem;--fs-body:1.35rem;--fs-cap:1rem}
-body.size-xlarge{--fs-h:3rem;--fs-body:1.55rem;--fs-cap:1.1rem}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.size-small{--fs-h:26px;--fs-body:16px;--fs-cap:12px}
+body.size-medium{--fs-h:34px;--fs-body:18px;--fs-cap:13px}
+body.size-large{--fs-h:42px;--fs-body:22px;--fs-cap:15px}
+*{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
 body{
-  font-family:var(--font-serif);
+  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   background:radial-gradient(900px 500px at 50% -10%,rgba(120,90,50,.18),transparent 60%),radial-gradient(1200px 800px at 80% 110%,rgba(60,40,20,.25),transparent 60%),linear-gradient(180deg,var(--wood1),var(--wood2));
   color:var(--ink);font-size:var(--fs-body);line-height:1.65;padding:28px 12px 120px;transition:background .4s,color .4s;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
 }
-.brush{font-family:var(--font-brush);font-weight:400}
-.kai{font-family:var(--font-kai)}
+.brush{font-family:'Ma Shan Zheng','Noto Serif SC',serif}
+.kai{font-family:'Noto Serif SC','STKaiti','KaiTi',serif}
 .scroll-wrap{max-width:640px;margin:0 auto;position:relative}
 .roll{height:38px;border-radius:19px;position:relative;z-index:3;background:linear-gradient(180deg,#f6ecd2,#e3d0a8 30%,#c9b184 55%,#a8895a 78%,#7c6240);box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,255,255,.5),inset 0 -4px 6px rgba(0,0,0,.25)}
 .roll::before,.roll::after{content:"";position:absolute;top:50%;width:14px;height:26px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#5a4630,#241a10 70%)}
 .roll::before{left:-4px}.roll::after{right:-4px}.roll.bottom{margin-top:-6px}
 .paper{position:relative;margin:-8px 10px;min-height:60vh}
-.paper::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(700px 300px at 15% 8%,rgba(140,100,40,.10),transparent 60%),radial-gradient(600px 400px at 85% 90%,rgba(110,70,25,.12),transparent 55%),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px),linear-gradient(180deg,var(--paper1),var(--paper2) 45%,var(--paper3));box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.paper::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(700px 300px at 15% 8%,rgba(140,100,40,.10),transparent 60%),radial-gradient(600px 400px at 85% 90%,rgba(110,70,25,.12),transparent 55%),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px),linear-gradient(180deg,var(--paper1),var(--paper2) 45%,var(--paper3));filter:url(#rough);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .inner{position:relative;z-index:1;padding:34px 30px 40px}
-.seal{position:absolute;top:20px;right:20px;z-index:2;width:52px;height:52px;border:3px solid var(--seal);border-radius:6px;color:var(--seal);display:grid;place-items:center;font-size:26px;transform:rotate(-7deg);opacity:.88;background:var(--seal-soft)}
+.seal{position:absolute;top:20px;right:20px;z-index:2;width:52px;height:52px;border:3px solid var(--seal);border-radius:6px;color:var(--seal);display:grid;place-items:center;font-size:26px;transform:rotate(-7deg);opacity:.85;filter:url(#rough);background:var(--seal-soft)}
 .screen{display:none}.screen.active{display:block;animation:ink .5s ease}
-@keyframes ink{from{opacity:0}to{opacity:1}}
+@keyframes ink{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
 .top{margin-bottom:6px}
-.top .dow{font-size:var(--fs-cap);letter-spacing:4px;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.top .dow{font-size:var(--fs-cap);letter-spacing:4px;text-transform:uppercase;color:var(--ink-soft)}
 .top .pillar{font-size:var(--fs-h);font-weight:600;margin-top:4px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.top .pillar .cn{font-size:calc(var(--fs-h)*1.25)}
+.top .pillar .cn{font-size:calc(var(--fs-h) * 1.25)}
+.top .pillar .ru{font-weight:500}
 .top .pillar .en{font-size:var(--fs-body);color:var(--ink-soft);font-style:italic}
-.desc{margin-top:14px;font-size:var(--fs-body);color:var(--ink);opacity:.95}
-.desc b{color:var(--seal);font-weight:700}
-.desc .line{margin:6px 0}
-.role-tag{display:inline-block;margin:8px 0;padding:7px 14px;border-radius:2px;font-size:var(--fs-cap);letter-spacing:1px;font-weight:600}
-.role-tag.support{background:var(--good-soft);color:var(--good);border:1px solid var(--good)}
-.role-tag.drain{background:var(--seal-soft);color:var(--seal);border:1px solid var(--seal)}
-.advice-card,.advice-card-quote{margin:22px 0;padding:22px 24px;border:2px solid var(--seal);border-radius:4px;background:linear-gradient(135deg,rgba(166,58,43,.07),rgba(166,58,43,.02));position:relative;box-shadow:0 4px 14px rgba(166,58,43,.14)}
-.advice-card::before,.advice-card-quote::before{content:"";position:absolute;top:4px;left:4px;right:4px;bottom:4px;border:1px solid rgba(166,58,43,.28);border-radius:2px;pointer-events:none}
-.advice-label{font-size:var(--fs-cap);letter-spacing:3px;text-transform:uppercase;color:var(--seal);margin-bottom:10px;display:flex;align-items:center;gap:8px;font-weight:700}
-.advice-text{font-size:calc(var(--fs-body) * 1.25);font-weight:600;line-height:1.55;color:var(--ink);font-style:italic}
-.rational{margin-top:22px;padding:16px 18px;border-left:3px solid var(--ink-faint);background:rgba(255,255,255,.2);border-radius:0 4px 4px 0;font-size:var(--fs-body);color:var(--ink);line-height:1.7}
-body.dark .rational{background:rgba(0,0,0,.25)}
-.rational .r-title{font-size:var(--fs-cap);letter-spacing:2px;text-transform:uppercase;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:6px;font-weight:700}
-.rational p{margin:5px 0}.rational b{color:var(--seal);font-weight:700}
+.desc{margin-top:14px;font-size:calc(var(--fs-body) - 1px);color:var(--ink);opacity:.92}
+.desc b{color:var(--seal);font-weight:600}
+.desc .line{margin:5px 0}
+.rational-wrap{margin-top:26px;margin-bottom:26px}
+.rational-title{font-size:var(--fs-cap);letter-spacing:3px;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:5px 0 8px 0;transition:color 0.3s;border-bottom:1px dashed var(--ink-faint)}
+.rational-title:hover{color:var(--seal)}
+.rational-title .ico{font-size:16px}
+.rational-title .arrow{margin-left:auto;font-size:12px;transition:transform 0.4s}
+.rational-title.open .arrow{transform:rotate(180deg)}
+.rational-content{max-height:0;overflow:hidden;transition:max-height 0.4s ease-out,opacity 0.4s,padding 0.4s;opacity:0;padding:0 18px;border-left:2px solid var(--ink-faint);background:rgba(255,255,255,0.05);border-radius:0 4px 4px 0;font-size:calc(var(--fs-body) - 2px);color:var(--ink-soft);line-height:1.65}
+body.dark .rational-content{background:rgba(0,0,0,0.1)}
+.rational-content.open{max-height:800px;opacity:1;padding:16px 18px;margin-top:10px}
+.rational-content p{margin:6px 0}
+.rational-content b{color:var(--ink);font-weight:600}
+.calc-grid{display:flex;flex-direction:column;gap:15px;margin-bottom:20px}
+.calc-row{display:flex;gap:10px;flex-wrap:wrap}
+.calc-row>*{flex:1;min-width:120px}
+input[type="date"],input[type="time"],select{width:100%;padding:12px;border:1px solid var(--ink-faint);border-radius:2px;background:rgba(255,255,255,0.2);color:var(--ink);font-family:inherit;font-size:var(--fs-body)}
+body.dark input,body.dark select{background:rgba(0,0,0,0.2)}
+.pillars{display:flex;justify-content:space-between;gap:10px;margin-top:20px;margin-bottom:20px}
+.pillar-col{flex:1;text-align:center}
+.pillar-label{font-size:var(--fs-cap);text-transform:uppercase;opacity:0.7;margin-bottom:8px}
+.pillar-box{border:1px solid var(--ink-faint);border-radius:4px;padding:10px 5px;background:rgba(255,255,255,0.1);margin-bottom:8px}
+.pillar-hanzi{font-size:32px;font-family:'Noto Serif SC',serif;margin-bottom:4px}
+.pillar-ru{font-size:12px;opacity:0.8}
+.luck-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
+.luck-card{text-align:center;border:1px solid var(--ink-faint);border-radius:4px;padding:8px;background:rgba(255,255,255,0.1);font-size:12px}
+.luck-card .age{font-weight:bold;margin-bottom:4px;opacity:0.7}
+.luck-card .hanzi{font-size:18px;font-family:'Noto Serif SC',serif}
+.balance-bars{display:flex;flex-direction:column;gap:6px;margin-top:15px}
+.bal-row{display:flex;align-items:center;gap:8px;font-size:13px}
+.bal-label{width:60px;text-align:right;opacity:0.7}
+.bal-bar{flex:1;height:8px;background:rgba(255,255,255,0.2);border-radius:4px;overflow:hidden}
+.bal-fill{height:100%;border-radius:4px}
+.bal-val{width:40px;text-align:right;font-size:12px;opacity:0.7}
+.warn-msg{color:var(--seal);font-size:13px;text-align:center;margin-top:10px}
+.advice-card,.advice-card-quote{margin:22px 0;padding:22px 24px;border:2px solid var(--seal);border-radius:4px;background:linear-gradient(135deg,rgba(166,58,43,.06),rgba(166,58,43,.01));position:relative;box-shadow:0 4px 14px rgba(166,58,43,.12)}
+.advice-card::before,.advice-card-quote::before{content:"";position:absolute;top:4px;left:4px;right:4px;bottom:4px;border:1px solid rgba(166,58,43,.25);border-radius:2px;pointer-events:none}
+.advice-card .advice-label,.advice-card-quote .advice-label{font-size:var(--fs-cap);letter-spacing:3px;text-transform:uppercase;color:var(--seal);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.advice-card .advice-text,.advice-card-quote .advice-text{font-size:calc(var(--fs-body) + 4px);font-weight:500;line-height:1.55;color:var(--ink);font-style:italic}
 .divider{height:2px;margin:26px 0;position:relative;background:linear-gradient(90deg,transparent,var(--ink-faint) 12%,var(--ink-faint) 88%,transparent)}
 .divider::after{content:"❖";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper2);padding:0 10px;color:var(--ink-soft);font-size:12px}
-.label{font-size:var(--fs-cap);letter-spacing:3px;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700}
-.mode-badge{display:inline-block;padding:7px 16px;border:1.5px solid var(--seal);color:var(--seal);border-radius:2px;font-size:var(--fs-cap);letter-spacing:2px;text-transform:uppercase;background:var(--seal-soft);margin-bottom:8px;font-weight:700}
+.label{font-size:var(--fs-cap);letter-spacing:3px;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mode-badge{display:inline-block;padding:6px 16px;border:1.5px solid var(--seal);color:var(--seal);border-radius:2px;font-size:var(--fs-cap);letter-spacing:2px;text-transform:uppercase;background:var(--seal-soft);margin-bottom:8px}
 .ex-list{display:flex;flex-direction:column}
 .ex{padding:15px 6px;border-bottom:1px dashed var(--ink-faint);cursor:pointer;transition:background .2s,padding .2s}
-.ex:hover,.ex.sel{background:rgba(166,58,43,.08);padding-left:14px}
-.ex .t{font-weight:700;font-size:calc(var(--fs-body) * 1.05)}
-.ex .t .en{font-weight:400;font-style:italic;color:var(--ink-soft);font-size:.85em;margin-left:8px}
-.ex .d{color:var(--ink-soft);font-size:calc(var(--fs-body) * .9);margin-top:4px}
-.ex .m{font-size:var(--fs-cap);color:var(--ink-soft);letter-spacing:1px;margin-top:4px;font-weight:600}
-.dice{background:none;border:1.5px solid var(--ink);color:var(--ink);width:36px;height:36px;border-radius:4px;cursor:pointer;font-size:18px;transition:all .2s}
+.ex:hover,.ex.sel{background:rgba(166,58,43,.06);padding-left:14px}
+.ex .t{font-weight:600;font-size:calc(var(--fs-body) + 1px)}
+.ex .t .en{font-weight:400;font-style:italic;color:var(--ink-soft);font-size:.8em;margin-left:8px}
+.ex .d{color:var(--ink-soft);font-size:calc(var(--fs-body) - 2px);margin-top:3px}
+.ex .m{font-size:var(--fs-cap);color:var(--ink-soft);letter-spacing:1px;margin-top:4px}
+.dice{background:none;border:1.5px solid var(--ink);color:var(--ink);width:34px;height:34px;border-radius:4px;cursor:pointer;font-size:17px;transition:all .2s}
 .dice:hover{background:var(--ink);color:var(--paper1)}
-.btn-ink{width:100%;padding:15px;background:transparent;border:1.5px solid var(--ink);color:var(--ink);font-family:inherit;font-size:var(--fs-body);letter-spacing:2px;cursor:pointer;border-radius:2px;margin-top:14px;transition:all .2s;text-transform:uppercase;font-weight:600}
+.btn-ink{width:100%;padding:15px;background:transparent;border:1.5px solid var(--ink);color:var(--ink);font-family:inherit;font-size:var(--fs-body);letter-spacing:2px;cursor:pointer;border-radius:2px;margin-top:14px;transition:all .2s;text-transform:uppercase}
 .btn-ink:hover{background:var(--ink);color:var(--paper1)}
-.btn-seal{width:100%;padding:16px;background:var(--seal);border:none;color:#f6ecd2;font-family:inherit;font-size:var(--fs-body);letter-spacing:3px;cursor:pointer;border-radius:2px;margin-top:14px;box-shadow:0 3px 10px rgba(166,58,43,.4);transition:transform .1s;font-weight:600}
+.btn-seal{width:100%;padding:16px;background:var(--seal);border:none;color:#f6ecd2;font-family:inherit;font-size:var(--fs-body);letter-spacing:3px;cursor:pointer;border-radius:2px;margin-top:14px;box-shadow:0 3px 10px rgba(166,58,43,.4);transition:transform .1s}
 .btn-seal:active{transform:scale(.98)}
-.btn-danger{width:100%;padding:13px;background:none;border:1.5px solid var(--seal);color:var(--seal);font-family:inherit;font-size:var(--fs-cap);letter-spacing:2px;cursor:pointer;border-radius:2px;margin-top:10px;font-weight:600}
-textarea{width:100%;min-height:110px;padding:14px;border:1px solid var(--ink-faint);border-radius:2px;background:rgba(255,255,255,.3);color:var(--ink);font-family:inherit;font-size:var(--fs-body);resize:vertical}
-body.dark textarea{background:rgba(0,0,0,.3)}
+.btn-danger{width:100%;padding:13px;background:none;border:1.5px solid var(--seal);color:var(--seal);font-family:inherit;font-size:var(--fs-cap);letter-spacing:2px;cursor:pointer;border-radius:2px;margin-top:10px}
+textarea{width:100%;min-height:110px;padding:14px;border:1px solid var(--ink-faint);border-radius:2px;background:rgba(255,255,255,.25);color:var(--ink);font-family:inherit;font-size:var(--fs-body);resize:vertical}
+body.dark textarea{background:rgba(0,0,0,.25)}
 textarea:focus{outline:none;border-color:var(--seal)}
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 12px}
-.nav-in{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:420px;background:rgba(14,10,8,.96);border:1px solid rgba(232,220,192,.25);border-bottom:none;border-radius:14px 14px 0 0;padding:8px 0 10px;backdrop-filter:blur(8px);box-shadow:0 -4px 20px rgba(0,0,0,.4)}
-.nb{background:none;border:none;color:rgba(232,220,192,.9);cursor:pointer;font-size:24px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 8px;border-radius:8px;transition:all .2s;font-family:inherit}
+.nav-in{display:grid;grid-template-columns:repeat(4,1fr);gap:0;width:100%;max-width:420px;background:rgba(14,10,8,.95);border:1px solid rgba(232,220,192,.2);border-bottom:none;border-radius:14px 14px 0 0;padding:8px 0 10px;backdrop-filter:blur(8px);box-shadow:0 -4px 20px rgba(0,0,0,.4)}
+.nb{background:none;border:none;color:rgba(232,220,192,.85);cursor:pointer;font-size:24px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 8px;border-radius:8px;transition:all .2s;font-family:inherit}
 .nb .brush{font-size:26px;line-height:1}
-.nb span{font-size:12px;letter-spacing:1px;font-weight:600}
-.nb.active{color:#f6ecd2;background:rgba(166,58,43,.2)}
-.nb:hover:not(.active){color:#fff;background:rgba(232,220,192,.08)}
+.nb span{font-size:12px;letter-spacing:1px;font-weight:500}
+.nb.active{color:var(--seal);background:rgba(166,58,43,.15)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.cd{aspect-ratio:1;border:1px solid var(--ink-faint);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs-cap);cursor:pointer;background:rgba(255,255,255,.2)}
-body.dark .cd{background:rgba(0,0,0,.25)}
-.cd .n{font-weight:700;font-size:var(--fs-body)}
-.cd .p{font-family:var(--font-kai)}
-.cd.wood{background:rgba(90,140,70,.25)}.cd.fire{background:rgba(190,80,50,.2)}.cd.earth{background:rgba(150,115,60,.2)}.cd.metal{background:rgba(140,140,145,.25)}.cd.water{background:rgba(70,110,150,.2)}
+.cd{aspect-ratio:1;border:1px solid var(--ink-faint);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs-cap);cursor:pointer;background:rgba(255,255,255,.18)}
+body.dark .cd{background:rgba(0,0,0,.2)}
+.cd .n{font-weight:600;font-size:var(--fs-body)}
+.cd .p{font-family:'Noto Serif SC',serif}
+.cd.wood{background:rgba(90,140,70,.18)}.cd.fire{background:rgba(190,80,50,.16)}.cd.earth{background:rgba(150,115,60,.18)}.cd.metal{background:rgba(140,140,145,.16)}.cd.water{background:rgba(70,110,150,.16)}
 .cd.today{border:2px solid var(--seal)}
-input[type=text]{width:100%;padding:13px;border:1px solid var(--ink-faint);border-radius:2px;background:rgba(255,255,255,.3);color:var(--ink);font-family:inherit;font-size:var(--fs-body);margin-bottom:18px}
-body.dark input[type=text]{background:rgba(0,0,0,.3)}
+input[type=text]{width:100%;padding:13px;border:1px solid var(--ink-faint);border-radius:2px;background:rgba(255,255,255,.25);color:var(--ink);font-family:inherit;font-size:var(--fs-body);margin-bottom:18px}
+body.dark input[type=text]{background:rgba(0,0,0,.25)}
 .item{padding:16px 6px;border-bottom:1px dashed var(--ink-faint)}
-.item .term{font-weight:700;color:var(--seal);font-size:calc(var(--fs-body) * 1.05)}
+.item .term{font-weight:600;color:var(--seal);font-size:calc(var(--fs-body) + 1px)}
 .item .en2{color:var(--ink-soft);font-size:var(--fs-cap);margin-left:8px;font-style:italic}
 .item .def{margin-top:6px;line-height:1.7}
-.item .date{font-size:var(--fs-cap);color:var(--ink-soft);letter-spacing:1px;font-weight:600}
+.item .date{font-size:var(--fs-cap);color:var(--ink-soft);letter-spacing:1px}
 .grp{padding:20px 6px;border-bottom:1px dashed var(--ink-faint)}
-.grp h3{font-size:var(--fs-body);font-weight:700;letter-spacing:1px;margin-bottom:14px}
+.grp h3{font-size:var(--fs-body);font-weight:600;letter-spacing:1px;margin-bottom:14px}
 .sel{display:flex;gap:10px}
-.sel button{flex:1;padding:12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;cursor:pointer;border-radius:2px;font-weight:600}
+.sel button{flex:1;padding:12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;cursor:pointer;border-radius:2px}
 .sel button:hover{background:var(--ink);color:var(--paper1)}
-.sel .a1{font-size:14px}.sel .a2{font-size:19px}.sel .a3{font-size:24px}.sel .a4{font-size:28px}
-.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-80px);z-index:99;background:var(--seal);color:#f6ecd2;padding:12px 26px;border-radius:3px;font-size:var(--fs-cap);letter-spacing:1px;transition:transform .4s;box-shadow:0 6px 20px rgba(0,0,0,.4);font-weight:600}
+.sel .a1{font-size:14px}.sel .a2{font-size:19px}.sel .a3{font-size:24px}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-80px);z-index:99;background:var(--seal);color:#f6ecd2;padding:12px 26px;border-radius:3px;font-size:var(--fs-cap);letter-spacing:1px;transition:transform .4s;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .auth{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .auth h1{font-size:64px;font-weight:400}
-.auth .sub{color:var(--ink-soft);margin:10px 0 40px;letter-spacing:2px;font-weight:600}
+.auth .sub{color:var(--ink-soft);margin:10px 0 40px;letter-spacing:2px}
 .auth .form{width:100%;max-width:320px;text-align:left}
-.auth label{display:block;font-size:var(--fs-cap);letter-spacing:2px;color:var(--ink-soft);margin:14px 0 6px;text-transform:uppercase;font-weight:700}
-.auth input{width:100%;padding:13px;border:1px solid var(--ink-faint);border-radius:2px;background:rgba(255,255,255,.3);color:var(--ink);font-family:inherit;font-size:var(--fs-body)}
-body.dark .auth input{background:rgba(0,0,0,.3)}
-.icon-btn{background:none;border:none;color:var(--ink-soft);font-size:22px;cursor:pointer;font-family:var(--font-kai)}
-.font-zoom{position:fixed;top:16px;right:16px;z-index:60;display:flex;gap:6px}
-.font-zoom button{width:40px;height:40px;border-radius:50%;background:rgba(14,10,8,.85);color:#f6ecd2;border:1px solid rgba(232,220,192,.3);font-size:18px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);transition:all .2s}
-.font-zoom button:hover{background:var(--seal);border-color:var(--seal)}
-.font-zoom button:active{transform:scale(.92)}
-@media (max-width:480px){
-  body{padding:20px 8px 110px}
-  .inner{padding:24px 18px 32px}
-  .advice-card,.advice-card-quote{padding:18px 16px}
-  .seal{width:44px;height:44px;font-size:22px;top:14px;right:14px}
-  .font-zoom{top:10px;right:10px}
-  .font-zoom button{width:36px;height:36px;font-size:16px}
-  .time-nav{flex-direction:column;align-items:stretch}
-  .date-picker{width:100%}
-}
-.time-nav{margin:14px 0 6px;padding:10px 14px;border:1.5px solid var(--ink-faint);border-radius:4px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-body.dark .time-nav{background:rgba(0,0,0,.2)}
-.time-nav .label{font-size:var(--fs-cap);letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;display:flex;align-items:center;gap:6px}
-.date-picker{flex:1;min-width:140px;padding:8px 12px;border:1.5px solid var(--ink-faint);border-radius:4px;background:rgba(255,255,255,.3);color:var(--ink);font-family:var(--font-serif);font-size:var(--fs-body);font-weight:600;cursor:pointer;transition:border-color .2s}
-.date-picker:hover{border-color:var(--seal)}
-.date-picker:focus{outline:none;border-color:var(--seal);background:rgba(255,255,255,.45)}
-body.dark .date-picker{background:rgba(0,0,0,.3);color:var(--ink)}
-.btn-today{padding:8px 14px;background:transparent;border:1.5px solid var(--good);color:var(--good);font-family:var(--font-serif);font-size:var(--fs-cap);font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all .2s;white-space:nowrap}
-.btn-today:hover{background:var(--good);color:#fff}
-.btn-today:active{transform:scale(.96)}
-.btn-today.active{background:var(--good);color:#fff;opacity:.5;cursor:default}
-.top.viewing-other .pillar{color:var(--seal)}
-.top.viewing-other .dow{color:var(--seal)}
-.relative{font-size:var(--fs-cap);color:var(--seal);font-weight:600;font-style:italic;margin-top:4px}
-.relative.today{color:var(--good)}
+.auth label{display:block;font-size:var(--fs-cap);letter-spacing:2px;color:var(--ink-soft);margin:14px 0 6px;text-transform:uppercase}
+.auth input{width:100%;padding:13px;border:1px solid var(--ink-faint);border-radius:2px;background:rgba(255,255,255,.25);color:var(--ink);font-family:inherit;font-size:var(--fs-body)}
+body.dark .auth input{background:rgba(0,0,0,.25)}
+.icon-btn{background:none;border:none;color:var(--ink-soft);font-size:22px;cursor:pointer;font-family:'Noto Serif SC',serif}
+.test-panel{margin-top:20px;padding:15px;border:1px solid var(--ink-faint);border-radius:4px;background:rgba(255,255,255,0.1);font-size:12px}
+.test-panel h4{margin-bottom:10px;color:var(--seal)}
+.test-result{margin:5px 0;padding:5px;border-radius:3px}
+.test-result.ok{background:rgba(58,107,79,0.2);color:#2d5a3f}
+.test-result.fail{background:rgba(166,58,43,0.2);color:#a63a2b}
 </style>
 </head>
 <body>
-<div class="font-zoom">
-  <button onclick="Settings.zoomOut()" title="Уменьшить">A−</button>
-  <button onclick="Settings.zoomIn()" title="Увеличить">A+</button>
-</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
+</svg>
+
 <div class="scroll-wrap">
   <div class="roll top"></div>
   <div class="paper">
     <div class="seal brush">流</div>
     <div class="inner">
+
       <section id="screen-auth" class="screen active">
-        <div class="auth"><h1 class="brush">流</h1><div class="sub">СВИТОК ДНЯ · ПОТОК</div>
-          <div class="form"><label>Имя</label><input id="auth-name" placeholder="Владислав"><label>Телефон</label><input id="auth-phone" type="tel" placeholder="+7 900 000 00 00"><button class="btn-seal" onclick="Auth.login()">Развернуть свиток</button></div>
+        <div class="auth">
+          <h1 class="brush">流</h1>
+          <div class="sub">СВИТОК ДНЯ · ПОТОК</div>
+          <div class="form">
+            <label>Имя</label><input id="auth-name" placeholder="Владислав">
+            <label>Телефон</label><input id="auth-phone" type="tel" placeholder="+7 900 000 00 00">
+            <button class="btn-seal" onclick="Auth.login()">Развернуть свиток</button>
+          </div>
         </div>
       </section>
+
       <section id="screen-home" class="screen">
-        <header class="top" id="top-header">
-          <div class="time-nav">
-            <div class="label">🧭 Навигация</div>
-            <input type="date" id="date-picker" class="date-picker" onchange="DatePicker.onChange()">
-            <button class="btn-today" id="btn-today" onclick="DatePicker.goToday()">Сегодня</button>
-          </div>
+        <header class="top">
           <div class="dow" id="dow"></div>
           <div class="pillar"><span class="cn kai" id="p-cn"></span><span class="ru" id="p-ru"></span><span class="en" id="p-en"></span></div>
-          <div class="relative" id="relative-label"></div>
         </header>
         <div class="desc" id="p-desc"></div>
-        <div class="advice-card"><div class="advice-label"><span>🧭</span>Навигация дня</div><div class="advice-text" id="advice-text"></div></div>
-        <div class="advice-card-quote"><div class="advice-label"><span>📜</span>Наставление дня</div><div class="advice-text" id="quote-text"></div></div>
+
+        <div class="advice-card">
+          <div class="advice-label"><span class="ico">🧭</span>Навигация дня</div>
+          <div class="advice-text" id="advice-text"></div>
+        </div>
+
+        <div class="advice-card-quote">
+          <div class="advice-label"><span class="ico">📜</span>Наставление дня</div>
+          <div class="advice-text" id="quote-text"></div>
+        </div>
+
+        <div class="rational-wrap">
+          <div class="rational-title" onclick="toggleRational()" id="rat-title">
+            <span class="ico">⚖️</span> Рациональный взгляд
+            <span class="arrow">▼</span>
+          </div>
+          <div class="rational-content" id="rat-content">
+            <p><b>Ба-Цзы — это не предсказание судьбы.</b> Это циклическая система самонаблюдения, построенная на тысячелетних наблюдениях за тем, как природные ритмы влияют на психику. Сегодняшний «столп дня» — это <b>метафора погоды для вашего внутреннего состояния</b>. Как метеопрогноз не приказывает вам одеваться, а лишь подсказывает — так и карта дня не диктует решения, а предлагает рамку для рефлексии.</p>
+            <p>Используйте это как <b>инструмент настройки внимания</b>: если день «деревянный» — обратите внимание на поиск и рост; если «земляной» — на устойчивость и границы. Решение всегда остаётся за вами.</p>
+          </div>
+        </div>
+
         <div class="divider"></div>
+
+        <div class="label">Моя карта (Ба-Цзы)</div>
+        <div id="bazi-form-wrap">
+            <div class="calc-grid">
+                <div class="calc-row">
+                    <input type="date" id="birthDate" value="1978-02-09">
+                    <input type="time" id="birthTime" value="10:00">
+                </div>
+                <div class="calc-row">
+                    <select id="b-gender"><option value="м">Мужской</option><option value="ж">Женский</option></select>
+                    <select id="citySelect">
+                        <option value="59.9343,30.3351,3">Санкт-Петербург (UTC+3, 1978)</option>
+                        <option value="55.7558,37.6173,3">Москва (UTC+3, 1978)</option>
+                        <option value="55.0084,82.9357,7">Новосибирск (UTC+7, 1978)</option>
+                        <option value="56.8389,60.6057,5">Екатеринбург (UTC+5, 1978)</option>
+                        <option value="53.9006,27.5590,3">Минск (UTC+3, 1978)</option>
+                    </select>
+                </div>
+                <div class="calc-row">
+                    <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">
+                        <input type="checkbox" id="old-style" style="width:auto;">
+                        Дата по старому стилю (до 14.02.1918)
+                    </label>
+                </div>
+                <button class="btn-seal" onclick="buildChart()">Рассчитать столпы</button>
+            </div>
+            
+            <div id="bazi-result" style="display:none;">
+                <div style="font-size:13px; text-align:center; color:var(--ink-soft); margin-bottom:10px;" id="b-solar-info"></div>
+                <div class="pillars" id="b-pillars"></div>
+                <div id="b-balance"></div>
+                <div id="b-luck-wrap" style="display:none;">
+                    <div class="label" style="font-size:11px;">Периоды удачи (Да Юнь)</div>
+                    <div class="luck-grid" id="b-luck-grid"></div>
+                </div>
+                <div class="warn-msg" id="b-warn"></div>
+            </div>
+        </div>
+
         <div class="mode-badge" id="mode-badge"></div>
         <div class="label">Практика дня <button class="dice brush" onclick="Ex.shuffle()" title="Перемешать">換</button></div>
         <div class="ex-list" id="exercise-list"></div>
+        
         <div class="divider"></div>
         <div class="label">Напоследок</div>
-        <textarea id="note-text" placeholder="Что ты заметил в поиске сегодня?"></textarea>
+        <textarea id="note-text" placeholder="Что ты заметил сегодня?"></textarea>
         <button class="btn-seal" onclick="Notes.save()">Запечатать</button>
       </section>
-      <section id="screen-calendar" class="screen"><div class="label">Летопись месяца <button class="icon-btn" onclick="Nav.go('home')">✕</button></div><div class="cal" id="calendar-grid"></div></section>
-      <section id="screen-dictionary" class="screen"><div class="label">Словарь течения <button class="icon-btn" onclick="Nav.go('home')">✕</button></div><input type="text" id="dict-search" placeholder="Поиск термина..." oninput="Dict.search()"><div id="dict-list"></div></section>
-      <section id="screen-archive" class="screen"><div class="label">Свиток находок <button class="icon-btn" onclick="Nav.go('home')">✕</button></div><div id="archive-list"></div></section>
-      <section id="screen-settings" class="screen"><div class="label">Настройки свитка <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
-        <div class="grp"><h3>Размер письма</h3><div class="sel"><button class="a1" onclick="Settings.setSize('small')">А</button><button class="a2" onclick="Settings.setSize('medium')">А</button><button class="a3" onclick="Settings.setSize('large')">А</button><button class="a4" onclick="Settings.setSize('xlarge')">А</button></div></div>
-        <div class="grp"><h3>Чернила и бумага</h3><div class="sel"><button onclick="Settings.setTheme('light')">Бумага</button><button onclick="Settings.setTheme('dark')">Чернила</button></div></div>
-        <div class="grp"><h3>Печать владельца</h3><p id="profile-info"></p><button class="btn-ink" onclick="Auth.logout()">Свернуть свиток</button><button class="btn-danger" onclick="Auth.hardReset()">Стереть всё</button></div>
+
+      <section id="screen-calendar" class="screen">
+        <div class="label">Летопись месяца <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
+        <div class="cal" id="calendar-grid"></div>
       </section>
+
+      <section id="screen-dictionary" class="screen">
+        <div class="label">Словарь течения <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
+        <input type="text" id="dict-search" placeholder="Поиск термина..." oninput="Dict.search()">
+        <div id="dict-list"></div>
+      </section>
+
+      <section id="screen-archive" class="screen">
+        <div class="label">Свиток находок <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
+        <div id="archive-list"></div>
+      </section>
+
+      <section id="screen-settings" class="screen">
+        <div class="label">Настройки свитка <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
+        <div class="grp"><h3>Размер письма</h3>
+          <div class="sel">
+            <button class="a1" onclick="Settings.setSize('small')">А</button>
+            <button class="a2" onclick="Settings.setSize('medium')">А</button>
+            <button class="a3" onclick="Settings.setSize('large')">А</button>
+          </div></div>
+        <div class="grp"><h3>Чернила и бумага</h3>
+          <div class="sel">
+            <button onclick="Settings.setTheme('light')">Бумага</button>
+            <button onclick="Settings.setTheme('dark')">Чернила</button>
+          </div></div>
+        <div class="grp"><h3>Печать владельца</h3>
+          <p id="profile-info"></p>
+          <button class="btn-ink" onclick="Auth.logout()">Свернуть свиток</button>
+          <button class="btn-danger" onclick="Auth.hardReset()">Стереть всё</button>
+        </div>
+      </section>
+
     </div>
   </div>
   <div class="roll bottom"></div>
 </div>
+
 <nav class="nav"><div class="nav-in">
   <button class="nb active" data-s="home" onclick="Nav.go('home')"><span class="brush">今</span><span>Сегодня</span></button>
   <button class="nb" data-s="calendar" onclick="Nav.go('calendar')"><span class="brush">曆</span><span>Летопись</span></button>
   <button class="nb" data-s="dictionary" onclick="Nav.go('dictionary')"><span class="brush">文</span><span>Словарь</span></button>
   <button class="nb" data-s="archive" onclick="Nav.go('archive')"><span class="brush">巻</span><span>Находки</span></button>
 </div></nav>
+
 <div class="toast" id="toast"></div>
+
 <script>
+function toggleRational() {
+    const title = document.getElementById('rat-title');
+    const content = document.getElementById('rat-content');
+    title.classList.toggle('open');
+    content.classList.toggle('open');
+}
+
+const Bazi = (function() {
+    const STEMS = [["甲","Цзя","wood"],["乙","И","wood"],["丙","Бин","fire"],["丁","Дин","fire"],["戊","У","earth"],
+                   ["己","Цзи","earth"],["庚","Гэн","metal"],["辛","Синь","metal"],["壬","Жэнь","water"],["癸","Гуй","water"]];
+    const BRANCHES = [["子","Крыса","water"],["丑","Бык","earth"],["寅","Тигр","wood"],["卯","Кролик","wood"],
+                      ["辰","Дракон","earth"],["巳","Змея","fire"],["午","Лошадь","fire"],["未","Коза","earth"],
+                      ["申","Обезьяна","metal"],["酉","Петух","metal"],["戌","Собака","earth"],["亥","Свинья","water"]];
+    const HIDDEN = ["癸","己癸辛","甲丙戊","乙","戊乙癸","丙庚戊","丁己","己丁乙","庚壬戊","辛","戊辛丁","壬甲"];
+    const GODS = {0:["Би Цзянь","Цзе Цай"], 1:["Ши Шэнь","Шан Гуань"], 2:["Пянь Цай","Чжэн Цай"], 
+                  3:["Ци Ша","Чжэн Гуань"], 4:["Пянь Инь","Чжэн Инь"]};
+
+    function tenGod(dm, s) {
+        let diff = (s - dm + 10) % 10;
+        let cat = Math.floor(diff / 2);
+        let isSame = (diff % 2 === 0);
+        return GODS[cat][isSame ? 0 : 1];
+    }
+
+    function jdOf(dateObj) {
+        let y = dateObj.getUTCFullYear(), m = dateObj.getUTCMonth() + 1;
+        let d = dateObj.getUTCDate() + (dateObj.getUTCHours() + (dateObj.getUTCMinutes() + dateObj.getUTCSeconds()/60)/60)/24;
+        if (m <= 2) { y -= 1; m += 12; }
+        let a = Math.floor(y / 100);
+        return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + 2 - a + Math.floor(a / 4) - 1524.5;
+    }
+
+    function sunLon(jd) {
+        let t = (jd - 2451545.0) / 36525;
+        let r = Math.PI / 180;
+        let m = r * (357.52911 + 35999.05029 * t - 0.0001537 * t * t);
+        let c = (1.914602 - 0.004817 * t) * Math.sin(m) + (0.019993 - 0.000101 * t) * Math.sin(2 * m) + 0.000289 * Math.sin(3 * m);
+        let pert = (0.00154 * Math.cos(r * (216.57 + 45037.5082 * t)) - 0.00200 * Math.cos(r * (312.69 + 32964.3577 * t))
+                  + 0.00179 * Math.sin(r * (350.74 + 445267.1142 * t - 0.00144 * t * t)) + 0.00178 * Math.sin(r * (231.19 + 20.20 * t)));
+        let om = r * (125.04 - 1934.136 * t);
+        return (280.46646 + 36000.76983 * t + 0.0003032 * t * t + c + pert - 0.00569 - 0.00478 * Math.sin(om)) % 360;
+    }
+
+    function eotMinutes(jd) {
+        let t = (jd - 2451545.0) / 36525;
+        let r = Math.PI / 180;
+        let l0 = 280.46646 + 36000.76983 * t + 0.0003032 * t * t;
+        let om = r * (125.04 - 1934.136 * t);
+        let eps = r * (23.439291 - 0.0130042 * t + 0.00256 * Math.cos(om));
+        let lam = r * sunLon(jd);
+        let alpha = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)) / r;
+        let dpsi = -0.00478 * Math.sin(om) - 0.00037 * Math.sin(r * (2 * l0));
+        let e = l0 - 0.0057183 - alpha + dpsi * Math.cos(eps);
+        e = ((e + 180) % 360) - 180;
+        return 4 * e;
+    }
+
+    // ИСПРАВЛЕНО: используем дату по солнечному времени
+    function dayPillarFromSolar(solarDate) {
+        let solarYear = solarDate.getUTCFullYear();
+        let solarMonth = solarDate.getUTCMonth();
+        let solarDay = solarDate.getUTCDate();
+        let solarDateObj = new Date(Date.UTC(solarYear, solarMonth, solarDay));
+        let zero = Date.UTC(2000, 0, 7);
+        let diff = Math.floor((solarDateObj.getTime() - zero) / 86400000);
+        let i = ((diff % 60) + 60) % 60;
+        return [i % 10, i % 12];
+    }
+
+    function cycleIdx(s, b) {
+        for (let i = 0; i < 60; i++) {
+            if (i % 10 === s && i % 12 === b) return i;
+        }
+        return 0;
+    }
+
+    function solveTerm(target, jdStart) {
+        let jd = jdStart;
+        for (let i = 0; i < 8; i++) {
+            let diff = ((target - sunLon(jd) + 180) % 360) - 180;
+            jd += diff / 0.9856;
+        }
+        return jd;
+    }
+
+    function julianToGregorian(y, m, d) {
+        let a = Math.floor((14 - m) / 12);
+        let yy = y + 4800 - a;
+        let mm = m + 12 * a - 3;
+        let jdn = d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - 32083;
+        let jd = jdn + 0.5;
+        let z = Math.floor(jd + 0.5);
+        let f = jd + 0.5 - z;
+        let A = z;
+        if (z >= 2299161) {
+            let alpha = Math.floor((z - 1867216.25) / 36524.25);
+            A = z + 1 + alpha - Math.floor(alpha / 4);
+        }
+        let B = A + 1524;
+        let C = Math.floor((B - 122.1) / 365.25);
+        let D = Math.floor(365.25 * C);
+        let E = Math.floor((B - D) / 30.6001);
+        let day = B - D - Math.floor(30.6001 * E) + f;
+        let month = E < 14 ? E - 1 : E - 13;
+        let year = month > 2 ? C - 4716 : C - 4715;
+        return { year, month, day: Math.floor(day) };
+    }
+
+    function build(birthDateStr, birthTimeStr, lon, offsetHours, gender, oldStyle) {
+        let [y, m, d] = birthDateStr.split('-').map(Number);
+        let [hh, mm] = birthTimeStr.split(':').map(Number);
+        
+        if (oldStyle && y < 1918) {
+            let g = julianToGregorian(y, m, d);
+            y = g.year; m = g.month; d = g.day;
+        }
+
+        let utcDate = new Date(Date.UTC(y, m-1, d, hh - offsetHours, mm));
+        let jd = jdOf(utcDate);
+        
+        let mean = new Date(utcDate.getTime() + (lon / 15) * 3600000);
+        let eot = eotMinutes(jd);
+        let solar = new Date(mean.getTime() + eot * 60000);
+        
+        let lam = sunLon(jd);
+        let by = (m <= 2 && lam >= 270 && lam < 315) ? y - 1 : y;
+        let ys = (by - 4) % 10; if (ys < 0) ys += 10;
+        let yb = (by - 4) % 12; if (yb < 0) yb += 12;
+        
+        let n = Math.floor(((lam - 315 + 360) % 360) / 30);
+        let ms = ((ys % 5) * 2 + 2 + n) % 10;
+        let mb = (n + 2) % 12;
+        
+        // ИСПРАВЛЕНО: dayPillar по solar
+        let [ds, db] = dayPillarFromSolar(solar);
+        
+        let h = solar.getUTCHours();
+        let hb = Math.floor((h + 1) / 2) % 12;
+        let hs = ((ds % 5) * 2 + hb) % 10;
+        
+        let pillars = {
+            year: [ys, yb],
+            month: [ms, mb],
+            day: [ds, db],
+            hour: [hs, hb]
+        };
+        
+        let bal = {wood:0, fire:0, earth:0, metal:0, water:0};
+        for (let k in pillars) {
+            let [s, b] = pillars[k];
+            bal[STEMS[s][2]] += 1;
+            let hid = HIDDEN[b].split('');
+            let weights = hid.length === 1 ? [1] : (hid.length === 2 ? [0.7, 0.3] : [0.6, 0.3, 0.1]);
+            hid.forEach((ch, i) => {
+                let sIdx = STEMS.findIndex(x => x[0] === ch);
+                // ИСПРАВЛЕНО: множитель 1.5 для месяца
+                let weight = weights[i] * (k === 'month' ? 1.5 : 1);
+                bal[STEMS[sIdx][2]] += weight;
+            });
+        }
+        let tot = Object.values(bal).reduce((a, b) => a + b, 0);
+        for (let k in bal) bal[k] = (bal[k] / tot) * 100;
+
+        let luck = null;
+        if (gender === 'м' || gender === 'ж') {
+            let fwd = (ys % 2 === 0) === (gender === 'м');
+            let targetDeg = (315 + 30 * (fwd ? n + 1 : n)) % 360;
+            let jd0 = jd; 
+            let distDeg = fwd ? (targetDeg - lam + 360) % 360 : -((lam - targetDeg + 360) % 360);
+            let jdGuess = jd0 + distDeg / 0.9856;
+            let t = solveTerm(targetDeg, jdGuess);
+            let i0 = cycleIdx(ms, mb);
+            let step = fwd ? 1 : -1;
+            let age = Math.abs(t - jd0) / 3;
+            let luckPillars = [];
+            for (let k = 0; k < 8; k++) {
+                let idx = (i0 + step * (k + 1) + 60) % 60;
+                luckPillars.push({
+                    age: (age + 10 * k).toFixed(1),
+                    stem: idx % 10,
+                    branch: idx % 12
+                });
+            }
+            luck = { forward: fwd, age: age, pillars: luckPillars };
+        }
+
+        let warn = [];
+        let solarMin = solar.getUTCHours() * 60 + solar.getUTCMinutes();
+        let d2 = (solarMin + 60) % 120;
+        if (Math.min(d2, 120 - d2) < 10) {
+            warn.push("Время близко к границе двухчасовки (±10 мин). Проверьте время и координаты.");
+        }
+        let f = (lam - 315 + 360) % 30;
+        if (Math.min(f, 30 - f) * 1461 < 10) {
+            warn.push("Рождение в пределах ~10 минут от границы месяца (солнечного термина).");
+        }
+
+        return { pillars, solar, balance: bal, dm: ds, warn, luck };
+    }
+
+    return { build, STEMS, BRANCHES, HIDDEN, tenGod, eotMinutes, jdOf };
+})();
+
+const COLORS = {wood: '#4a8c4a', fire: '#c8503a', earth: '#b08a3e', metal: '#8a8d96', water: '#3d6f9e'};
+const ELEM_RU = {wood: 'Дерево', fire: 'Огонь', earth: 'Земля', metal: 'Металл', water: 'Вода'};
+
+function buildChart() {
+    const dateVal = document.getElementById('birthDate').value;
+    const timeVal = document.getElementById('birthTime').value;
+    const cityVal = document.getElementById('citySelect').value;
+    const gender = document.getElementById('b-gender').value;
+    const oldStyle = document.getElementById('old-style') ? document.getElementById('old-style').checked : false;
+    if (!dateVal || !timeVal) return alert('Введите дату и время');
+
+    const [lat, lon, offset] = cityVal.split(',').map(Number);
+    const chart = Bazi.build(dateVal, timeVal, lon, offset, gender, oldStyle);
+    
+    document.getElementById('bazi-result').style.display = 'block';
+    
+    let shiftMin = Math.round((chart.solar.getTime() - new Date(dateVal+'T'+timeVal+':00Z').getTime()) / 60000);
+    document.getElementById('b-solar-info').innerText = `Истинное солнечное время: ${chart.solar.toISOString().substr(11, 5)} (сдвиг ${shiftMin} мин)`;
+
+    const container = document.getElementById('b-pillars');
+    container.innerHTML = '';
+    
+    const keys = ['hour', 'day', 'month', 'year'];
+    const labels = {hour: 'Час', day: 'День', month: 'Месяц', year: 'Год'};
+
+    keys.forEach(k => {
+        let p = chart.pillars[k];
+        let [s, b] = p;
+        let stem = Bazi.STEMS[s];
+        let branch = Bazi.BRANCHES[b];
+        let god = Bazi.tenGod(chart.dm, s);
+        let colorStem = `var(--c-${stem[2]})`;
+        let colorBranch = `var(--c-${branch[2]})`;
+
+        container.innerHTML += `
+            <div class="pillar-col">
+                <div class="pillar-label">${labels[k]}</div>
+                <div class="pillar-box" style="border-color: ${colorStem}; background: ${colorStem}1a;">
+                    <div class="pillar-hanzi" style="color:${colorStem}">${stem[0]}</div>
+                    <div class="pillar-ru">${stem[1]}</div>
+                </div>
+                <div class="pillar-box" style="border-color: ${colorBranch}; background: ${colorBranch}1a;">
+                    <div class="pillar-hanzi" style="color:${colorBranch}">${branch[0]}</div>
+                    <div class="pillar-ru">${branch[1]}</div>
+                </div>
+            </div>
+        `;
+    });
+
+    let balHtml = '<div class="balance-bars">';
+    const elems = ['wood', 'fire', 'earth', 'metal', 'water'];
+    elems.forEach(e => {
+        let v = chart.balance[e];
+        balHtml += `<div class="bal-row">
+            <div class="bal-label">${ELEM_RU[e]}</div>
+            <div class="bal-bar"><div class="bal-fill" style="width:${v}%; background:${COLORS[e]}"></div></div>
+            <div class="bal-val">${v.toFixed(1)}%</div>
+        </div>`;
+    });
+    balHtml += '</div>';
+    if (!document.getElementById('b-balance')) {
+        let div = document.createElement('div');
+        div.id = 'b-balance';
+        container.parentNode.insertBefore(div, container.nextSibling);
+    }
+    document.getElementById('b-balance').innerHTML = balHtml;
+
+    const luckSec = document.getElementById('b-luck-wrap');
+    const luckGrid = document.getElementById('b-luck-grid');
+    if (chart.luck) {
+        luckSec.style.display = 'block';
+        const L = chart.luck;
+        luckGrid.innerHTML = L.pillars.map(p => {
+            let stem = Bazi.STEMS[p.stem];
+            let branch = Bazi.BRANCHES[p.branch];
+            let god = Bazi.tenGod(chart.dm, p.stem);
+            let colorStem = `var(--c-${stem[2]})`;
+            let colorBranch = `var(--c-${branch[2]})`;
+            return `
+                <div class="luck-card">
+                    <div class="age">${p.age} лет</div>
+                    <div class="hanzi" style="color:${colorStem}">${stem[0]}</div>
+                    <div class="hanzi" style="color:${colorBranch}">${branch[0]}</div>
+                    <div style="font-size:10px; opacity:0.7; margin-top:4px;">${god}</div>
+                </div>
+            `;
+        }).join('');
+    } else {
+        luckSec.style.display = 'none';
+    }
+
+    const warnEl = document.getElementById('b-warn');
+    if (chart.warn && chart.warn.length) {
+        warnEl.innerHTML = '⚠️ ' + chart.warn.join(' ');
+    } else {
+        warnEl.innerHTML = '';
+    }
+}
+
 const STEMS=[
- {cn:'甲',py:'Jiǎ',ru:'Цзя',el:'wood',elRu:'Ян Дерево',tg:'Ши Шэнь · Выход',role:'support',meta:'дерево, растущее в небо'},
- {cn:'乙',py:'Yǐ',ru:'И',el:'wood',elRu:'Инь Дерево',tg:'Шан Гуан · Дерзкий Выход',role:'support',meta:'лоза, ищущая свет'},
- {cn:'丙',py:'Bǐng',ru:'Бин',el:'fire',elRu:'Ян Огонь',tg:'Пянь Цай · Деньги',role:'drain',meta:'солнце'},
- {cn:'丁',py:'Dīng',ru:'Дин',el:'fire',elRu:'Инь Огонь',tg:'Чжэн Цай · Деньги',role:'drain',meta:'лампада'},
- {cn:'戊',py:'Wù',ru:'У',el:'earth',elRu:'Ян Земля',tg:'Ци Ша · Власть',role:'pressure',meta:'гора, скала'},
- {cn:'己',py:'Jǐ',ru:'Цзи',el:'earth',elRu:'Инь Земля',tg:'Чжэн Гуань · Власть',role:'pressure',meta:'возделанная почва'},
- {cn:'庚',py:'Gēng',ru:'Гэн',el:'metal',elRu:'Ян Металл',tg:'Пянь Инь · Ресурс',role:'source',meta:'топор, руда'},
- {cn:'辛',py:'Xīn',ru:'Синь',el:'metal',elRu:'Инь Металл',tg:'Чжэн Инь · Ресурс',role:'source',meta:'клинок, украшение'},
- {cn:'壬',py:'Rén',ru:'Жэнь',el:'water',elRu:'Ян Вода',tg:'Би Цзянь · Братство',role:'caution',meta:'река, океан'},
- {cn:'癸',py:'Guǐ',ru:'Гуй',el:'water',elRu:'Инь Вода',tg:'Цзе Цай · Братство',role:'caution',meta:'роса, дождь'}
+ {cn:'甲',py:'Jiǎ',ru:'Цзя',el:'wood',elRu:'Ян Дерево',tgRu:'Ши Шэнь · Бог Выхода',meta:'дерево, растущее в небо'},
+ {cn:'乙',py:'Yǐ',ru:'И',el:'wood',elRu:'Инь Дерево',tgRu:'Шан Гуан · Дерзкий Выход',meta:'лоза, ищущая опору и свет'},
+ {cn:'丙',py:'Bǐng',ru:'Бин',el:'fire',elRu:'Ян Огонь',tgRu:'Пянь Цай · Непрямые Деньги',meta:'солнце, освещающее всё'},
+ {cn:'丁',py:'Dīng',ru:'Дин',el:'fire',elRu:'Инь Огонь',tgRu:'Чжэн Цай · Прямые Деньги',meta:'лампада, огонь в очаге'},
+ {cn:'戊',py:'Wù',ru:'У',el:'earth',elRu:'Ян Земля',tgRu:'Ци Ша · Семь Убийц',meta:'гора, скала'},
+ {cn:'己',py:'Jǐ',ru:'Цзи',el:'earth',elRu:'Инь Земля',tgRu:'Чжэн Гуань · Прямой Чиновник',meta:'сад, возделанная почва'},
+ {cn:'庚',py:'Gēng',ru:'Гэн',el:'metal',elRu:'Ян Металл',tgRu:'Пянь Инь · Косвенный Ресурс',meta:'топор, необработанная руда'},
+ {cn:'辛',py:'Xīn',ru:'Синь',el:'metal',elRu:'Инь Металл',tgRu:'Чжэн Инь · Ресурс',meta:'украшение, тонкий клинок'},
+ {cn:'壬',py:'Rén',ru:'Жэнь',el:'water',elRu:'Ян Вода',tgRu:'Би Цзянь · Собрат',meta:'река, океан'},
+ {cn:'癸',py:'Guǐ',ru:'Гуй',el:'water',elRu:'Инь Вода',tgRu:'Цзе Цай · Разбойник',meta:'роса, дождь'}
 ];
 const BRANCHES=[
  {cn:'子',an:'Крыса',anEn:'Rat',el:'water',hid:['Gui (Роса)'],note:'вода, полночь'},
- {cn:'丑',an:'Бык',anEn:'Ox',el:'earth',hid:['Ji (Почва)','Gui (Роса)','Xin (Клинок)'],note:'влажная земля'},
- {cn:'寅',an:'Тигр',anEn:'Tiger',el:'wood',hid:['Jia (Дерево)','Bing (Солнце)','Wu (Гора)'],note:'рассвет леса'},
- {cn:'卯',an:'Кролик',anEn:'Rabbit',el:'wood',hid:['Yi (Лоза)'],note:'чистое дерево'},
+ {cn:'丑',an:'Бык',anEn:'Ox',el:'earth',hid:['Ji (Сад)','Gui (Роса)','Xin (Клинок)'],note:'влажная земля'},
+ {cn:'寅',an:'Тигр',anEn:'Tiger',el:'wood',hid:['Jia (Дерево)','Bing (Солнце)','Wu (Гора)'],note:'первопроходец, рассвет леса'},
+ {cn:'卯',an:'Кролик',anEn:'Rabbit',el:'wood',hid:['Yi (Лоза)'],note:'чистое дерево, весна'},
  {cn:'辰',an:'Дракон',anEn:'Dragon',el:'earth',hid:['Wu (Гора)','Yi (Лоза)','Gui (Роса)'],note:'водохранилище'},
  {cn:'巳',an:'Змея',anEn:'Snake',el:'fire',hid:['Bing (Солнце)','Geng (Топор)','Wu (Гора)'],note:'огонь, рождение металла'},
- {cn:'午',an:'Лошадь',anEn:'Horse',el:'fire',hid:['Ding (Лампада)','Ji (Почва)'],note:'полдень'},
- {cn:'未',an:'Коза',anEn:'Goat',el:'earth',hid:['Ji (Почва)','Ding (Лампада)','Yi (Лоза)'],note:'закат, сухая земля'},
+ {cn:'午',an:'Лошадь',anEn:'Horse',el:'fire',hid:['Ding (Лампада)','Ji (Сад)'],note:'полдень, чистый огонь'},
+ {cn:'未',an:'Коза',anEn:'Goat',el:'earth',hid:['Ji (Сад)','Ding (Лампада)','Yi (Лоза)'],note:'закат, сухая земля-сад'},
  {cn:'申',an:'Обезьяна',anEn:'Monkey',el:'metal',hid:['Geng (Топор)','Ren (Река)','Wu (Гора)'],note:'источник воды'},
- {cn:'酉',an:'Петух',anEn:'Rooster',el:'metal',hid:['Xin (Клинок)'],note:'чистый металл'},
- {cn:'戌',an:'Собака',anEn:'Dog',el:'earth',hid:['Wu (Гора)','Xin (Клинок)','Ding (Лампада)'],note:'пепел'},
- {cn:'亥',an:'Свинья',anEn:'Pig',el:'water',hid:['Ren (Река)','Jia (Дерево)'],note:'большая вода'}
+ {cn:'酉',an:'Петух',anEn:'Rooster',el:'metal',hid:['Xin (Клинок)'],note:'чистый металл, сумерки'},
+ {cn:'戌',an:'Собака',anEn:'Dog',el:'earth',hid:['Wu (Гора)','Xin (Клинок)','Ding (Лампада)'],note:'пепел, хранилище огня'},
+ {cn:'亥',an:'Свинья',anEn:'Pig',el:'water',hid:['Ren (Река)','Jia (Дерево)'],note:'большая вода, семя дерева'}
 ];
 const CLASH={'子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳'};
 const COMB={'子':'丑','丑':'子','寅':'亥','亥':'寅','卯':'戌','戌':'卯','辰':'酉','酉':'辰','巳':'申','申':'巳','午':'未','未':'午'};
 const NATAL=['午','寅','寅','巳'];
 const NATAL_NAMES={'午':'годом Лошади','寅':'месяцем/днём Тигра','巳':'часом Змеи'};
+
 const MODES={
- wood:{emoji:'🌳',name:'СВОЙ ДЕНЬ · Поток поиска',mode:'wood',advice:'Ты дома. Иди без плана, ищи, экспериментируй. Твой поиск — это уже продукт.'},
- fire:{emoji:'🔥',name:'УРОЖАЙ · Реализация',mode:'fire',advice:'Делись находками. Покажи одну запись, одну идею. Но без погони за результатом.'},
- earth:{emoji:'🟫',name:'ПЛОТИНА · Обтекание',mode:'earth',advice:'Давление. Не спорь с рамками — обтекай, держи гибкость, сохраняй русло.'},
- water:{emoji:'🌊',name:'ДОЗИРОВАННО · Не буди прошлое',mode:'water',advice:'Осторожно: вода будит прошлое. Короткая подпитка — и сразу в дерево. Не ныряй в самокопание.'},
- metal:{emoji:'⚙️',name:'ИСТОЧНИК · Завершение цикла',mode:'metal',advice:'Металл питает Воду. Заверши малый цикл, обозначь границу, подыши. Структура — это опора, а не клетка.'}
+ expedition:{emoji:'🌳',name:'ЭКСПЕДИЦИЯ · Чистый поиск',mode:'expedition',advice:'Сегодня вода сама ищет русло — иди без плана и замечай.'},
+ harvest:{emoji:'🔥',name:'УРОЖАЙ · Сбор',mode:'harvest',advice:'Не гонись — собери то, что уже выросло само.'},
+ shield:{emoji:'🟫',name:'ПЛОТИНА · Обтекание',mode:'shield',advice:'Давление — не враг, а форма. Обтекай, не ломай.'},
+ flow:{emoji:'⚙️',name:'МУТНАЯ ВОДА · Тишина анализа',mode:'flow',advice:'Меньше думать — больше делать руками из того, что есть.'},
+ still_water:{emoji:'🌊',name:'ПОЛНОВОДЬЕ · Своя колея',mode:'still_water',advice:'Не впитывай чужое. Держи свою глубину.'}
 };
+
 const EX=[
- {id:'W01',ru:'Слепая тропа',en:'Blind Path',mode:'wood',dur:'15–40 мин',d:'Сверни там, где никогда не сворачивал. Без карты. Три находки.'},
- {id:'W02',ru:'Одна минута места',en:'One Minute Place',mode:'wood',dur:'5–30 мин',d:'Замри в новом месте, закрой глаза на 60 секунд. Запиши 2 минуты звука.'},
- {id:'W03',ru:'Новый ограничитель',en:'New Constraint',mode:'wood',dur:'15–45 мин',d:'Этюд в Reaper: только один плагин, или три дорожки, или только низы. Эксперимент, не дисциплина.'},
- {id:'W04',ru:'Вопрос без ответа',en:'Open Question',mode:'wood',dur:'5–20 мин',d:'Сформулируй вопрос, который интересно не решать, а исследовать.'},
- {id:'W05',ru:'Микро-экосистема',en:'Micro Ecosystem',mode:'wood',dur:'10–30 мин',d:'Десять минут изучай один объект: трещину, кору, гул трансформатора.'},
- {id:'W06',ru:'Чужой маршрут',en:'Reverse Route',mode:'wood',dur:'15–40 мин',d:'Пройди привычный путь в обратную сторону или другим транспортом.'},
- {id:'W07',ru:'Звуковой ландшафт',en:'Soundscape',mode:'wood',dur:'15–45 мин',d:'Запиши 5 минут звука нового места. Не монтируй — просто архивируй.'},
- {id:'W08',ru:'Случайный компас',en:'Random Compass',mode:'wood',dur:'10–30 мин',d:'Ткни пальцем в карту наугад. Иди в ту сторону 15 минут.'},
- {id:'W09',ru:'Три изменения',en:'Three Changes',mode:'wood',dur:'10–25 мин',d:'Найди три вещи на обычном маршруте, изменившиеся с прошлой недели.'},
- {id:'W10',ru:'Новый способ записи',en:'New Method',mode:'wood',dur:'15–40 мин',d:'Запиши звук непривычно: телефон в кармане, под мостом, из окна.'},
- {id:'W11',ru:'Карта ощущений',en:'Feeling Map',mode:'wood',dur:'15–35 мин',d:'Иди маршрут, отмечая не расстояния, а где тело расслабляется и где сжимается.'},
- {id:'W12',ru:'Экспедиция без цели',en:'Purposeless Walk',mode:'wood',dur:'20–60 мин',d:'Час без цели. Иди туда, куда тянет. Вернись с одной находкой.'},
- {id:'W13',ru:'Пять тишин',en:'Five Silences',mode:'wood',dur:'15–40 мин',d:'Найди пять разных видов тишины в одном районе.'},
- {id:'W14',ru:'Тень и свет',en:'Light Study',mode:'wood',dur:'10–30 мин',d:'Час наблюдай, как тень от одного предмета меняет форму.'},
- {id:'F01',ru:'Инвентаризация находок',en:'Inventory',mode:'fire',dur:'10–20 мин',d:'Открой архив за месяц. Выбери три лучшие. Ничего не производи.'},
- {id:'F02',ru:'Одна находка наружу',en:'One Find Out',mode:'fire',dur:'5–10 мин',d:'Покажи одну запись или идею одному человеку. Без цели продать.'},
- {id:'F03',ru:'Что уже выросло?',en:'What Grew',mode:'fire',dur:'5–15 мин',d:'Выпиши три возможности, пришедшие сами за последний месяц.'},
- {id:'F04',ru:'Цена вслух',en:'Price Aloud',mode:'fire',dur:'3–5 мин',d:'Назови цену своей работе вслух. Только вслух, никому не отправляя.'},
- {id:'F05',ru:'Архив по атмосфере',en:'Mood Archive',mode:'fire',dur:'15–30 мин',d:'Разложи файлы не по качеству, а по настроению: ветер, гул, тишина.'},
- {id:'F06',ru:'Итоговая зарисовка',en:'Season Sketch',mode:'fire',dur:'15–40 мин',d:'Собери коллаж или монтаж из находок сезона.'},
- {id:'F07',ru:'Разбор недели',en:'Week Review',mode:'fire',dur:'10–20 мин',d:'Просмотри заметки недели: что питало, что ограничивало?'},
- {id:'F08',ru:'Карта связей',en:'Link Map',mode:'fire',dur:'15–30 мин',d:'Соедини схемами: как идея А связана с Б и В.'},
- {id:'F09',ru:'Кураторство пяти',en:'Curate Five',mode:'fire',dur:'10–25 мин',d:'Подбери пять лучших находок по одной теме-настроению.'},
- {id:'E01',ru:'Прозрачный поток',en:'Clear Flow',mode:'earth',dur:'5–10 мин',d:'Переформулируй дедлайн в «точки обмена находками». Напиши текст.'},
- {id:'E02',ru:'Мягкое нет',en:'Soft No',mode:'earth',dur:'3–5 мин',d:'Откажи в одной мелкой просьбе без объяснений и извинений.'},
- {id:'E03',ru:'Водный щит',en:'Water Shield',mode:'earth',dur:'5–10 мин',d:'Дыхание 4-4-6 и образ потока, огибающего критику.'},
- {id:'E04',ru:'Чья это повестка?',en:'Whose Agenda',mode:'earth',dur:'5–10 мин',d:'Выпиши три «надо» и отметь: моё или чужое.'},
- {id:'E05',ru:'Рутина как эксперимент',en:'Routine Lab',mode:'earth',dur:'10–20 мин',d:'Сделай бытовое дело новым способом: иной порядок, иная скорость.'},
- {id:'E06',ru:'Плохой дубль',en:'Bad Take',mode:'earth',dur:'5–15 мин',d:'Запиши заведомый брак — кривой звук, кривой текст. Не удаляй.'},
- {id:'E07',ru:'Стоп-ресёрч',en:'No Research',mode:'earth',dur:'10–20 мин',d:'Ноль вкладок и туториалов. Только руки и то, что уже есть.'},
- {id:'E08',ru:'Инструмент-минимум',en:'Min Tool',mode:'earth',dur:'10–15 мин',d:'Сделай что-то на телефоне вместо студийного сетапа.'},
- {id:'E09',ru:'Один якорь',en:'One Anchor',mode:'earth',dur:'3–10 мин',d:'Выбери один ритуал дня и сделай его полностью осознанно.'},
- {id:'B01',ru:'Короткая подпитка',en:'Short Refill',mode:'water',dur:'5–10 мин',d:'Прогулка у воды, чай, плавание. Наполни себя — и сразу в дерево.'},
- {id:'B02',ru:'Движение-поток',en:'Moving Flow',mode:'water',dur:'15–30 мин',d:'Вело или пешком. Физический поток питает воду, но не задерживайся.'},
- {id:'B03',ru:'Единомышленник',en:'Kindred',mode:'water',dur:'5–15 мин',d:'Напиши одному человеку из сферы. Обменяйтесь одной находкой. Коротко.'},
- {id:'B04',ru:'Своя колея',en:'Own Lane',mode:'water',dur:'10–20 мин',d:'Иди своим маршрутом, не сверяясь с чужими треками.'},
- {id:'B05',ru:'Возвращение к своим',en:'Back to Self',mode:'water',dur:'10–20 мин',d:'Переслушай свои старые записи. Прими свой путь. Но не застревай.'},
- {id:'M01',ru:'Фиксация находки',en:'Capture Find',mode:'metal',dur:'5–10 мин',d:'Запиши одну сегодняшнюю находку в архив. Заверши малый цикл поиска.'},
- {id:'M02',ru:'Дыхание 4-4-6',en:'Breath 4-4-6',mode:'metal',dur:'5 мин',d:'Вдох 4 сек, задержка 4, выдох 6. Металл = лёгкие. Восстанови источник.'},
- {id:'M03',ru:'Чёткое нет',en:'Clear No',mode:'metal',dur:'3 мин',d:'Откажи в одной мелкой просьбе без объяснений. Обозначь границу.'},
- {id:'M04',ru:'15-минутный этюд',en:'15-Min Etude',mode:'metal',dur:'15 мин',d:'Поставь таймер. Делай одно дело. Когда прозвенит — стоп. Заверши цикл.'},
- {id:'M05',ru:'Режим тишины',en:'Silence Mode',mode:'metal',dur:'10–20 мин',d:'Выключи уведомления. 10 минут полной тишины. Металл любит чистоту.'},
- {id:'M06',ru:'Разгрузка пространства',en:'Unload Space',mode:'metal',dur:'5–10 мин',d:'Удали 5 старых файлов, закрой 5 вкладок. Освободи место для потока.'}
+{id:'E01',ru:'Слепая тропа',en:'Blind Path',mode:'expedition',dur:'15–40 мин',d:'Сверни там, где никогда не сворачивал. Без карты. Три находки.'},
+{id:'E02',ru:'Одна минута места',en:'One Minute Place',mode:'expedition',dur:'5–30 мин',d:'Замри в новом месте, закрой глаза на 60 секунд. Запиши 2 минуты звука.'},
+{id:'E03',ru:'Новый ограничитель',en:'New Constraint',mode:'expedition',dur:'15–45 мин',d:'Этюд в Reaper: только один плагин, или три дорожки, или только низы.'},
+{id:'E04',ru:'Вопрос без ответа',en:'Open Question',mode:'expedition',dur:'5–20 мин',d:'Сформулируй вопрос, который интересно не решать, а исследовать.'},
+{id:'E05',ru:'Микро-экосистема',en:'Micro Ecosystem',mode:'expedition',dur:'10–30 мин',d:'Десять минут изучай один объект: трещину, кору, гул трансформатора.'},
+{id:'E06',ru:'Чужой маршрут',en:'Reverse Route',mode:'expedition',dur:'15–40 мин',d:'Пройди привычный путь в обратную сторону или другим транспортом.'},
+{id:'E07',ru:'Звуковой ландшафт',en:'Soundscape',mode:'expedition',dur:'15–45 мин',d:'Запиши 5 минут звука нового места. Не монтируй — просто архивируй.'},
+{id:'E08',ru:'Случайный компас',en:'Random Compass',mode:'expedition',dur:'10–30 мин',d:'Ткни пальцем в карту наугад. Иди в ту сторону 15 минут.'},
+{id:'E09',ru:'Три изменения',en:'Three Changes',mode:'expedition',dur:'10–25 мин',d:'Найди три вещи на обычном маршруте, изменившиеся с прошлой недели.'},
+{id:'E10',ru:'Новый способ записи',en:'New Method',mode:'expedition',dur:'15–40 мин',d:'Запиши звук непривычно: телефон в кармане, под мостом, из окна.'},
+{id:'E11',ru:'Карта ощущений',en:'Feeling Map',mode:'expedition',dur:'15–35 мин',d:'Иди маршрут, отмечая не расстояния, а где тело расслабляется и где сжимается.'},
+{id:'E12',ru:'Экспедиция без цели',en:'Purposeless Walk',mode:'expedition',dur:'20–60 мин',d:'Час без цели. Иди туда, куда тянет. Вернись с одной находкой.'},
+{id:'E13',ru:'Пять тишин',en:'Five Silences',mode:'expedition',dur:'15–40 мин',d:'Найди пять разных видов тишины в одном районе.'},
+{id:'E14',ru:'Тень и свет',en:'Light Study',mode:'expedition',dur:'10–30 мин',d:'Час наблюдай, как тень от одного предмета меняет форму.'},
+{id:'H01',ru:'Инвентаризация находок',en:'Inventory',mode:'harvest',dur:'10–20 мин',d:'Открой архив за месяц. Выбери три лучшие. Ничего не производи.'},
+{id:'H02',ru:'Одна находка наружу',en:'One Find Out',mode:'harvest',dur:'5–10 мин',d:'Покажи одну запись или идею одному человеку. Без цели продать.'},
+{id:'H03',ru:'Что уже выросло?',en:'What Grew',mode:'harvest',dur:'5–15 мин',d:'Выпиши три возможности, пришедшие сами за последний месяц.'},
+{id:'H04',ru:'Цена вслух',en:'Price Aloud',mode:'harvest',dur:'3–5 мин',d:'Назови цену своей работе вслух. Только вслух, никому не отправляя.'},
+{id:'H05',ru:'Архив по атмосфере',en:'Mood Archive',mode:'harvest',dur:'15–30 мин',d:'Разложи файлы не по качеству, а по настроению: ветер, гул, тишина.'},
+{id:'H06',ru:'Итоговая зарисовка',en:'Season Sketch',mode:'harvest',dur:'15–40 мин',d:'Собери коллаж или монтаж из находок сезона.'},
+{id:'H07',ru:'Разбор недели',en:'Week Review',mode:'harvest',dur:'10–20 мин',d:'Просмотри заметки недели: что питало, что ограничивало?'},
+{id:'H08',ru:'Карта связей',en:'Link Map',mode:'harvest',dur:'15–30 мин',d:'Соедини схемами: как идея А связана с Б и В.'},
+{id:'H09',ru:'Кураторство пяти',en:'Curate Five',mode:'harvest',dur:'10–25 мин',d:'Подбери пять лучших находок по одной теме-настроению.'},
+{id:'S01',ru:'Прозрачный поток',en:'Clear Flow',mode:'shield',dur:'5–10 мин',d:'Переформулируй дедлайн в «точки обмена находками». Напиши текст.'},
+{id:'S02',ru:'Мягкое нет',en:'Soft No',mode:'shield',dur:'3–5 мин',d:'Откажи в одной мелкой просьбе без объяснений и извинений.'},
+{id:'S03',ru:'Водный щит',en:'Water Shield',mode:'shield',dur:'5–10 мин',d:'Дыхание 4-4-6 и образ потока, огибающего критику.'},
+{id:'S04',ru:'Чья это повестка?',en:'Whose Agenda',mode:'shield',dur:'5–10 мин',d:'Выпиши три «надо» и отметь: моё или чужое.'},
+{id:'S05',ru:'Рутина как эксперимент',en:'Routine Lab',mode:'shield',dur:'10–20 мин',d:'Сделай бытовое дело новым способом: иной порядок, иная скорость.'},
+{id:'S06',ru:'Плохой дубль',en:'Bad Take',mode:'shield',dur:'5–15 мин',d:'Запиши заведомый брак — кривой звук, кривой текст. Не удаляй.'},
+{id:'S07',ru:'Стоп-ресёрч',en:'No Research',mode:'shield',dur:'10–20 мин',d:'Ноль вкладок и туториалов. Только руки и то, что уже есть.'},
+{id:'S08',ru:'Инструмент-минимум',en:'Min Tool',mode:'shield',dur:'10–15 мин',d:'Сделай что-то на телефоне вместо студийного сетапа.'},
+{id:'S09',ru:'Один якорь',en:'One Anchor',mode:'shield',dur:'3–10 мин',d:'Выбери один ритуал дня и сделай его полностью осознанно.'},
+{id:'F01',ru:'Слуховая прогулка',en:'Listening Walk',mode:'flow',dur:'15–30 мин',d:'Двадцать минут слушай. Не записывай. Будь приёмником.'},
+{id:'F02',ru:'Потоковое письмо',en:'Flow Writing',mode:'flow',dur:'10–20 мин',d:'Пиши 15 минут без остановки и редактирования.'},
+{id:'F03',ru:'Смена формата',en:'Format Shift',mode:'flow',dur:'10–25 мин',d:'Переведи идею: текст → скетч → звук.'},
+{id:'F04',ru:'Звуковая метка',en:'Sound Marker',mode:'flow',dur:'5–15 мин',d:'Запиши минуту места. Подпиши: дата_место_атмосфера.'},
+{id:'F05',ru:'Новый угол',en:'New Angle',mode:'flow',dur:'10–20 мин',d:'Посмотри на привычную задачу с неожиданного угла.'},
+{id:'F06',ru:'Микро-спринт',en:'Micro Sprint',mode:'flow',dur:'15–30 мин',d:'25 минут дела — 5 минут свободного поиска.'},
+{id:'F07',ru:'Один вопрос себе',en:'One Question',mode:'flow',dur:'5–10 мин',d:'«Что меня сегодня питало?» — запиши ответ без цензуры.'},
+{id:'F08',ru:'Меню возможностей',en:'Options Menu',mode:'flow',dur:'5–20 мин',d:'Выбери одно микро-действие из своего списка для текущего состояния.'},
+{id:'F09',ru:'Тихая интеграция',en:'Quiet Merge',mode:'flow',dur:'10–20 мин',d:'Пятнадцать минут ничего не производи. Смотри в окно.'},
+{id:'F10',ru:'Рука без головы',en:'Hands Only',mode:'flow',dur:'10–20 мин',d:'Делай что-то руками, запрещая себе анализировать.'},
+{id:'W01',ru:'Капля',en:'Drop',mode:'still_water',dur:'3 мин',d:'Стакан воды, медленное дыхание, одно наблюдение вслух.'},
+{id:'W02',ru:'Ничего не начинаю',en:'Nothing Starts',mode:'still_water',dur:'1 мин',d:'Осознанный отказ от стартов и решений на сутки.'},
+{id:'W03',ru:'Слушать, не записывая',en:'Ears Only',mode:'still_water',dur:'10–20 мин',d:'Прогулка без диктофона. Только уши.'},
+{id:'W04',ru:'Разгрузка',en:'Unload',mode:'still_water',dur:'5–10 мин',d:'Удали пять файлов, закрой пять вкладок.'},
+{id:'W05',ru:'Водный ритуал',en:'Water Ritual',mode:'still_water',dur:'10–20 мин',d:'Душ, плавание, прогулка у воды или чайная церемония.'},
+{id:'W06',ru:'Отражение',en:'Reflection',mode:'still_water',dur:'5–15 мин',d:'Послушай старую запись, не оценивая. Просто побудь в ней.'},
+{id:'W07',ru:'Тишина',en:'Silence',mode:'still_water',dur:'10–20 мин',d:'Десять минут без телефона, музыки и задач.'},
+{id:'W08',ru:'Возвращение к источнику',en:'Source Return',mode:'still_water',dur:'5–15 мин',d:'Вспомни момент чистого кайфа от поиска. Сделай один шаг оттуда.'}
 ];
+
 const QUOTES=[
- {t:'Ты не вода, которая ищет русло. Ты дерево, которое когда-то было водой. Расти.',m:'wood'},
- {t:'Поиск — это не подготовка к результату. Поиск — это и есть результат.',m:'wood'},
- {t:'Неопределённость — не хаос. Это твоё рабочее пространство.',m:'wood'},
- {t:'Делись находками, но не гонись за паром. Река важнее.',m:'fire'},
- {t:'Плотина не враг. Она учит воду копить и обтекать.',m:'earth'},
- {t:'Когда давят — стань глубже, а не твёрже.',m:'earth'},
- {t:'Осторожно: вода будит прошлое. Короткая подпитка — и в дерево.',m:'water'},
- {t:'Металл питает Воду, Вода питает Дерево. Завершённость — это опора.',m:'metal'},
- {t:'Заверши малый цикл. Зафиксируй находку. Источник пополнен.',m:'metal'},
- {t:'Твоя задача — не прийти первым. Твоя задача — увидеть путь, которого нет у других.',m:'wood'}
+ {t:'Река не спорит с камнем. Она знает обход.',m:'expedition'},
+ {t:'Двойной Тигр. Русло найдено. Не решай — иди и замечай.',m:'expedition'},
+ {t:'Урожай не гонят. Его собирают там, где уже выросло.',m:'harvest'},
+ {t:'Плотина не побеждает воду. Она учит её течь иначе.',m:'shield'},
+ {t:'Мутная вода очищается сама, если её не трогать.',m:'flow'},
+ {t:'Тишина — не пустота. Это настройка антенны.',m:'still_water'},
+ {t:'Твоя задача — не прийти первым. Твоя задача — увидеть путь, которого нет у других.',m:'expedition'},
+ {t:'Неопределённость — не хаос. Это твоё рабочее пространство.',m:'flow'},
+ {t:'Вода, которая течёт, не гниёт. Двигайся — и найдёшь.',m:'expedition'},
+ {t:'Собранное сегодня — семя завтрашнего поиска.',m:'harvest'}
 ];
+
 const DICT=[
- {t:'Главный полезный бог',en:'Useful God 用神',d:'Для вашей карты (обычная слабая Ян Вода) это Гэн Цзинь (Металл). Он восполняет источник воды.'},
- {t:'Металл как Источник',en:'Metal as Source',d:'Металл порождает Воду, Вода порождает Дерево. Это не разрушитель, а опора: завершённость, границы, дыхание.'},
- {t:'Выход',en:'Output 食伤',d:'Дерево. То, что вы порождаете: творчество, поиск. Ваш главный поток.'},
- {t:'Слабая карта',en:'Weak Day Master',d:'Жэнь Вода весной, без корней Металла. Нуждается в поддержке источника, а не в подавлении.'},
- {t:'Истинное солнечное время',en:'True Solar Time',d:'Поправка на долготу и уравнение времени. Критична для точного определения часового столпа.'},
- {t:'Столп дня',en:'Day Pillar',d:'Ствол + ветвь текущего дня: погода на твоем лесу.'},
- {t:'Карма',en:'Karma',d:'Глубина рефлексии. Начисляется за честные записи, а не за "успех".'}
+ {t:'Господин Дня',en:'Day Master',d:'Ваш основной элемент. У вас — Ян Вода (Жэнь 壬), большая река.'},
+ {t:'Ян Вода',en:'Ren Water',d:'Река, океан, водопад. Гибкая, адаптивная, обтекающая препятствия.'},
+ {t:'Выход',en:'Output',d:'То, что вы порождаете: для Воды — Дерево. Ваш талант, творчество, поиск.'},
+ {t:'Следование за Выходом',en:'Follow Output',d:'Структура, где вы идёте за потоком творчества, а не боретесь с обстоятельствами.'},
+ {t:'Десять Богов',en:'Ten Gods',d:'Роли элементов относительно вас: Выход, Деньги, Власть, Ресурс, Собрат.'},
+ {t:'Столп дня',en:'Day Pillar',d:'Ствол + ветвь текущего дня: погода на вашей воде.'},
+ {t:'Слияние',en:'Combination',d:'Ветвь дня соединяется с ветвью вашей карты — день «родной», тёплый.'},
+ {t:'Столкновение',en:'Clash',d:'Ветвь дня бьёт по карте — день шторма, только защитные практики.'},
+ {t:'Карма',en:'Karma',d:'Глубина рефлексии. Начисляется за честные записи, не за «успех».'},
+ {t:'Капля',en:'Drop',d:'Трёхминимальная версия практики. Считается полноценной.'}
 ];
-const DateUtils = {
-  BASE: new Date(2000, 0, 7),
-  getPillar(date) {
-    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-    const diff = Math.floor((d - this.BASE) / 86400000);
-    const si = ((diff % 10) + 10) % 10;
-    const bi = ((diff % 12) + 12) % 12;
-    const s = STEMS[si], b = BRANCHES[bi];
-    return { stem: s, branch: b, display: s.cn + b.cn, displayRu: s.ru + ' ' + b.an, displayEn: s.py + ' ' + b.anEn, element: s.el, role: s.role };
-  },
-  formatDate(date) { return date.toLocaleDateString('ru-RU', {weekday:'long', day:'numeric', month:'long', year:'numeric'}); },
-  relativeLabel(date) {
-    const today = new Date(); const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-    const diffDays = Math.round((d - t) / 86400000);
-    if (diffDays === 0) return 'Сегодня'; if (diffDays === 1) return 'Завтра'; if (diffDays === -1) return 'Вчера';
-    if (diffDays > 1 && diffDays <= 7) return 'Через ' + diffDays + ' дня'; if (diffDays > 7) return 'Через ' + diffDays + ' дней';
-    if (diffDays < -1 && diffDays >= -7) return Math.abs(diffDays) + ' дня назад'; if (diffDays < -7) return Math.abs(diffDays) + ' дней назад';
-    return '';
-  },
-  toInputValue(date) { const y = date.getFullYear(); const m = String(date.getMonth() + 1).padStart(2, '0'); const d = String(date.getDate()).padStart(2, '0'); return y + '-' + m + '-' + d; },
-  fromInputValue(str) { if (!str) return null; const parts = str.split('-'); if (parts.length !== 3) return null; const d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2])); return isNaN(d.getTime()) ? null : d; },
-  isToday(date) { const t = new Date(); return date.getFullYear() === t.getFullYear() && date.getMonth() === t.getMonth() && date.getDate() === t.getDate(); }
+
+const App={
+ user:null,ex:null,init(){
+  this.user=JSON.parse(localStorage.getItem('flow_user')||'null');
+  if(!this.user){show('auth');return;}
+  show('home');
+  document.body.classList.add('size-'+(localStorage.getItem('flow_size')||'medium'));
+  if(localStorage.getItem('flow_theme')==='dark')document.body.classList.add('dark');
+  this.renderToday();Dict.render();App.renderArchive();App.upProfile();
+ },
+ renderToday(){
+  const now=new Date();
+  const diff=Math.floor((now-new Date(2000,0,7))/86400000);
+  const si=((diff%10)+10)%10, bi=((diff%12)+12)%12;
+  const s=STEMS[si], b=BRANCHES[bi];
+  document.getElementById('dow').textContent=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+  document.getElementById('p-cn').textContent=s.cn+b.cn;
+  document.getElementById('p-ru').textContent=s.ru+' '+b.an;
+  document.getElementById('p-en').textContent=s.py+' '+b.anEn;
+  let html='<div class="line"><b>'+s.cn+' '+s.py+'</b> — '+s.elRu+', «'+s.meta+'». Для вашей Ян Воды это <b>'+s.tgRu+'</b>.</div>';
+  html+='<div class="line"><b>'+b.cn+'</b> — '+b.an+' ('+b.anEn+'), '+{wood:'Дерево',fire:'Огонь',earth:'Земля',metal:'Металл',water:'Вода'}[b.el]+'; «'+b.note+'». Скрытые энергии: '+b.hid.join(', ')+'.</div>';
+  let rel=[];
+  NATAL.forEach((nb,i)=>{
+    if(CLASH[b.cn]===nb) rel.push('столкновение с '+NATAL_NAMES[nb]+' — день-шторм, береги поток');
+    if(COMB[b.cn]===nb) rel.push('слияние с '+NATAL_NAMES[nb]+' — день тёплый, родной');
+    if(b.cn===nb) rel.push('резонанс с '+NATAL_NAMES[nb]);
+  });
+  if(rel.length) html+='<div class="line">Связь с вашей картой: '+rel.join('; ')+'.</div>';
+  const mode=MODES[s.el==='wood'?'expedition':s.el==='fire'?'harvest':s.el==='earth'?'shield':s.el==='metal'?'flow':'still_water'];
+  document.getElementById('advice-text').textContent=mode.advice;
+  document.getElementById('p-desc').innerHTML=html;
+  document.getElementById('mode-badge').textContent=mode.emoji+' '+mode.name;
+  const q=QUOTES[diff%QUOTES.length];
+  document.getElementById('quote-text').textContent='«'+q.t+'»';
+  Ex.render(mode.mode);
+ }
 };
-const App = {
-  user: null, ex: null, viewDate: null,
-  init() {
-    try { this.user = JSON.parse(localStorage.getItem('flow_user') || 'null'); } catch(e) { this.user = null; }
-    if (!this.user) { show('auth'); return; }
-    show('home');
-    try { const savedSize = localStorage.getItem('flow_size') || 'medium'; document.body.classList.add('size-' + savedSize); if (localStorage.getItem('flow_theme') === 'dark') document.body.classList.add('dark'); } catch(e) {}
-    this.viewDate = new Date(); DatePicker.init();
-    this.renderForDate(this.viewDate); Dict.render(); App.renderArchive(); App.upProfile();
-  },
-  renderForDate(date) {
-    const pillar = DateUtils.getPillar(date); const s = pillar.stem, b = pillar.branch;
-    document.getElementById('dow').textContent = DateUtils.formatDate(date).toUpperCase();
-    document.getElementById('p-cn').textContent = pillar.display;
-    document.getElementById('p-ru').textContent = pillar.displayRu;
-    document.getElementById('p-en').textContent = pillar.displayEn;
-    const relEl = document.getElementById('relative-label');
-    const relText = DateUtils.relativeLabel(date);
-    relEl.textContent = relText ? '· ' + relText : '';
-    relEl.className = DateUtils.isToday(date) ? 'relative today' : 'relative';
-    const topHeader = document.getElementById('top-header');
-    if (DateUtils.isToday(date)) topHeader.classList.remove('viewing-other'); else topHeader.classList.add('viewing-other');
-    let html = '<div class="line"><b>' + s.cn + ' ' + s.py + '</b> — ' + s.elRu + ', «' + s.meta + '». Для твоей карты это <b>' + s.tg + '</b>.</div>';
-    html += '<div class="line"><b>' + b.cn + '</b> — ' + b.an + ' (' + b.anEn + '), ' + {wood:'Дерево',fire:'Огонь',earth:'Земля',metal:'Металл',water:'Вода'}[b.el] + '; «' + b.note + '». Скрыто: ' + b.hid.join(', ') + '.</div>';
-    const hidStr = b.hid.join(' '); let rel = [];
-    if (/Jia|Yi/.test(hidStr)) rel.push('в ветви скрыто дерево — твой выход усиливается');
-    if (/Bing|Ding/.test(hidStr)) rel.push('в ветви скрыт огонь — твой результат реализуется');
-    if (/Geng|Xin/.test(hidStr)) rel.push('в ветви скрыт Металл — твой Источник подпитывает тебя');
-    NATAL.forEach(nb => { if (CLASH[b.cn] === nb) rel.push('столкновение с ' + NATAL_NAMES[nb] + ' — трясёт, держи русло'); if (COMB[b.cn] === nb) rel.push('слияние с ' + NATAL_NAMES[nb] + ' — течёт мягко'); if (b.cn === nb) rel.push('резонанс с ' + NATAL_NAMES[nb] + ' — привычный режим'); });
-    if (rel.length) html += '<div class="line">Связь с картой: ' + rel.join('; ') + '.</div>';
-    const roleText = s.role === 'support' ? '✅ Свой день: ты в потоке, ищи' : s.role === 'source' ? '⚙️ День Источника: восполни структуру, заверши малый цикл' : s.role === 'drain' ? '⚠️ Нагрузочный день: делись, но не гонись' : s.role === 'pressure' ? '❌ Давление: обтекай, не ломай' : '🌊 Осторожно: вода будит прошлое, дозируй';
-    html += '<div class="role-tag ' + (s.role === 'support' || s.role === 'source' ? 'support' : 'drain') + '">' + roleText + '</div>';
-    const mode = MODES[s.el];
-    document.getElementById('advice-text').textContent = mode.advice;
-    html += '<div class="rational"><div class="r-title"><span>⚖️</span>Рациональный взгляд</div>';
-    html += '<p><b>Твоя карта — обычная слабая Ян Вода.</b> Главный полезный бог — Металл (Гэн Цзинь), вспомогательный — Огонь (Бин Хо). Металл не разрушает твоё Дерево, он питает Воду, которая питает Дерево.</p>';
-    html += '<p>Отсюда — важность завершённости малых циклов, чётких границ и дыхательных практик. Это не оковы дисциплины, а <b>опора для твоего потока</b>.</p>';
-    html += '<p>Решение всегда за тобой. Карта лишь подсказывает: <b>сегодня восполни то, чего не хватает</b>.</p></div>';
-    document.getElementById('p-desc').innerHTML = html;
-    document.getElementById('mode-badge').textContent = mode.emoji + ' ' + mode.name;
-    const diff = Math.floor((date - DateUtils.BASE) / 86400000);
-    document.getElementById('quote-text').textContent = '«' + QUOTES[((diff % QUOTES.length) + QUOTES.length) % QUOTES.length].t + '»';
-    Ex.render(mode.mode);
-  }
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById('screen-'+id).classList.add('active');
+ document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('active',b.dataset.s===id));}
+const Auth={
+ login(){const n=document.getElementById('auth-name').value.trim()||'Исследователь';
+  const p=document.getElementById('auth-phone').value.trim();
+  if(p.length<5){alert('Введите телефон');return;}
+  App.user={name:n,phone:p,karma:0};localStorage.setItem('flow_user',JSON.stringify(App.user));App.init();},
+ logout(){localStorage.removeItem('flow_user');location.reload();},
+ hardReset(){if(confirm('Стереть все заметки и карму?')){localStorage.clear();location.reload();}}
 };
-const DatePicker = {
-  init() { const picker = document.getElementById('date-picker'); picker.value = DateUtils.toInputValue(new Date()); picker.min = '1900-01-01'; picker.max = '2100-12-31'; this.updateTodayButton(); },
-  onChange() { const picker = document.getElementById('date-picker'); const date = DateUtils.fromInputValue(picker.value); if (!date) return; App.viewDate = date; App.renderForDate(date); this.updateTodayButton(); if (!DateUtils.isToday(date)) toast('🧭 Энергетическая погода на ' + DateUtils.formatDate(date)); },
-  goToday() { const today = new Date(); App.viewDate = today; document.getElementById('date-picker').value = DateUtils.toInputValue(today); App.renderForDate(today); this.updateTodayButton(); toast('🌊 Вернулись к сегодняшнему дню'); },
-  updateTodayButton() { const btn = document.getElementById('btn-today'); if (DateUtils.isToday(App.viewDate)) { btn.classList.add('active'); btn.textContent = 'Сегодня ✓'; } else { btn.classList.remove('active'); btn.textContent = 'Сегодня'; } }
+const Nav={go(s){show(s);if(s==='calendar')Cal.render();if(s==='archive')App.renderArchive();}};
+const Ex={
+ last:JSON.parse(localStorage.getItem('flow_last')||'[]'),cur:'expedition',
+ pick(mode){let pool=EX.filter(e=>e.mode===mode);
+  let fresh=pool.filter(e=>!this.last.includes(e.id));
+  if(fresh.length<3)fresh=pool;
+  const sh=[...fresh].sort(()=>Math.random()-.5).slice(0,3);
+  this.last=[...sh.map(e=>e.id),...this.last].slice(0,12);
+  localStorage.setItem('flow_last',JSON.stringify(this.last));return sh;},
+ render(mode){this.cur=mode;const list=document.getElementById('exercise-list');list.innerHTML='';
+  this.pick(mode).forEach(e=>{const d=document.createElement('div');d.className='ex';
+   d.innerHTML='<div class="t">'+e.ru+'<span class="en">'+e.en+'</span></div><div class="d">'+e.d+'</div><div class="m">'+e.dur+'</div>';
+   d.onclick=()=>{document.querySelectorAll('.ex').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');
+    App.ex=e;toast('Выбрано: '+e.ru+' — выполни и запиши в «Напоследок»');
+    document.getElementById('note-text').focus();};
+   list.appendChild(d);});},
+ shuffle(){this.render(this.cur);}
 };
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById('screen-' + id).classList.add('active'); document.querySelectorAll('.nb').forEach(b => b.classList.toggle('active', b.dataset.s === id)); }
-const Auth = { login() { const n = document.getElementById('auth-name').value.trim() || 'Исследователь'; const p = document.getElementById('auth-phone').value.trim(); if (p.length < 5) { alert('Введите телефон'); return; } App.user = { name: n, phone: p, karma: 0 }; try { localStorage.setItem('flow_user', JSON.stringify(App.user)); } catch(e) {} App.init(); }, logout() { try { localStorage.removeItem('flow_user'); } catch(e) {} location.reload(); }, hardReset() { if (confirm('Стереть всё?')) { try { localStorage.clear(); } catch(e) {} location.reload(); } } };
-const Nav = { go(s) { show(s); if (s === 'calendar') Cal.render(); if (s === 'archive') App.renderArchive(); } };
-const Ex = { last: (function() { try { return JSON.parse(localStorage.getItem('flow_last') || '[]'); } catch(e) { return []; } })(), cur: 'wood',
-  pick(mode) { let pool = EX.filter(e => e.mode === mode); let fresh = pool.filter(e => !this.last.includes(e.id)); if (fresh.length < 3) fresh = pool; const sh = [...fresh].sort(() => Math.random() - .5).slice(0, 3); this.last = [...sh.map(e => e.id), ...this.last].slice(0, 15); try { localStorage.setItem('flow_last', JSON.stringify(this.last)); } catch(e) {} return sh; },
-  render(mode) { this.cur = mode; const list = document.getElementById('exercise-list'); list.innerHTML = ''; this.pick(mode).forEach(e => { const d = document.createElement('div'); d.className = 'ex'; d.innerHTML = '<div class="t">' + e.ru + '<span class="en">' + e.en + '</span></div><div class="d">' + e.d + '</div><div class="m">' + e.dur + '</div>'; d.onclick = () => { document.querySelectorAll('.ex').forEach(x => x.classList.remove('sel')); d.classList.add('sel'); App.ex = e; toast('Выбрано: ' + e.ru + ' — выполни и запиши в «Напоследок»'); document.getElementById('note-text').focus(); }; list.appendChild(d); }); },
-  shuffle() { this.render(this.cur); }
-};
-const Notes = { save() { const t = document.getElementById('note-text').value.trim(); if (!t) { alert('Напиши хотя бы слово'); return; } let n = []; try { n = JSON.parse(localStorage.getItem('flow_notes') || '[]'); } catch(e) {} n.unshift({ date: new Date().toISOString(), text: t, ex: App.ex ? App.ex.ru : '', pillar: document.getElementById('p-cn').textContent, viewDate: App.viewDate ? DateUtils.toInputValue(App.viewDate) : null }); try { localStorage.setItem('flow_notes', JSON.stringify(n)); } catch(e) {} App.user.karma = (App.user.karma || 0) + 10; try { localStorage.setItem('flow_user', JSON.stringify(App.user)); } catch(e) {} document.getElementById('note-text').value = ''; App.upProfile(); App.renderArchive(); toast('✓ Запечатано · +10 кармы'); } };
-const Cal = { render() { const g = document.getElementById('calendar-grid'); g.innerHTML = ''; const now = new Date(); const st = new Date(now.getFullYear(), now.getMonth(), 1); const fd = (st.getDay() + 6) % 7; for (let i = 0; i < fd; i++) g.appendChild(document.createElement('div')); const dm = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(); for (let d = 1; d <= dm; d++) { const dt = new Date(now.getFullYear(), now.getMonth(), d); const pillar = DateUtils.getPillar(dt); const div = document.createElement('div'); div.className = 'cd ' + pillar.element; if (d === now.getDate()) div.classList.add('today'); div.innerHTML = '<div class="n">' + d + '</div><div class="p">' + pillar.display + '</div>'; div.onclick = () => { App.viewDate = dt; document.getElementById('date-picker').value = DateUtils.toInputValue(dt); Nav.go('home'); App.renderForDate(dt); DatePicker.updateTodayButton(); }; g.appendChild(div); } } };
-const Dict = { render(f) { const l = document.getElementById('dict-list'); l.innerHTML = ''; const q = (f || '').toLowerCase(); DICT.filter(t => !q || t.t.toLowerCase().includes(q) || t.en.toLowerCase().includes(q)).forEach(t => { const d = document.createElement('div'); d.className = 'item'; d.innerHTML = '<span class="term">' + t.t + '</span><span class="en2">' + t.en + '</span><div class="def">' + t.d + '</div>'; l.appendChild(d); }); }, search() { this.render(document.getElementById('dict-search').value); } };
-App.renderArchive = function() { let n = []; try { n = JSON.parse(localStorage.getItem('flow_notes') || '[]'); } catch(e) {} const l = document.getElementById('archive-list'); l.innerHTML = ''; if (!n.length) { l.innerHTML = '<p style="color:var(--ink-soft);text-align:center;padding:40px">Свиток пуст. Начни с практики дня.</p>'; return; } n.forEach(x => { const d = document.createElement('div'); d.className = 'item'; const viewInfo = x.viewDate ? (' · смотрел: ' + x.viewDate) : ''; d.innerHTML = '<div class="date">' + new Date(x.date).toLocaleDateString('ru-RU') + ' · ' + (x.pillar || '') + viewInfo + (x.ex ? ' · ' + x.ex : '') + '</div><div>' + x.text + '</div>'; l.appendChild(d); }); };
-App.upProfile = function() { const e = document.getElementById('profile-info'); if (e && App.user) e.innerHTML = '<b>' + App.user.name + '</b> · карма: ' + App.user.karma; };
-const Settings = { sizes: ['small', 'medium', 'large', 'xlarge'], currentIdx: 1, init() { try { const s = localStorage.getItem('flow_size') || 'medium'; this.currentIdx = this.sizes.indexOf(s); if (this.currentIdx < 0) this.currentIdx = 1; } catch(e) { this.currentIdx = 1; } }, setSize(s) { document.body.classList.remove('size-small', 'size-medium', 'size-large', 'size-xlarge'); document.body.classList.add('size-' + s); this.currentIdx = this.sizes.indexOf(s); try { localStorage.setItem('flow_size', s); } catch(e) {} }, zoomIn() { this.currentIdx = Math.min(this.currentIdx + 1, this.sizes.length - 1); this.setSize(this.sizes[this.currentIdx]); toast('Размер: ' + ['Малый', 'Средний', 'Крупный', 'Очень крупный'][this.currentIdx]); }, zoomOut() { this.currentIdx = Math.max(this.currentIdx - 1, 0); this.setSize(this.sizes[this.currentIdx]); toast('Размер: ' + ['Малый', 'Средний', 'Крупный', 'Очень крупный'][this.currentIdx]); }, setTheme(t) { document.body.classList.toggle('dark', t === 'dark'); try { localStorage.setItem('flow_theme', t); } catch(e) {} } };
-let tt; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
-document.addEventListener('DOMContentLoaded', () => { Settings.init(); App.init(); });
+const Notes={save(){const t=document.getElementById('note-text').value.trim();
+ if(!t){alert('Напиши хотя бы слово');return;}
+ const n=JSON.parse(localStorage.getItem('flow_notes')||'[]');
+ n.unshift({date:new Date().toISOString(),text:t,ex:App.ex?App.ex.ru:'',pillar:document.getElementById('p-cn').textContent});
+ localStorage.setItem('flow_notes',JSON.stringify(n));
+ App.user.karma=(App.user.karma||0)+10;localStorage.setItem('flow_user',JSON.stringify(App.user));
+ document.getElementById('note-text').value='';App.upProfile();App.renderArchive();
+ toast('✓ Запечатано · +10 кармы');}};
+const Cal={render(){const g=document.getElementById('calendar-grid');g.innerHTML='';
+ const now=new Date();const st=new Date(now.getFullYear(),now.getMonth(),1);
+ const fd=(st.getDay()+6)%7;for(let i=0;i<fd;i++)g.appendChild(document.createElement('div'));
+ const dm=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ for(let d=1;d<=dm;d++){const dt=new Date(now.getFullYear(),now.getMonth(),d);
+  const diff=Math.floor((dt-new Date(2000,0,7))/86400000);
+  const s=STEMS[((diff%10)+10)%10],b=BRANCHES[((diff%12)+12)%12];
+  const div=document.createElement('div');div.className='cd '+s.el;
+  if(d===now.getDate())div.classList.add('today');
+  div.innerHTML='<div class="n">'+d+'</div><div class="p">'+s.cn+b.cn+'</div>';g.appendChild(div);}}};
+const Dict={render(f=''){const l=document.getElementById('dict-list');l.innerHTML='';
+ const q=f.toLowerCase();DICT.filter(t=>!q||t.t.toLowerCase().includes(q)||t.en.toLowerCase().includes(q))
+ .forEach(t=>{const d=document.createElement('div');d.className='item';
+  d.innerHTML='<span class="term">'+t.t+'</span><span class="en2">'+t.en+'</span><div class="def">'+t.d+'</div>';l.appendChild(d);});},
+ search(){this.render(document.getElementById('dict-search').value);}};
+App.renderArchive=function(){const n=JSON.parse(localStorage.getItem('flow_notes')||'[]');
+ const l=document.getElementById('archive-list');l.innerHTML='';
+ if(!n.length){l.innerHTML='<p style="color:var(--ink-soft);text-align:center;padding:40px">Свиток пуст. Начни с практики дня.</p>';return;}
+ n.forEach(x=>{const d=document.createElement('div');d.className='item';
+  d.innerHTML='<div class="date">'+new Date(x.date).toLocaleDateString('ru-RU')+' · '+(x.pillar||'')+(x.ex?' · '+x.ex:'')+'</div><div>'+x.text+'</div>';
+  l.appendChild(d);});};
+App.upProfile=function(){const e=document.getElementById('profile-info');
+ if(e&&App.user)e.innerHTML='<b>'+App.user.name+'</b> · карма: '+App.user.karma;};
+const Settings={setSize(s){document.body.classList.remove('size-small','size-medium','size-large');
+ document.body.classList.add('size-'+s);localStorage.setItem('flow_size',s);},
+ setTheme(t){document.body.classList.toggle('dark',t==='dark');localStorage.setItem('flow_theme',t);}};
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+ clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600);}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  App.init();
+  runTests();
+});
+
+function runTests() {
+    const results = [];
+    
+    // Тест 1: EoT 11 февраля 2024 (~ -14 мин)
+    let jd1 = Bazi.jdOf(new Date(Date.UTC(2024, 1, 11, 12)));
+    let eot1 = Bazi.eotMinutes(jd1);
+    results.push({name: 'EoT 11 Feb 2024', expected: '-14 мин', actual: eot1.toFixed(2) + ' мин', ok: eot1 > -15 && eot1 < -13.5});
+    
+    // Тест 2: EoT 3 ноября 2024 (~ +16 мин)
+    let jd2 = Bazi.jdOf(new Date(Date.UTC(2024, 10, 3, 12)));
+    let eot2 = Bazi.eotMinutes(jd2);
+    results.push({name: 'EoT 3 Nov 2024', expected: '+16 мин', actual: eot2.toFixed(2) + ' мин', ok: eot2 > 15.5 && eot2 < 16.8});
+    
+    // Тест 3: Ваша карта (9 февраля 1978, 10:00, СПб)
+    let chart1 = Bazi.build('1978-02-09', '10:00', 30.3351, 3, 'м', false);
+    let pillars1 = chart1.pillars;
+    let expected1 = '戊午甲寅壬寅甲辰';
+    let actual1 = Bazi.STEMS[pillars1.year[0]][0] + Bazi.BRANCHES[pillars1.year[1]][0] +
+                      Bazi.STEMS[pillars1.month[0]][0] + Bazi.BRANCHES[pillars1.month[1]][0] +
+                      Bazi.STEMS[pillars1.day[0]][0] + Bazi.BRANCHES[pillars1.day[1]][0] +
+                      Bazi.STEMS[pillars1.hour[0]][0] + Bazi.BRANCHES[pillars1.hour[1]][0];
+    results.push({name: 'Ваша карта (1978-02-09)', expected: expected1, actual: actual1, ok: actual1 === expected1});
+    
+    // Тест 4: Контрольная дата (1 января 2000, 12:00, Шанхай)
+    let chart2 = Bazi.build('2000-01-01', '12:00', 121.47, 8, 'м', false);
+    let pillars2 = chart2.pillars;
+    let expected2 = '己卯丙子戊午戊午';
+    let actual2 = Bazi.STEMS[pillars2.year[0]][0] + Bazi.BRANCHES[pillars2.year[1]][0] +
+                      Bazi.STEMS[pillars2.month[0]][0] + Bazi.BRANCHES[pillars2.month[1]][0] +
+                      Bazi.STEMS[pillars2.day[0]][0] + Bazi.BRANCHES[pillars2.day[1]][0] +
+                      Bazi.STEMS[pillars2.hour[0]][0] + Bazi.BRANCHES[pillars2.hour[1]][0];
+    results.push({name: 'Контроль (2000-01-01)', expected: expected2, actual: actual2, ok: actual2 === expected2});
+    
+    // Вывод результатов
+    let html = '<div class="test-panel"><h4>🧪 Тесты движка Ба-Цзы</h4>';
+    results.forEach(r => {
+        html += `<div class="test-result ${r.ok ? 'ok' : 'fail'}">
+            ${r.ok ? '✅' : '❌'} ${r.name}: ${r.actual} ${r.ok ? '' : '(ожидалось: ' + r.expected + ')'}
+        </div>`;
+    });
+    html += '</div>';
+    
+    let panel = document.createElement('div');
+    panel.innerHTML = html;
+    document.querySelector('.inner').insertBefore(panel, document.querySelector('.divider'));
+}
 </script>
 </body>
 </html>
