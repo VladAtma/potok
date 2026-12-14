@@ -1,13 +1,8 @@
 // Service Worker для приложения ПОТОК
 // Кэширует файлы для работы офлайн
 
-const CACHE_NAME = 'potok-v1';
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon.svg'
-];
+const CACHE_NAME = 'potok-v2';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 // Установка: кэшируем файлы при первом запуске
 self.addEventListener('install', function(event) {
