@@ -1,5 +1,5 @@
 const CACHE = 'potok-v2';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './geo.js'];
 self.addEventListener('install', function(e) {
   e.waitUntil(caches.open(CACHE).then(function(c) {
     return c.addAll(ASSETS);
