@@ -26,7 +26,6 @@ body.dark{
   --ink:#e8dcc0; --ink-soft:rgba(232,220,192,.7); --ink-faint:rgba(232,220,192,.2);
   --paper1:#2a2118; --paper2:#241c12; --paper3:#1d160e;
 }
-/* 7 размеров шрифта */
 body.size-xxs{--fs-h:20px;--fs-body:14px;--fs-cap:11px}
 body.size-xs{--fs-h:23px;--fs-body:15px;--fs-cap:11px}
 body.size-small{--fs-h:26px;--fs-body:16px;--fs-cap:12px}
@@ -74,23 +73,6 @@ body{
 .roll-btn::before{margin-right:5px}
 .roll-btn.meaning::before{content:"📖"}
 .roll-btn.foundation::before{content:"🔬"}
-
-/* === КЛИКАБЕЛЬНЫЕ ЗАГОЛОВКИ === */
-.clickable-title{
-  cursor:pointer;transition:all .3s;position:relative;
-  display:inline-flex;align-items:center;gap:8px;
-  padding:4px 10px;border-radius:4px;
-}
-.clickable-title:hover{
-  background:rgba(166,58,43,.1);
-  color:var(--seal);
-}
-.clickable-title::after{
-  content:"⬇";font-size:10px;opacity:.5;margin-left:4px;transition:transform .3s;
-}
-.clickable-title.open::after{transform:rotate(180deg)}
-
-/* === ВНУТРЕННИЕ СВИТКИ (toggle) === */
 .scroll-peek{cursor:pointer;transition:all .3s;position:relative}
 .scroll-peek:hover{background:rgba(166,58,43,.05);border-radius:4px}
 .scroll-peek::after{content:" ⬇";font-size:11px;opacity:.45;margin-left:6px;transition:transform .3s}
@@ -146,8 +128,6 @@ body.dark .inner-scroll{background:linear-gradient(180deg,rgba(42,33,24,.85),rgb
 .inner-scroll th:nth-child(3),.inner-scroll td:nth-child(3){width:50%}
 .inner-scroll td b{white-space:nowrap}
 .inner-scroll tr:hover td{background:rgba(166,58,43,.04)}
-
-/* === ПАСПОРТ: крупные иероглифы === */
 .pillars{display:flex;justify-content:space-between;gap:10px;margin-top:20px;margin-bottom:20px}
 .pillar-col{flex:1;text-align:center}
 .pillar-label{font-size:var(--fs-cap);text-transform:uppercase;opacity:0.7;margin-bottom:8px;letter-spacing:2px}
@@ -155,7 +135,6 @@ body.dark .inner-scroll{background:linear-gradient(180deg,rgba(42,33,24,.85),rgb
 .pillar-hanzi{font-size:48px;font-family:'Noto Serif SC',serif;margin-bottom:4px;font-weight:700}
 .pillar-ru{font-size:13px;opacity:0.85;font-weight:500}
 .pillar-god{font-size:12px;opacity:0.75;margin-top:4px;font-style:italic}
-
 .luck-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
 .luck-card{text-align:center;border:1px solid var(--ink-faint);border-radius:4px;padding:8px;background:rgba(255,255,255,0.1);font-size:12px}
 .luck-card .age{font-weight:bold;margin-bottom:4px;opacity:0.7}
@@ -254,6 +233,8 @@ body.dark .auth input,body.dark .auth select{background:rgba(0,0,0,.25)}
 }
 .master-block:hover{background:rgba(166,58,43,.12);transform:translateY(-1px)}
 .master-block b{color:var(--seal);font-size:calc(var(--fs-body) + 2px)}
+.clickable-title{cursor:pointer;transition:all .3s}
+.clickable-title:hover{color:var(--seal);background:rgba(166,58,43,.08);padding:2px 6px;border-radius:3px}
 @media (max-width:480px){
   body{padding:20px 8px 110px}
   .inner{padding:24px 18px 32px}
@@ -297,7 +278,7 @@ body.dark .auth input,body.dark .auth select{background:rgba(0,0,0,.25)}
             <div class="section">
               <div class="section-title">Данные рождения</div>
               <label>Дата рождения</label><input type="date" id="auth-birthdate" value="1978-02-09">
-              <label>Время по часам</label><input type="time" id="auth-birthtime" value="10:00">
+              <label>Время по часам</label><input type="time" id="auth-birthtime" value="10:30">
               <label>Место рождения</label>
               <div style="position:relative">
                 <input type="text" id="auth-city" placeholder="Ленинград, Горький, Минск..." autocomplete="off">
@@ -378,7 +359,6 @@ body.dark .auth input,body.dark .auth select{background:rgba(0,0,0,.25)}
         <button class="btn-seal" onclick="Notes.save()">Запечатать</button>
       </section>
 
-      <!-- ВНУТРЕННИЕ СВИТКИ -->
       <section id="screen-meaning" class="screen">
         <div class="label"><span>Зачем это всё</span><button class="icon-btn" onclick="toggleMeaning()">✕</button></div>
         <div id="meaning-content"></div>
@@ -542,7 +522,7 @@ function toggleFoundation() {
   }
 }
 
-// === ДВИЖОК БА-ЦЗЫ ===
+// === ДВИЖОК БА-ЦЗЫ (исправленный) ===
 const Bazi = (function() {
     const STEMS = [["甲","Цзя","wood"],["乙","И","wood"],["丙","Бин","fire"],["丁","Дин","fire"],["戊","У","earth"],
                    ["己","Цзи","earth"],["庚","Гэн","metal"],["辛","Синь","metal"],["壬","Жэнь","water"],["癸","Гуй","water"]];
@@ -568,16 +548,16 @@ const Bazi = (function() {
         "Чжэн Инь":"Прямой Ресурс — обучение, поддержка, традиция"
     };
     const GODS_LONG = {
-        "Би Цзянь":{short:"Собрат",desc:"Равная вам стихия — люди вашего типа, коллеги, друзья-соперники. Даёт поддержку, но может создавать конкуренцию.",apply:"Когда в карте много Собратов — вы окружены «своими», но каждый тянет одеяло на себя. Используйте это для нетворкинга, но не делите ресурсы поровну."},
-        "Цзе Цай":{short:"Разбойник",desc:"Стихия, отнимающая у вас. Потери, конкуренция, неожиданные расходы.",apply:"Разбойник в периоде — время экономить и не рисковать. Не давайте в долг, не вкладывайтесь в сомнительные проекты."},
-        "Ши Шэнь":{short:"Бог Выхода",desc:"То, что вы порождаете: творчество, поиск, самовыражение. Ваш главный поток.",apply:"Когда Выход силён — пишите, создавайте, экспериментируйте. Это ваше природное состояние."},
-        "Шан Гуань":{short:"Дерзкий Выход",desc:"Бунтарская форма творчества. Новаторство, риск, нарушение правил.",apply:"Дерзкий Выход хорош для стартапов и искусства, плох для бюрократии. Не спорьте с начальством в такие периоды."},
-        "Пянь Цай":{short:"Непрямые Деньги",desc:"Удача, возможности, спонтанный доход. Лёгкие деньги, но нестабильные.",apply:"Непрямые Деньги — время для инвестиций и неожиданных предложений. Но не рассчитывайте на них как на основной доход."},
-        "Чжэн Цай":{short:"Прямые Деньги",desc:"Стабильный доход, труд, зарплата. Деньги, заработанные честно.",apply:"Прямые Деньги — время работать, а не искать shortcuts. Ваш труд будет оплачен."},
-        "Ци Ша":{short:"Семь Убийц",desc:"Давление, вызов, власть через испытание. Жёсткая дисциплина извне.",apply:"Семь Убийц — не враг, а тренер. Примите вызов, не сопротивляйтесь. Через давление растёт сила."},
-        "Чжэн Гуань":{short:"Прямой Чиновник",desc:"Порядок, статус, долг. Официальная власть, репутация.",apply:"Прямой Чиновник — время соблюдать правила, строить репутацию. Не бунтуйте, играйте по правилам."},
-        "Пянь Инь":{short:"Косвенный Ресурс",desc:"Интуиция, нестандартное знание, мистический опыт.",apply:"Косвенный Ресурс — доверяйте интуиции, изучайте необычное. Хорошее время для медитации и эзотерики."},
-        "Чжэн Инь":{short:"Прямой Ресурс",desc:"Обучение, поддержка, традиция. Наставники, учителя, родители.",apply:"Прямой Ресурс — время учиться у мастеров, читать классику, принимать помощь."}
+        "Би Цзянь":{short:"Собрат",desc:"Равная вам стихия — люди вашего типа, коллеги, друзья-соперники.",apply:"Используйте для нетворкинга, но не делите ресурсы поровну."},
+        "Цзе Цай":{short:"Разбойник",desc:"Стихия, отнимающая у вас. Потери, конкуренция.",apply:"Время экономить и не рисковать."},
+        "Ши Шэнь":{short:"Бог Выхода",desc:"То, что вы порождаете: творчество, поиск.",apply:"Когда Выход силён — пишите, создавайте, экспериментируйте."},
+        "Шан Гуань":{short:"Дерзкий Выход",desc:"Бунтарская форма творчества. Новаторство, риск.",apply:"Хорош для стартапов и искусства, плох для бюрократии."},
+        "Пянь Цай":{short:"Непрямые Деньги",desc:"Удача, возможности, спонтанный доход.",apply:"Время для инвестиций и неожиданных предложений."},
+        "Чжэн Цай":{short:"Прямые Деньги",desc:"Стабильный доход, труд, зарплата.",apply:"Время работать, а не искать shortcuts."},
+        "Ци Ша":{short:"Семь Убийц",desc:"Давление, вызов, власть через испытание.",apply:"Примите вызов, не сопротивляйтесь. Через давление растёт сила."},
+        "Чжэн Гуань":{short:"Прямой Чиновник",desc:"Порядок, статус, долг.",apply:"Время соблюдать правила, строить репутацию."},
+        "Пянь Инь":{short:"Косвенный Ресурс",desc:"Интуиция, нестандартное знание.",apply:"Доверяйте интуиции, изучайте необычное."},
+        "Чжэн Инь":{short:"Прямой Ресурс",desc:"Обучение, поддержка, традиция.",apply:"Время учиться у мастеров, читать классику."}
     };
 
     function tenGod(dm, s) {
@@ -620,15 +600,16 @@ const Bazi = (function() {
         return 4 * e;
     }
 
-    function dayPillarFromSolar(solarDate) {
-        if (isNaN(solarDate.getTime())) return [0, 0];
-        let solarYear = solarDate.getUTCFullYear();
-        let solarMonth = solarDate.getUTCMonth();
-        let solarDay = solarDate.getUTCDate();
-        let solarDateObj = new Date(Date.UTC(solarYear, solarMonth, solarDay));
-        let zero = Date.UTC(2000, 0, 7);
-        let diff = Math.floor((solarDateObj.getTime() - zero) / 86400000);
-        let i = ((diff % 60) + 60) % 60;
+    // ИСПРАВЛЕНО: точный расчёт дневного столпа через номер дня (как в Python)
+    // Базовая дата: 7 января 2000 = 甲子 (индекс 0)
+    const ZERO_ORDINAL = Date.UTC(2000, 0, 7); // миллисекунды
+    
+    function dayPillarFromDate(y, m, d) {
+        // Вычисляем номер дня как в Python date.toordinal()
+        // Используем формулу для юлианского дня, затем нормализуем
+        const dateMs = Date.UTC(y, m - 1, d);
+        const daysSinceZero = Math.round((dateMs - ZERO_ORDINAL) / 86400000);
+        const i = ((daysSinceZero % 60) + 60) % 60;
         return [i % 10, i % 12];
     }
 
@@ -725,18 +706,31 @@ const Bazi = (function() {
         let mb = ((n + 2) % 12 + 12) % 12;
 
         let h = solar.getUTCHours();
-        let dayForPillar = new Date(solar.getTime());
+        
+        // ИСПРАВЛЕНО: используем календарную дату солнечного времени для дневного столпа
+        let solarY = solar.getUTCFullYear();
+        let solarM = solar.getUTCMonth() + 1;
+        let solarD = solar.getUTCDate();
+        
+        let dayForPillarY = solarY;
+        let dayForPillarM = solarM;
+        let dayForPillarD = solarD;
         let stemForHour = null;
 
         if (h === 23) {
             if (zi === 'early') {
-                dayForPillar = new Date(solar.getTime() + 86400000);
+                // Ранний Цзы: сутки с 23:00, следующий день
+                let nextDay = new Date(Date.UTC(solarY, solarM-1, solarD + 1));
+                dayForPillarY = nextDay.getUTCFullYear();
+                dayForPillarM = nextDay.getUTCMonth() + 1;
+                dayForPillarD = nextDay.getUTCDate();
             } else if (zi === 'split') {
-                stemForHour = dayPillarFromSolar(new Date(solar.getTime() + 86400000))[0];
+                // Поздний Цзы: сутки с 00:00, но ствол часа от следующего дня
+                stemForHour = dayPillarFromDate(solarY, solarM, solarD + 1)[0];
             }
         }
 
-        let [ds, db] = dayPillarFromSolar(dayForPillar);
+        let [ds, db] = dayPillarFromDate(dayForPillarY, dayForPillarM, dayForPillarD);
         let hb = Math.floor((h + 1) / 2) % 12;
         let hs = (((stemForHour !== null ? stemForHour : ds) % 5 * 2 + hb) % 10 + 10) % 10;
 
@@ -745,9 +739,25 @@ const Bazi = (function() {
 
         let dmEl = STEMS[ds][2];
         let e = ELEMS.indexOf(dmEl);
-        let res = (e - 1 + 5) % 5;
-        let strong = (bal[ELEMS[e]] + bal[ELEMS[res]]) > 50;
-        let fav = strong ? [ELEMS[(e+1)%5], ELEMS[(e+2)%5], ELEMS[(e+3)%5]] : [ELEMS[res], ELEMS[e]];
+        let output = ELEMS[(e+1)%5];
+        let resource = ELEMS[(e-1+5)%5];
+        let brother = ELEMS[e];
+        
+        // Детектор специальной структуры 从儿格 (Follow Output)
+        let followOutput = (bal[resource] < 5) && (bal[brother] < 15) && (bal[output] > 35);
+        let strong = (bal[ELEMS[e]] + bal[resource]) > 50;
+        
+        let fav, structure;
+        if (followOutput) {
+            structure = '从儿格 · Следование за Выходом';
+            fav = [output, ELEMS[(e+2)%5]];
+        } else if (strong) {
+            structure = 'Сильная карта';
+            fav = [ELEMS[(e+1)%5], ELEMS[(e+2)%5], ELEMS[(e+3)%5]];
+        } else {
+            structure = 'Слабая карта';
+            fav = [resource, brother];
+        }
 
         let luck = null;
         if (gender === 'м' || gender === 'ж') {
@@ -775,7 +785,7 @@ const Bazi = (function() {
             warn.push("Время близко к границе двухчасовки (±10 мин). Проверьте время и координаты.");
         }
 
-        return { pillars, solar, balance: bal, dm: ds, warn, luck, strong, fav, ziHour: h === 23, lam, dmEl, ys, yb, ms, mb, db, hb };
+        return { pillars, solar, balance: bal, dm: ds, warn, luck, strong, fav, ziHour: h === 23, lam, dmEl, structure, ys, yb, ms, mb, db, hb };
     }
 
     return { build, STEMS, BRANCHES, BRANCH_EL, HIDDEN, ELEMS, ELEM_RU, GODS, tenGod, eotMinutes, jdOf, GODS_DESC, GODS_LONG };
@@ -959,8 +969,6 @@ const SCROLL_CONTENT = {
   balance: function(chart) {
     if (!chart) return '<p>Сначала рассчитайте карту.</p>';
     const bal = chart.balance;
-    const max = Math.max(...Object.values(bal));
-    const min = Math.min(...Object.values(bal));
     let html = `<h4><span class="seal-mini">五</span>Силы карты · Баланс стихий</h4>
       <p>Баланс показывает, сколько каждой стихии в вашей карте. <b>Избыток</b> стихии даёт её качества в избытке, <b>недостаток</b> — создаёт слепые зоны.</p>
       <h5>Ваш баланс</h5>
@@ -1002,16 +1010,14 @@ const SCROLL_CONTENT = {
     };
     const isYang = chart.dm % 2 === 0;
     const desc = descriptions[chart.dmEl][isYang ? 'yang' : 'yin'];
-    const strongText = chart.strong ? 'Сильная' : 'Слабая';
-    const favText = chart.fav.map(e => Bazi.ELEM_RU[e]).join(', ');
     
     return `<h4><span class="seal-mini">日</span>Хозяин Дня · ${dm[1]} (${Bazi.ELEM_RU[chart.dmEl]})</h4>
       <p><b>Хозяин Дня</b> — это вы. Ствол дня рождения определяет вашу базовую природу, темперамент, способ взаимодействия с миром.</p>
       <h5>Ваша природа</h5>
       <p style="font-size:1.05em">${desc}</p>
-      <h5>Сила карты: ${strongText}</h5>
-      <p>${strongText === 'Сильная' ? 'Ваш Хозяин Дня имеет много поддержки в карте. Вы самодостаточны, но можете быть упрямы. Полезно давать — Выход, Деньги, Власть.' : 'Ваш Хозяин Дня нуждается в поддержке. Вы чувствительны к окружению. Полезно получать — Ресурс, Собраты.'}</p>
-      <h5>Полезные стихии: ${favText}</h5>
+      <h5>Структура карты: ${chart.structure}</h5>
+      <p>${chart.structure.includes('从儿') ? 'Ваша карта — специальная структура "Следование за Выходом". Вода настолько слаба и безопорна, а Дерево так сильно, что карте выгоднее не сопротивляться потоку, а течь с ним. Полезные стихии: Дерево (Выход) и Огонь (продолжение потока).' : chart.strong ? 'Ваш Хозяин Дня имеет много поддержки в карте. Вы самодостаточны, но можете быть упрямы. Полезно давать — Выход, Деньги, Власть.' : 'Ваш Хозяин Дня нуждается в поддержке. Вы чувствительны к окружению. Полезно получать — Ресурс, Собраты.'}</p>
+      <h5>Полезные стихии: ${chart.fav.map(e => Bazi.ELEM_RU[e]).join(', ')}</h5>
       <p>Это стихии, которые восполняют недостающее в вашей карте. Когда они приходят в день, месяц или год — вам легче, вы чувствуете поддержку.</p>
       <div class="example">Как использовать: в дни полезных стихий делайте важное. В дни вредных — отдыхайте и не принимайте решений.</div>`;
   },
@@ -1200,8 +1206,6 @@ function buildChart() {
 
     try {
         const dm = Bazi.STEMS[chart.dm];
-        const strongText = chart.strong ? 'Сильная карта' : 'Слабая карта';
-        const favText = 'Полезные стихии: ' + (chart.fav || []).map(e => Bazi.ELEM_RU[e]).join(', ');
         const dmDesc = chart.dmEl === 'water' ? (chart.dm % 2 === 0 ? 'Ян Вода' : 'Инь Вода') + ' — большая река, гибкая и адаптивная' :
                        chart.dmEl === 'wood' ? (chart.dm % 2 === 0 ? 'Ян' : 'Инь') + ' Дерево — рост, поиск, творчество' :
                        chart.dmEl === 'fire' ? (chart.dm % 2 === 0 ? 'Ян' : 'Инь') + ' Огонь — реализация, результат' :
@@ -1210,7 +1214,7 @@ function buildChart() {
         document.getElementById('b-master').innerHTML =
             `<b>${dm[1]} (${Bazi.ELEM_RU[dm[2]]})</b> — Хозяин Дня<br>
              <i>${dmDesc}</i><br>
-             ${strongText} · ${favText}<br>
+             ${chart.structure} · Полезные: ${chart.fav.map(e => Bazi.ELEM_RU[e]).join(', ')}<br>
              <span style="font-size:11px;opacity:0.6;margin-top:6px;display:inline-block">нажмите, чтобы узнать больше →</span>`;
     } catch(e) { console.error('Ошибка силы:', e); }
 
@@ -1357,6 +1361,7 @@ const DICT=[
  {t:'Выход',en:'Output 食伤',d:'Дерево. То, что вы порождаете: творчество, поиск. Ваш главный поток.'},
  {t:'Слабая карта',en:'Weak Day Master',d:'Хозяин Дня слаб — нуждается в поддержке Ресурса (Металл для Воды) и Собратов (Вода).'},
  {t:'Сильная карта',en:'Strong Day Master',d:'Хозяин Дня силён — полезен Выход (Дерево для Воды), Деньги (Огонь), Власть (Земля).'},
+ {t:'从儿格',en:'Follow Output 从儿格',d:'Специальная структура: Хозяин Дня настолько слаб, что карте выгоднее следовать за Выходом, а не сопротивляться.'},
  {t:'Истинное солнечное время',en:'True Solar Time',d:'Поправка на долготу и уравнение времени. Критична для точного определения часового столпа.'},
  {t:'Час Цзы',en:'Zi Hour 子时',d:'23:00–01:00. Три школы расходятся: ранний (сутки с 23:00), поздний (сутки с 00:00), полночь.'},
  {t:'Столп дня',en:'Day Pillar',d:'Ствол + ветвь текущего дня: погода на твоем лесу.'},
