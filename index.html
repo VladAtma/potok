@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>流 · Поток — Свиток дня</title>
+<title>流 · Поток — Ба-Цзы ежедневник</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#a63a2b">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,10 +12,10 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}</script>
 <script src="geo.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#2e2417; --ink-soft:rgba(46,36,23,.55); --ink-faint:rgba(46,36,23,.18);
+  --ink:#2e2417; --ink-soft:rgba(46,36,23,.62); --ink-faint:rgba(46,36,23,.2);
   --seal:#a63a2b; --seal-soft:rgba(166,58,43,.12);
   --paper1:#efe3c6; --paper2:#e6d6b2; --paper3:#dcc99f;
   --wood1:#1c1512; --wood2:#0e0a08;
@@ -23,12 +23,17 @@
   --c-wood:#4a8c4a; --c-fire:#c8503a; --c-earth:#b08a3e; --c-metal:#8a8d96; --c-water:#3d6f9e;
 }
 body.dark{
-  --ink:#e8dcc0; --ink-soft:rgba(232,220,192,.6); --ink-faint:rgba(232,220,192,.18);
+  --ink:#e8dcc0; --ink-soft:rgba(232,220,192,.7); --ink-faint:rgba(232,220,192,.2);
   --paper1:#2a2118; --paper2:#241c12; --paper3:#1d160e;
 }
+/* 7 размеров шрифта */
+body.size-xxs{--fs-h:20px;--fs-body:14px;--fs-cap:11px}
+body.size-xs{--fs-h:23px;--fs-body:15px;--fs-cap:11px}
 body.size-small{--fs-h:26px;--fs-body:16px;--fs-cap:12px}
 body.size-medium{--fs-h:34px;--fs-body:18px;--fs-cap:13px}
 body.size-large{--fs-h:42px;--fs-body:22px;--fs-cap:15px}
+body.size-xl{--fs-h:48px;--fs-body:24px;--fs-cap:16px}
+body.size-xxl{--fs-h:54px;--fs-body:26px;--fs-cap:17px}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
 body{
@@ -54,45 +59,120 @@ body{
 .top .pillar .cn{font-size:calc(var(--fs-h) * 1.25)}
 .top .pillar .ru{font-weight:500}
 .top .pillar .en{font-size:var(--fs-body);color:var(--ink-soft);font-style:italic}
-.desc{margin-top:14px;font-size:calc(var(--fs-body) - 1px);color:var(--ink);opacity:.92}
+.desc{margin-top:14px;font-size:calc(var(--fs-body) - 1px);color:var(--ink);opacity:.95}
 .desc b{color:var(--seal);font-weight:600}
 .desc .line{margin:5px 0}
-.rational-wrap{margin-top:26px;margin-bottom:26px}
-.rational-title{font-size:var(--fs-cap);letter-spacing:3px;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:5px 0 8px 0;transition:color 0.3s;border-bottom:1px dashed var(--ink-faint)}
-.rational-title:hover{color:var(--seal)}
-.rational-title .ico{font-size:16px}
-.rational-title .arrow{margin-left:auto;font-size:12px;transition:transform 0.4s}
-.rational-title.open .arrow{transform:rotate(180deg)}
-.rational-content{max-height:0;overflow:hidden;transition:max-height 0.4s ease-out,opacity 0.4s,padding 0.4s;opacity:0;padding:0 18px;border-left:2px solid var(--ink-faint);background:rgba(255,255,255,0.05);border-radius:0 4px 4px 0;font-size:calc(var(--fs-body) - 2px);color:var(--ink-soft);line-height:1.65}
-body.dark .rational-content{background:rgba(0,0,0,0.1)}
-.rational-content.open{max-height:800px;opacity:1;padding:16px 18px;margin-top:10px}
-.rational-content p{margin:6px 0}
-.rational-content b{color:var(--ink);font-weight:600}
-.calc-grid{display:flex;flex-direction:column;gap:15px;margin-bottom:20px}
-.calc-row{display:flex;gap:10px;flex-wrap:wrap}
-.calc-row>*{flex:1;min-width:120px}
-input[type="date"],input[type="time"],input[type="text"],select{width:100%;padding:12px;border:1px solid var(--ink-faint);border-radius:2px;background:rgba(255,255,255,0.2);color:var(--ink);font-family:inherit;font-size:var(--fs-body)}
-body.dark input,body.dark select{background:rgba(0,0,0,0.2)}
-#citySearch{position:relative}
-#citySuggest{display:none;position:absolute;top:100%;left:0;right:0;z-index:100;max-height:200px;overflow-y:auto;background:var(--paper1);border:1px solid var(--ink-faint);border-radius:2px;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
-#citySuggest div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--ink-faint);font-size:14px;color:var(--ink)}
-#citySuggest div:hover{background:rgba(166,58,43,0.1)}
+.roll-btn{
+  position:absolute;top:7px;right:70px;z-index:10;
+  padding:6px 14px;border:1.5px solid rgba(46,36,23,.35);border-radius:12px;
+  background:rgba(246,236,210,.92);color:#5a4630;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;font-family:inherit;font-weight:600;
+}
+.roll-btn:hover{background:var(--seal);color:#f6ecd2;border-color:var(--seal);box-shadow:0 2px 8px rgba(166,58,43,.4)}
+.roll-btn.active{background:var(--seal);color:#f6ecd2;border-color:var(--seal)}
+.roll-btn::before{margin-right:5px}
+.roll-btn.meaning::before{content:"📖"}
+.roll-btn.foundation::before{content:"🔬"}
+
+/* === КЛИКАБЕЛЬНЫЕ ЗАГОЛОВКИ === */
+.clickable-title{
+  cursor:pointer;transition:all .3s;position:relative;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:4px 10px;border-radius:4px;
+}
+.clickable-title:hover{
+  background:rgba(166,58,43,.1);
+  color:var(--seal);
+}
+.clickable-title::after{
+  content:"⬇";font-size:10px;opacity:.5;margin-left:4px;transition:transform .3s;
+}
+.clickable-title.open::after{transform:rotate(180deg)}
+
+/* === ВНУТРЕННИЕ СВИТКИ (toggle) === */
+.scroll-peek{cursor:pointer;transition:all .3s;position:relative}
+.scroll-peek:hover{background:rgba(166,58,43,.05);border-radius:4px}
+.scroll-peek::after{content:" ⬇";font-size:11px;opacity:.45;margin-left:6px;transition:transform .3s}
+.scroll-peek.open::after{transform:rotate(180deg)}
+.inner-scroll{
+  max-height:0;overflow:hidden;transition:max-height .5s ease-out,opacity .4s,padding .4s;
+  opacity:0;padding:0 18px;margin-top:0;
+  background:linear-gradient(180deg,rgba(239,227,198,.55),rgba(230,214,178,.35));
+  border-left:2px solid var(--seal);border-radius:0 4px 4px 0;
+  font-size:calc(var(--fs-body) - 1px);color:var(--ink);line-height:1.7;
+}
+body.dark .inner-scroll{background:linear-gradient(180deg,rgba(42,33,24,.85),rgba(36,28,18,.65))}
+.inner-scroll.open{max-height:4000px;opacity:1;padding:18px;margin-top:14px}
+.inner-scroll h4{
+  font-family:'Ma Shan Zheng',serif;font-size:calc(var(--fs-body) + 4px);
+  color:var(--seal);margin-bottom:12px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px dashed var(--ink-faint);padding-bottom:8px;
+}
+.inner-scroll h4 .seal-mini{
+  width:28px;height:28px;border:2px solid var(--seal);border-radius:3px;
+  display:inline-grid;place-items:center;font-size:14px;transform:rotate(-5deg);
+  background:var(--seal-soft);font-family:'Noto Serif SC',serif;flex-shrink:0;
+}
+.inner-scroll h5{
+  font-size:var(--fs-cap);letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink);margin:14px 0 6px;font-weight:700;
+}
+.inner-scroll p{margin:6px 0;color:var(--ink)}
+.inner-scroll b{color:var(--seal);font-weight:600}
+.inner-scroll ul{margin:8px 0 8px 20px}
+.inner-scroll li{margin:4px 0}
+.inner-scroll .example{
+  background:rgba(166,58,43,.06);border-left:3px solid var(--seal);
+  padding:10px 14px;margin:10px 0;border-radius:0 3px 3px 0;font-style:italic;
+}
+.inner-scroll table{
+  width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;
+  table-layout:fixed;
+}
+.inner-scroll th,.inner-scroll td{
+  text-align:left;padding:10px 8px;
+  border-bottom:1px dashed var(--ink-faint);
+  vertical-align:top;
+  line-height:1.5;
+}
+.inner-scroll th{
+  color:var(--ink);font-weight:600;
+  border-bottom:2px solid var(--ink-faint);
+  text-transform:uppercase;letter-spacing:1px;font-size:12px;
+}
+.inner-scroll th:nth-child(1),.inner-scroll td:nth-child(1){width:28%}
+.inner-scroll th:nth-child(2),.inner-scroll td:nth-child(2){width:22%}
+.inner-scroll th:nth-child(3),.inner-scroll td:nth-child(3){width:50%}
+.inner-scroll td b{white-space:nowrap}
+.inner-scroll tr:hover td{background:rgba(166,58,43,.04)}
+
+/* === ПАСПОРТ: крупные иероглифы === */
 .pillars{display:flex;justify-content:space-between;gap:10px;margin-top:20px;margin-bottom:20px}
 .pillar-col{flex:1;text-align:center}
-.pillar-label{font-size:var(--fs-cap);text-transform:uppercase;opacity:0.7;margin-bottom:8px}
-.pillar-box{border:1px solid var(--ink-faint);border-radius:4px;padding:10px 5px;background:rgba(255,255,255,0.1);margin-bottom:8px}
-.pillar-hanzi{font-size:32px;font-family:'Noto Serif SC',serif;margin-bottom:4px}
-.pillar-ru{font-size:12px;opacity:0.8}
+.pillar-label{font-size:var(--fs-cap);text-transform:uppercase;opacity:0.7;margin-bottom:8px;letter-spacing:2px}
+.pillar-box{border:1px solid var(--ink-faint);border-radius:4px;padding:14px 5px;background:rgba(255,255,255,0.1);margin-bottom:8px}
+.pillar-hanzi{font-size:48px;font-family:'Noto Serif SC',serif;margin-bottom:4px;font-weight:700}
+.pillar-ru{font-size:13px;opacity:0.85;font-weight:500}
+.pillar-god{font-size:12px;opacity:0.75;margin-top:4px;font-style:italic}
+
 .luck-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
 .luck-card{text-align:center;border:1px solid var(--ink-faint);border-radius:4px;padding:8px;background:rgba(255,255,255,0.1);font-size:12px}
 .luck-card .age{font-weight:bold;margin-bottom:4px;opacity:0.7}
 .luck-card .hanzi{font-size:18px;font-family:'Noto Serif SC',serif}
 .balance-bars{display:flex;flex-direction:column;gap:6px;margin-top:15px}
 .bal-row{display:flex;align-items:center;gap:8px;font-size:13px}
-.bal-label{width:60px;text-align:right;opacity:0.7}
+.bal-label{width:60px;text-align:right;opacity:0.8}
 .bal-bar{flex:1;height:8px;background:rgba(255,255,255,0.2);border-radius:4px;overflow:hidden}
 .bal-fill{height:100%;border-radius:4px}
-.bal-val{width:40px;text-align:right;font-size:12px;opacity:0.7}
+.bal-val{width:40px;text-align:right;font-size:12px;opacity:0.8}
+.radar-wrap{margin-top:20px;display:flex;justify-content:center}
+.radar-wrap svg{max-width:320px;width:100%}
+.gods-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}
+.gods-table td{padding:8px 10px;border-bottom:1px solid var(--ink-faint);color:var(--ink)}
+.gods-table td:first-child{font-weight:600;color:var(--seal)}
+.gods-table td:last-child{opacity:0.8;font-style:italic}
+.gods-table tr.present td{background:rgba(166,58,43,.04)}
 .warn-msg{color:var(--seal);font-size:13px;text-align:center;margin-top:10px;padding:10px;border:1px solid var(--seal-soft);border-radius:4px;background:var(--seal-soft)}
 .zi-notice{margin-top:15px;padding:12px;border:1px dashed var(--seal);border-radius:4px;background:rgba(166,58,43,0.05);font-size:13px}
 .zi-notice h4{margin-bottom:8px;color:var(--seal)}
@@ -102,8 +182,13 @@ body.dark input,body.dark select{background:rgba(0,0,0,0.2)}
 .advice-card .advice-text,.advice-card-quote .advice-text{font-size:calc(var(--fs-body) + 4px);font-weight:500;line-height:1.55;color:var(--ink);font-style:italic}
 .divider{height:2px;margin:26px 0;position:relative;background:linear-gradient(90deg,transparent,var(--ink-faint) 12%,var(--ink-faint) 88%,transparent)}
 .divider::after{content:"❖";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper2);padding:0 10px;color:var(--ink-soft);font-size:12px}
-.label{font-size:var(--fs-cap);letter-spacing:3px;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.mode-badge{display:inline-block;padding:6px 16px;border:1.5px solid var(--seal);color:var(--seal);border-radius:2px;font-size:var(--fs-cap);letter-spacing:2px;text-transform:uppercase;background:var(--seal-soft);margin-bottom:8px}
+.label{font-size:var(--fs-cap);letter-spacing:3px;text-transform:uppercase;color:var(--ink);display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:600}
+.mode-badge{
+  display:inline-block;padding:8px 20px;border:1.5px solid var(--seal);color:var(--seal);
+  border-radius:2px;font-size:var(--fs-cap);letter-spacing:2px;text-transform:uppercase;
+  background:var(--seal-soft);margin:16px 0;cursor:pointer;transition:all .3s;
+}
+.mode-badge:hover{background:var(--seal);color:#f6ecd2}
 .ex-list{display:flex;flex-direction:column}
 .ex{padding:15px 6px;border-bottom:1px dashed var(--ink-faint);cursor:pointer;transition:background .2s,padding .2s}
 .ex:hover,.ex.sel{background:rgba(166,58,43,.06);padding-left:14px}
@@ -134,7 +219,6 @@ body.dark .cd{background:rgba(0,0,0,.2)}
 .cd .p{font-family:'Noto Serif SC',serif}
 .cd.wood{background:rgba(90,140,70,.18)}.cd.fire{background:rgba(190,80,50,.16)}.cd.earth{background:rgba(150,115,60,.18)}.cd.metal{background:rgba(140,140,145,.16)}.cd.water{background:rgba(70,110,150,.16)}
 .cd.today{border:2px solid var(--seal)}
-body.dark input[type=text]{background:rgba(0,0,0,.25)}
 .item{padding:16px 6px;border-bottom:1px dashed var(--ink-faint)}
 .item .term{font-weight:600;color:var(--seal);font-size:calc(var(--fs-body) + 1px)}
 .item .en2{color:var(--ink-soft);font-size:var(--fs-cap);margin-left:8px;font-style:italic}
@@ -142,33 +226,45 @@ body.dark input[type=text]{background:rgba(0,0,0,.25)}
 .item .date{font-size:var(--fs-cap);color:var(--ink-soft);letter-spacing:1px}
 .grp{padding:20px 6px;border-bottom:1px dashed var(--ink-faint)}
 .grp h3{font-size:var(--fs-body);font-weight:600;letter-spacing:1px;margin-bottom:14px}
-.sel{display:flex;gap:10px}
-.sel button{flex:1;padding:12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;cursor:pointer;border-radius:2px}
+.sel{display:flex;gap:10px;flex-wrap:wrap}
+.sel button{flex:1;min-width:40px;padding:12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;cursor:pointer;border-radius:2px}
 .sel button:hover{background:var(--ink);color:var(--paper1)}
-.sel .a1{font-size:14px}.sel .a2{font-size:19px}.sel .a3{font-size:24px}
+.sel button.active{background:var(--seal);color:#f6ecd2;border-color:var(--seal)}
+.sel .a1{font-size:12px}.sel .a2{font-size:15px}.sel .a3{font-size:18px}.sel .a4{font-size:21px}.sel .a5{font-size:24px}.sel .a6{font-size:27px}.sel .a7{font-size:30px}
 .toast{position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-80px);z-index:99;background:var(--seal);color:#f6ecd2;padding:12px 26px;border-radius:3px;font-size:var(--fs-cap);letter-spacing:1px;transition:transform .4s;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .auth{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .auth h1{font-size:64px;font-weight:400}
-.auth .sub{color:var(--ink-soft);margin:10px 0 40px;letter-spacing:2px}
-.auth .form{width:100%;max-width:320px;text-align:left}
-.auth label{display:block;font-size:var(--fs-cap);letter-spacing:2px;color:var(--ink-soft);margin:14px 0 6px;text-transform:uppercase}
-.auth input{width:100%;padding:13px;border:1px solid var(--ink-faint);border-radius:2px;background:rgba(255,255,255,.25);color:var(--ink);font-family:inherit;font-size:var(--fs-body)}
-body.dark .auth input{background:rgba(0,0,0,.25)}
+.auth .sub{color:var(--ink-soft);margin:10px 0 30px;letter-spacing:2px}
+.auth .form{width:100%;max-width:340px;text-align:left}
+.auth label{display:block;font-size:var(--fs-cap);letter-spacing:2px;color:var(--ink);margin:12px 0 5px;text-transform:uppercase;font-weight:600}
+.auth input,.auth select{width:100%;padding:13px;border:1px solid var(--ink-faint);border-radius:2px;background:rgba(255,255,255,.25);color:var(--ink);font-family:inherit;font-size:var(--fs-body)}
+body.dark .auth input,body.dark .auth select{background:rgba(0,0,0,.25)}
+.auth .section{margin-top:18px;padding-top:18px;border-top:1px dashed var(--ink-faint)}
+.auth .section-title{font-size:var(--fs-cap);letter-spacing:3px;text-transform:uppercase;color:var(--seal);margin-bottom:10px;font-weight:700}
 .icon-btn{background:none;border:none;color:var(--ink-soft);font-size:22px;cursor:pointer;font-family:'Noto Serif SC',serif}
 .font-zoom{position:fixed;top:16px;right:16px;z-index:60;display:flex;gap:6px}
 .font-zoom button{width:40px;height:40px;border-radius:50%;background:rgba(14,10,8,.85);color:#f6ecd2;border:1px solid rgba(232,220,192,.3);font-size:18px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);transition:all .2s}
 .font-zoom button:hover{background:var(--seal);border-color:var(--seal)}
 .font-zoom button:active{transform:scale(.92)}
+.master-block{
+  margin-top:15px;padding:16px;border:1.5px solid var(--seal);border-radius:4px;
+  background:linear-gradient(135deg,rgba(166,58,43,.06),rgba(166,58,43,.02));
+  text-align:center;cursor:pointer;transition:all .3s;
+}
+.master-block:hover{background:rgba(166,58,43,.12);transform:translateY(-1px)}
+.master-block b{color:var(--seal);font-size:calc(var(--fs-body) + 2px)}
 @media (max-width:480px){
   body{padding:20px 8px 110px}
   .inner{padding:24px 18px 32px}
   .advice-card,.advice-card-quote{padding:18px 16px}
   .seal{width:44px;height:44px;font-size:22px;top:14px;right:14px}
+  .roll-btn{right:56px;font-size:10px;padding:4px 10px}
   .font-zoom{top:10px;right:10px}
   .font-zoom button{width:36px;height:36px;font-size:16px}
   .pillars{flex-wrap:wrap}
   .pillar-col{min-width:45%}
+  .pillar-hanzi{font-size:40px}
 }
 </style>
 </head>
@@ -183,8 +279,10 @@ body.dark .auth input{background:rgba(0,0,0,.25)}
   <button onclick="Settings.zoomIn()" title="Увеличить">A+</button>
 </div>
 
-<div class="scroll-wrap">
-  <div class="roll top"></div>
+<div class="scroll-wrap" id="main-scroll">
+  <div class="roll top">
+    <button class="roll-btn meaning" id="btn-meaning" onclick="toggleMeaning()">Смысл</button>
+  </div>
   <div class="paper">
     <div class="seal brush">流</div>
     <div class="inner">
@@ -192,10 +290,29 @@ body.dark .auth input{background:rgba(0,0,0,.25)}
       <section id="screen-auth" class="screen active">
         <div class="auth">
           <h1 class="brush">流</h1>
-          <div class="sub">СВИТОК ДНЯ · ПОТОК</div>
+          <div class="sub">БА-ЦЗЫ ЕЖЕДНЕВНИК</div>
           <div class="form">
             <label>Имя</label><input id="auth-name" placeholder="Владислав">
             <label>Телефон</label><input id="auth-phone" type="tel" placeholder="+7 900 000 00 00">
+            <div class="section">
+              <div class="section-title">Данные рождения</div>
+              <label>Дата рождения</label><input type="date" id="auth-birthdate" value="1978-02-09">
+              <label>Время по часам</label><input type="time" id="auth-birthtime" value="10:00">
+              <label>Место рождения</label>
+              <div style="position:relative">
+                <input type="text" id="auth-city" placeholder="Ленинград, Горький, Минск..." autocomplete="off">
+                <div id="citySuggest"></div>
+              </div>
+              <div style="font-size:12px;color:var(--ink-soft);margin-top:5px" id="city-info">Выберите город из списка</div>
+              <label>Пол</label>
+              <select id="auth-gender"><option value="м">Мужской</option><option value="ж">Женский</option></select>
+              <label>Граница суток (для часа 23:00–24:00)</label>
+              <select id="auth-zi">
+                <option value="split">Поздний Цзы (сутки с 00:00)</option>
+                <option value="early">Ранний Цзы (сутки с 23:00)</option>
+                <option value="midnight">Полночь (сутки с 00:00, ствол от текущего дня)</option>
+              </select>
+            </div>
             <button class="btn-seal" onclick="Auth.login()">Развернуть свиток</button>
           </div>
         </div>
@@ -210,106 +327,127 @@ body.dark .auth input{background:rgba(0,0,0,.25)}
 
         <div class="advice-card">
           <div class="advice-label"><span class="ico">🧭</span>Навигация дня</div>
-          <div class="advice-text" id="advice-text"></div>
+          <div class="advice-text scroll-peek" id="advice-text" onclick="toggleInner('nav')"></div>
+          <div class="inner-scroll" id="inner-nav"></div>
         </div>
 
         <div class="advice-card-quote">
           <div class="advice-label"><span class="ico">📜</span>Наставление дня</div>
-          <div class="advice-text" id="quote-text"></div>
-        </div>
-
-        <div class="rational-wrap">
-          <div class="rational-title" onclick="toggleRational()" id="rat-title">
-            <span class="ico">⚖️</span> Рациональный взгляд
-            <span class="arrow">▼</span>
-          </div>
-          <div class="rational-content" id="rat-content">
-            <p><b>Ба-Цзы — это не предсказание судьбы.</b> Это циклическая система самонаблюдения, построенная на тысячелетних наблюдениях за тем, как природные ритмы влияют на психику. Сегодняшний «столп дня» — это <b>метафора погоды для вашего внутреннего состояния</b>.</p>
-            <p>Используйте это как <b>инструмент настройки внимания</b>: если день «деревянный» — обратите внимание на поиск и рост; если «земляной» — на устойчивость и границы. Решение всегда остаётся за вами.</p>
-          </div>
+          <div class="advice-text scroll-peek" id="quote-text" onclick="toggleInner('quote')"></div>
+          <div class="inner-scroll" id="inner-quote"></div>
         </div>
 
         <div class="divider"></div>
 
-        <div class="label">Моя карта (Ба-Цзы)</div>
-        <div id="bazi-form-wrap">
-            <div class="calc-grid">
-                <div class="calc-row">
-                    <input type="date" id="birthDate" value="1978-02-09">
-                    <input type="time" id="birthTime" value="10:00">
-                </div>
-                <div class="calc-row">
-                    <select id="b-gender"><option value="м">Мужской</option><option value="ж">Женский</option></select>
-                    <select id="ziSchool">
-                        <option value="split">Поздний Цзы (сутки с 00:00)</option>
-                        <option value="early">Ранний Цзы (сутки с 23:00)</option>
-                        <option value="midnight">Полночь (сутки с 00:00)</option>
-                    </select>
-                </div>
-                <div class="calc-row" style="position:relative;">
-                    <input type="text" id="citySearch" placeholder="Начните вводить город (Ленинград, Горький...)" autocomplete="off">
-                    <div id="citySuggest"></div>
-                </div>
-                <div class="calc-row" style="font-size:12px; color:var(--ink-soft);">
-                    <span id="cityInfo">Выберите город из списка</span>
-                </div>
-                <input type="hidden" id="cityData" value="">
-                <div class="calc-row">
-                    <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">
-                        <input type="checkbox" id="old-style" style="width:auto;">
-                        Дата по старому стилю (до 14.02.1918)
-                    </label>
-                </div>
-                <button class="btn-seal" onclick="buildChart()">Рассчитать столпы</button>
-            </div>
+        <div class="label">Мой паспорт (Ба-Цзы)</div>
+        <div id="bazi-result" style="display:none;">
+            <div style="font-size:13px; text-align:center; color:var(--ink-soft); margin-bottom:10px;" id="b-solar-info"></div>
+            <div class="pillars" id="b-pillars"></div>
             
-            <div id="bazi-result" style="display:none;">
-                <div style="font-size:13px; text-align:center; color:var(--ink-soft); margin-bottom:10px;" id="b-solar-info"></div>
-                <div class="pillars" id="b-pillars"></div>
-                <div id="b-balance"></div>
-                <div id="b-strength" style="margin-top:15px; text-align:center; font-size:14px;"></div>
-                <div id="b-luck-wrap" style="display:none;">
-                    <div class="label" style="font-size:11px;">Периоды удачи (Да Юнь)</div>
-                    <div class="luck-grid" id="b-luck-grid"></div>
-                </div>
-                <div id="b-zi-notice"></div>
-                <div class="warn-msg" id="b-warn" style="display:none;"></div>
+            <div class="label" style="margin-top:20px">
+              <span class="clickable-title" onclick="openScroll('gods')">Роли стихий</span>
             </div>
+            <table class="gods-table" id="b-gods"></table>
+            
+            <div class="label" style="margin-top:20px">
+              <span class="clickable-title" onclick="openScroll('balance')">Силы карты</span>
+            </div>
+            <div id="b-balance"></div>
+            <div class="radar-wrap" id="b-radar"></div>
+            
+            <div id="b-master" class="master-block" onclick="openScroll('master')"></div>
+            
+            <div id="b-luck-wrap" style="display:none;">
+                <div class="label" style="font-size:11px;margin-top:20px">
+                  <span class="clickable-title" onclick="openScroll('luck')">Периоды жизни (Да Юнь)</span>
+                </div>
+                <div class="luck-grid" id="b-luck-grid"></div>
+            </div>
+            <div id="b-zi-notice"></div>
         </div>
 
-        <div class="mode-badge" id="mode-badge"></div>
+        <div style="text-align:center">
+          <div class="mode-badge" id="mode-badge" onclick="openScroll('mode')"></div>
+        </div>
         <div class="label">Практика дня <button class="dice brush" onclick="Ex.shuffle()" title="Перемешать">換</button></div>
         <div class="ex-list" id="exercise-list"></div>
-        
+
         <div class="divider"></div>
         <div class="label">Напоследок</div>
         <textarea id="note-text" placeholder="Что ты заметил сегодня?"></textarea>
         <button class="btn-seal" onclick="Notes.save()">Запечатать</button>
       </section>
 
+      <!-- ВНУТРЕННИЕ СВИТКИ -->
+      <section id="screen-meaning" class="screen">
+        <div class="label"><span>Зачем это всё</span><button class="icon-btn" onclick="toggleMeaning()">✕</button></div>
+        <div id="meaning-content"></div>
+        <div style="text-align:center;margin-top:20px"><button class="btn-ink" onclick="toggleMeaning()">← Вернуться к свитку дня</button></div>
+      </section>
+
+      <section id="screen-foundation" class="screen">
+        <div class="label"><span>Математическая модель</span><button class="icon-btn" onclick="toggleFoundation()">✕</button></div>
+        <div id="foundation-content"></div>
+        <div style="text-align:center;margin-top:20px"><button class="btn-ink" onclick="toggleFoundation()">← Вернуться к смыслу</button></div>
+      </section>
+
+      <section id="screen-gods" class="screen">
+        <div class="label"><span>Роли стихий · 10 Богов</span><button class="icon-btn" onclick="show('home')">✕</button></div>
+        <div id="gods-content"></div>
+        <div style="text-align:center;margin-top:20px"><button class="btn-ink" onclick="show('home')">← Вернуться к свитку</button></div>
+      </section>
+
+      <section id="screen-balance" class="screen">
+        <div class="label"><span>Силы карты · Баланс стихий</span><button class="icon-btn" onclick="show('home')">✕</button></div>
+        <div id="balance-content"></div>
+        <div style="text-align:center;margin-top:20px"><button class="btn-ink" onclick="show('home')">← Вернуться к свитку</button></div>
+      </section>
+
+      <section id="screen-master" class="screen">
+        <div class="label"><span>Хозяин Дня</span><button class="icon-btn" onclick="show('home')">✕</button></div>
+        <div id="master-content"></div>
+        <div style="text-align:center;margin-top:20px"><button class="btn-ink" onclick="show('home')">← Вернуться к свитку</button></div>
+      </section>
+
+      <section id="screen-luck" class="screen">
+        <div class="label"><span>Периоды жизни · Да Юнь</span><button class="icon-btn" onclick="show('home')">✕</button></div>
+        <div id="luck-content"></div>
+        <div style="text-align:center;margin-top:20px"><button class="btn-ink" onclick="show('home')">← Вернуться к свитку</button></div>
+      </section>
+
+      <section id="screen-mode" class="screen">
+        <div class="label"><span>Режим дня</span><button class="icon-btn" onclick="show('home')">✕</button></div>
+        <div id="mode-content"></div>
+        <div style="text-align:center;margin-top:20px"><button class="btn-ink" onclick="show('home')">← Вернуться к свитку</button></div>
+      </section>
+
       <section id="screen-calendar" class="screen">
-        <div class="label">Летопись месяца <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
+        <div class="label">Календарь <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
         <div class="cal" id="calendar-grid"></div>
       </section>
 
       <section id="screen-dictionary" class="screen">
-        <div class="label">Словарь течения <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
+        <div class="label">Словарь <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
         <input type="text" id="dict-search" placeholder="Поиск термина..." oninput="Dict.search()">
         <div id="dict-list"></div>
       </section>
 
       <section id="screen-archive" class="screen">
-        <div class="label">Свиток находок <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
+        <div class="label">Дневник <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
         <div id="archive-list"></div>
       </section>
 
       <section id="screen-settings" class="screen">
-        <div class="label">Настройки свитка <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
+        <div class="label">Настройки <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
         <div class="grp"><h3>Размер письма</h3>
-          <div class="sel">
-            <button class="a1" onclick="Settings.setSize('small')">А</button>
-            <button class="a2" onclick="Settings.setSize('medium')">А</button>
-            <button class="a3" onclick="Settings.setSize('large')">А</button>
+          <div class="sel" id="size-sel">
+            <button class="a1" data-s="xxs" onclick="Settings.setSize('xxs')">A</button>
+            <button class="a2" data-s="xs" onclick="Settings.setSize('xs')">A</button>
+            <button class="a3" data-s="small" onclick="Settings.setSize('small')">A</button>
+            <button class="a4" data-s="medium" onclick="Settings.setSize('medium')">A</button>
+            <button class="a5" data-s="large" onclick="Settings.setSize('large')">A</button>
+            <button class="a6" data-s="xl" onclick="Settings.setSize('xl')">A</button>
+            <button class="a7" data-s="xxl" onclick="Settings.setSize('xxl')">A</button>
           </div></div>
         <div class="grp"><h3>Чернила и бумага</h3>
           <div class="sel">
@@ -325,22 +463,83 @@ body.dark .auth input{background:rgba(0,0,0,.25)}
 
     </div>
   </div>
-  <div class="roll bottom"></div>
+  <div class="roll bottom">
+    <button class="roll-btn foundation" id="btn-foundation" onclick="toggleFoundation()" style="display:none">Основа</button>
+  </div>
 </div>
 
 <nav class="nav"><div class="nav-in">
   <button class="nb active" data-s="home" onclick="Nav.go('home')"><span class="brush">今</span><span>Сегодня</span></button>
-  <button class="nb" data-s="calendar" onclick="Nav.go('calendar')"><span class="brush">曆</span><span>Летопись</span></button>
+  <button class="nb" data-s="calendar" onclick="Nav.go('calendar')"><span class="brush">曆</span><span>Календарь</span></button>
   <button class="nb" data-s="dictionary" onclick="Nav.go('dictionary')"><span class="brush">文</span><span>Словарь</span></button>
-  <button class="nb" data-s="archive" onclick="Nav.go('archive')"><span class="brush">巻</span><span>Находки</span></button>
+  <button class="nb" data-s="archive" onclick="Nav.go('archive')"><span class="brush">巻</span><span>Дневник</span></button>
 </div></nav>
 
 <div class="toast" id="toast"></div>
 
 <script>
-function toggleRational() {
-    document.getElementById('rat-title').classList.toggle('open');
-    document.getElementById('rat-content').classList.toggle('open');
+let currentMode = 'wood';
+let currentQuoteMode = 'wood';
+let selectedCity = null;
+let currentOpenScroll = null;
+let currentChart = null;
+
+// === TOGGLE ДЛЯ ВНУТРЕННИХ СВИТКОВ НАВ/ЦИТАТА ===
+function toggleInner(type) {
+  const mode = type === 'nav' ? currentMode : currentQuoteMode;
+  const data = INNER_SCROLLS[type] && INNER_SCROLLS[type][mode];
+  if (!data) return;
+  const container = document.getElementById('inner-' + type);
+  const peek = container.previousElementSibling;
+  if (container.classList.contains('open')) {
+    container.classList.remove('open');
+    peek.classList.remove('open');
+  } else {
+    container.innerHTML = data.content;
+    container.classList.add('open');
+    peek.classList.add('open');
+  }
+}
+
+// === ОТКРЫТИЕ ПОЛНОЭКРАННЫХ СВИТКОВ ===
+function openScroll(type) {
+  const data = SCROLL_CONTENT[type];
+  if (!data) return;
+  document.getElementById(type + '-content').innerHTML = data(currentChart);
+  show(type);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// === TOGGLE ДЛЯ "СМЫСЛ" ===
+function toggleMeaning() {
+  if (currentOpenScroll === 'meaning') {
+    currentOpenScroll = null;
+    document.getElementById('btn-meaning').classList.remove('active');
+    document.getElementById('btn-foundation').style.display = 'none';
+    show('home');
+  } else {
+    currentOpenScroll = 'meaning';
+    document.getElementById('btn-meaning').classList.add('active');
+    document.getElementById('btn-foundation').style.display = 'block';
+    document.getElementById('meaning-content').innerHTML = INNER_SCROLLS.meaning.main.content;
+    show('meaning');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+}
+
+function toggleFoundation() {
+  if (currentOpenScroll === 'foundation') {
+    currentOpenScroll = 'meaning';
+    document.getElementById('btn-foundation').classList.remove('active');
+    document.getElementById('meaning-content').innerHTML = INNER_SCROLLS.meaning.main.content;
+    show('meaning');
+  } else {
+    currentOpenScroll = 'foundation';
+    document.getElementById('btn-foundation').classList.add('active');
+    document.getElementById('foundation-content').innerHTML = INNER_SCROLLS.foundation.main.content;
+    show('foundation');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
 }
 
 // === ДВИЖОК БА-ЦЗЫ ===
@@ -356,6 +555,30 @@ const Bazi = (function() {
     const ELEM_RU = {wood:'Дерево',fire:'Огонь',earth:'Земля',metal:'Металл',water:'Вода'};
     const GODS = {0:["Би Цзянь","Цзе Цай"],1:["Ши Шэнь","Шан Гуань"],2:["Пянь Цай","Чжэн Цай"],
                   3:["Ци Ша","Чжэн Гуань"],4:["Пянь Инь","Чжэн Инь"]};
+    const GODS_DESC = {
+        "Би Цзянь":"Собрат — равная сила, поддержка, соперничество",
+        "Цзе Цай":"Разбойник — отнятие, потеря, конкуренция",
+        "Ши Шэнь":"Бог Выхода — творчество, поиск, самовыражение",
+        "Шан Гуань":"Дерзкий Выход — бунт, новаторство, риск",
+        "Пянь Цай":"Непрямые Деньги — удача, возможности, спонтанность",
+        "Чжэн Цай":"Прямые Деньги — стабильный доход, труд",
+        "Ци Ша":"Семь Убийц — давление, вызов, власть через испытание",
+        "Чжэн Гуань":"Прямой Чиновник — порядок, статус, долг",
+        "Пянь Инь":"Косвенный Ресурс — интуиция, нестандартное знание",
+        "Чжэн Инь":"Прямой Ресурс — обучение, поддержка, традиция"
+    };
+    const GODS_LONG = {
+        "Би Цзянь":{short:"Собрат",desc:"Равная вам стихия — люди вашего типа, коллеги, друзья-соперники. Даёт поддержку, но может создавать конкуренцию.",apply:"Когда в карте много Собратов — вы окружены «своими», но каждый тянет одеяло на себя. Используйте это для нетворкинга, но не делите ресурсы поровну."},
+        "Цзе Цай":{short:"Разбойник",desc:"Стихия, отнимающая у вас. Потери, конкуренция, неожиданные расходы.",apply:"Разбойник в периоде — время экономить и не рисковать. Не давайте в долг, не вкладывайтесь в сомнительные проекты."},
+        "Ши Шэнь":{short:"Бог Выхода",desc:"То, что вы порождаете: творчество, поиск, самовыражение. Ваш главный поток.",apply:"Когда Выход силён — пишите, создавайте, экспериментируйте. Это ваше природное состояние."},
+        "Шан Гуань":{short:"Дерзкий Выход",desc:"Бунтарская форма творчества. Новаторство, риск, нарушение правил.",apply:"Дерзкий Выход хорош для стартапов и искусства, плох для бюрократии. Не спорьте с начальством в такие периоды."},
+        "Пянь Цай":{short:"Непрямые Деньги",desc:"Удача, возможности, спонтанный доход. Лёгкие деньги, но нестабильные.",apply:"Непрямые Деньги — время для инвестиций и неожиданных предложений. Но не рассчитывайте на них как на основной доход."},
+        "Чжэн Цай":{short:"Прямые Деньги",desc:"Стабильный доход, труд, зарплата. Деньги, заработанные честно.",apply:"Прямые Деньги — время работать, а не искать shortcuts. Ваш труд будет оплачен."},
+        "Ци Ша":{short:"Семь Убийц",desc:"Давление, вызов, власть через испытание. Жёсткая дисциплина извне.",apply:"Семь Убийц — не враг, а тренер. Примите вызов, не сопротивляйтесь. Через давление растёт сила."},
+        "Чжэн Гуань":{short:"Прямой Чиновник",desc:"Порядок, статус, долг. Официальная власть, репутация.",apply:"Прямой Чиновник — время соблюдать правила, строить репутацию. Не бунтуйте, играйте по правилам."},
+        "Пянь Инь":{short:"Косвенный Ресурс",desc:"Интуиция, нестандартное знание, мистический опыт.",apply:"Косвенный Ресурс — доверяйте интуиции, изучайте необычное. Хорошее время для медитации и эзотерики."},
+        "Чжэн Инь":{short:"Прямой Ресурс",desc:"Обучение, поддержка, традиция. Наставники, учителя, родители.",apply:"Прямой Ресурс — время учиться у мастеров, читать классику, принимать помощь."}
+    };
 
     function tenGod(dm, s) {
         let diff = (s - dm + 10) % 10;
@@ -398,6 +621,7 @@ const Bazi = (function() {
     }
 
     function dayPillarFromSolar(solarDate) {
+        if (isNaN(solarDate.getTime())) return [0, 0];
         let solarYear = solarDate.getUTCFullYear();
         let solarMonth = solarDate.getUTCMonth();
         let solarDay = solarDate.getUTCDate();
@@ -451,6 +675,10 @@ const Bazi = (function() {
         let w = {wood:0, fire:0, earth:0, metal:0, water:0};
         for (let k in p) {
             let [s, b] = p[k];
+            if (isNaN(s) || isNaN(b) || s < 0 || s > 9 || b < 0 || b > 11) {
+                console.warn('balance: некорректный столп', k, p[k]);
+                continue;
+            }
             w[STEMS[s][2]] += 1;
             let hid = HIDDEN[b].split('');
             let weights = hid.length === 1 ? [1] : (hid.length === 2 ? [0.7, 0.3] : [0.6, 0.3, 0.1]);
@@ -461,6 +689,7 @@ const Bazi = (function() {
             });
         }
         let tot = Object.values(w).reduce((a, b) => a + b, 0);
+        if (tot === 0) return {wood:20, fire:20, earth:20, metal:20, water:20};
         for (let k in w) w[k] = (w[k] / tot) * 100;
         return w;
     }
@@ -468,7 +697,7 @@ const Bazi = (function() {
     function build(birthDateStr, birthTimeStr, lon, offsetHours, gender, oldStyle, zi) {
         let [y, m, d] = birthDateStr.split('-').map(Number);
         let [hh, mm] = birthTimeStr.split(':').map(Number);
-        
+
         if (oldStyle && y < 1918) {
             let g = julianToGregorian(y, m, d);
             y = g.year; m = g.month; d = g.day;
@@ -476,24 +705,29 @@ const Bazi = (function() {
 
         let utcDate = new Date(Date.UTC(y, m-1, d, hh - offsetHours, mm));
         let jd = jdOf(utcDate);
-        
+
         let mean = new Date(utcDate.getTime() + (lon / 15) * 3600000);
         let eot = eotMinutes(jd);
         let solar = new Date(mean.getTime() + eot * 60000);
-        
+
+        if (isNaN(solar.getTime())) {
+            throw new Error('Не удалось рассчитать солнечное время.');
+        }
+
         let lam = sunLon(jd);
         let by = (m <= 2 && lam >= 270 && lam < 315) ? y - 1 : y;
-        let ys = (by - 4) % 10; if (ys < 0) ys += 10;
-        let yb = (by - 4) % 12; if (yb < 0) yb += 12;
         
+        let ys = ((by - 4) % 10 + 10) % 10;
+        let yb = ((by - 4) % 12 + 12) % 12;
+
         let n = Math.floor(((lam - 315 + 360) % 360) / 30);
-        let ms = ((ys % 5) * 2 + 2 + n) % 10;
-        let mb = (n + 2) % 12;
-        
+        let ms = (((ys % 5) * 2 + 2 + n) % 10 + 10) % 10;
+        let mb = ((n + 2) % 12 + 12) % 12;
+
         let h = solar.getUTCHours();
         let dayForPillar = new Date(solar.getTime());
         let stemForHour = null;
-        
+
         if (h === 23) {
             if (zi === 'early') {
                 dayForPillar = new Date(solar.getTime() + 86400000);
@@ -501,15 +735,16 @@ const Bazi = (function() {
                 stemForHour = dayPillarFromSolar(new Date(solar.getTime() + 86400000))[0];
             }
         }
-        
+
         let [ds, db] = dayPillarFromSolar(dayForPillar);
         let hb = Math.floor((h + 1) / 2) % 12;
-        let hs = ((stemForHour !== null ? stemForHour : ds) % 5 * 2 + hb) % 10;
-        
+        let hs = (((stemForHour !== null ? stemForHour : ds) % 5 * 2 + hb) % 10 + 10) % 10;
+
         let pillars = { year: [ys, yb], month: [ms, mb], day: [ds, db], hour: [hs, hb] };
         let bal = balance(pillars);
 
-        let e = ds // 2;
+        let dmEl = STEMS[ds][2];
+        let e = ELEMS.indexOf(dmEl);
         let res = (e - 1 + 5) % 5;
         let strong = (bal[ELEMS[e]] + bal[ELEMS[res]]) > 50;
         let fav = strong ? [ELEMS[(e+1)%5], ELEMS[(e+2)%5], ELEMS[(e+3)%5]] : [ELEMS[res], ELEMS[e]];
@@ -518,7 +753,7 @@ const Bazi = (function() {
         if (gender === 'м' || gender === 'ж') {
             let fwd = (ys % 2 === 0) === (gender === 'м');
             let targetDeg = (315 + 30 * (fwd ? n + 1 : n)) % 360;
-            let jd0 = jd; 
+            let jd0 = jd;
             let distDeg = fwd ? (targetDeg - lam + 360) % 360 : -((lam - targetDeg + 360) % 360);
             let jdGuess = jd0 + distDeg / 0.9856;
             let t = solveTerm(targetDeg, jdGuess);
@@ -527,7 +762,7 @@ const Bazi = (function() {
             let age = Math.abs(t - jd0) / 3;
             let luckPillars = [];
             for (let k = 0; k < 8; k++) {
-                let idx = (i0 + step * (k + 1) + 60) % 60;
+                let idx = ((i0 + step * (k + 1)) % 60 + 60) % 60;
                 luckPillars.push({ age: (age + 10 * k).toFixed(1), stem: idx % 10, branch: idx % 12 });
             }
             luck = { forward: fwd, age: age, pillars: luckPillars };
@@ -539,80 +774,361 @@ const Bazi = (function() {
         if (Math.min(d2, 120 - d2) < 10) {
             warn.push("Время близко к границе двухчасовки (±10 мин). Проверьте время и координаты.");
         }
-        let f = (lam - 315 + 360) % 30;
-        if (Math.min(f, 30 - f) * 1461 < 10) {
-            warn.push("Рождение в пределах ~10 минут от границы месяца (солнечного термина).");
-        }
 
-        return { pillars, solar, balance: bal, dm: ds, warn, luck, strong, fav, ziHour: h === 23, lam };
+        return { pillars, solar, balance: bal, dm: ds, warn, luck, strong, fav, ziHour: h === 23, lam, dmEl, ys, yb, ms, mb, db, hb };
     }
 
-    return { build, STEMS, BRANCHES, BRANCH_EL, HIDDEN, ELEMS, ELEM_RU, tenGod, eotMinutes, jdOf };
+    return { build, STEMS, BRANCHES, BRANCH_EL, HIDDEN, ELEMS, ELEM_RU, GODS, tenGod, eotMinutes, jdOf, GODS_DESC, GODS_LONG };
 })();
 
 const COLORS = {wood: '#4a8c4a', fire: '#c8503a', earth: '#b08a3e', metal: '#8a8d96', water: '#3d6f9e'};
 
+function drawRadar(balance) {
+    const size = 320;
+    const cx = size/2, cy = size/2, r = 110;
+    const elems = Bazi.ELEMS;
+    const values = elems.map(e => balance[e]);
+    const max = Math.max(...values) * 1.2;
+    let svg = `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">`;
+    for (let i = 1; i <= 4; i++) {
+        const rr = r * i / 4;
+        let pts = elems.map((_, idx) => {
+            const angle = (Math.PI * 2 * idx / 5) - Math.PI/2;
+            return `${cx + rr*Math.cos(angle)},${cy + rr*Math.sin(angle)}`;
+        }).join(' ');
+        svg += `<polygon points="${pts}" fill="none" stroke="var(--ink-faint)" stroke-width="0.5"/>`;
+    }
+    elems.forEach((_, idx) => {
+        const angle = (Math.PI * 2 * idx / 5) - Math.PI/2;
+        svg += `<line x1="${cx}" y1="${cy}" x2="${cx + r*Math.cos(angle)}" y2="${cy + r*Math.sin(angle)}" stroke="var(--ink-faint)" stroke-width="0.5"/>`;
+    });
+    let pts = elems.map((e, idx) => {
+        const angle = (Math.PI * 2 * idx / 5) - Math.PI/2;
+        const rr = (values[idx] / max) * r;
+        return `${cx + rr*Math.cos(angle)},${cy + rr*Math.sin(angle)}`;
+    }).join(' ');
+    svg += `<polygon points="${pts}" fill="var(--seal)" fill-opacity="0.25" stroke="var(--seal)" stroke-width="1.5"/>`;
+    elems.forEach((e, idx) => {
+        const angle = (Math.PI * 2 * idx / 5) - Math.PI/2;
+        const lr = r + 22;
+        const x = cx + lr*Math.cos(angle);
+        const y = cy + lr*Math.sin(angle) + 4;
+        svg += `<text x="${x}" y="${y}" text-anchor="middle" font-size="12" fill="var(--ink)" font-weight="600">${Bazi.ELEM_RU[e]} ${values[idx].toFixed(0)}%</text>`;
+    });
+    svg += '</svg>';
+    return svg;
+}
+
+// === РАЗВЁРНУТЫЕ ТЕКСТЫ ===
+const INNER_SCROLLS = {
+  nav: {
+    wood: { title:'🌳 СВОЙ ДЕНЬ · Поток поиска', content:`<h4><span class="seal-mini">木</span>День Дерева — день вашего потока</h4>
+        <p>Сегодня стихия дня совпадает с вашей полезной стихией. Это <b>редкий и ценный день</b> — используйте его по максимуму.</p>
+        <h5>Что происходит энергетически</h5>
+        <p>Дерево в карте — это ваш <b>Выход (食伤)</b>: творчество, поиск, эксперимент. Когда день приносит дополнительное Дерево, ваш внутренний поток усиливается.</p>
+        <h5>Как использовать</h5>
+        <ul><li><b>Идите без карты.</b> Сегодня не нужно планировать — доверьтесь импульсу.</li>
+        <li><b>Замечайте, а не производите.</b> Три находки за прогулку ценнее одного завершённого проекта.</li>
+        <li><b>Экспериментируйте.</b> Попробуйте то, что никогда не пробовали.</li></ul>
+        <div class="example">Пример: вместо монтажа вчерашней записи — выйдите на улицу с диктофоном и запишите 5 минут звука незнакомого места.</div>
+        <h5>Чего избегать</h5>
+        <ul><li>Жёстких дедлайнов и формальных встреч</li><li>Обучения "по учебнику от А до Я"</li><li>Самокритики за "непродуктивность"</li></ul>`},
+    fire: { title:'🔥 УРОЖАЙ · Реализация', content:`<h4><span class="seal-mini">火</span>День Огня — день результата</h4>
+        <p>Огонь в вашей карте — это <b>Деньги (财)</b>, следствие наполненности. Сегодня энергия дня поддерживает завершение.</p>
+        <h5>Как использовать</h5>
+        <ul><li><b>Покажите одну находку.</b> Не весь архив — одну запись, одну идею одному человеку.</li>
+        <li><b>Не гонитесь за результатом.</b> Огонь сегодня — это "демонстрация", не "продажа".</li>
+        <li><b>Соберите урожай месяца.</b> Откройте архив, выберите три лучшие находки.</li></ul>
+        <div class="example">Пример: отправьте другу одну полевую запись с подписью "слушал сегодня утром, подумал о тебе".</div>`},
+    earth: { title:'🟫 ПЛОТИНА · Обтекание', content:`<h4><span class="seal-mini">土</span>День Земли — день давления</h4>
+        <p>Земля в вашей карте — это <b>Власть (官杀)</b>: рамки, дедлайны, чужие ожидания.</p>
+        <h5>Философия обтекания</h5>
+        <p>Плотина не побеждает воду — она учит её течь иначе. Давление сегодня — не враг, а <b>форма</b>.</p>
+        <h5>Как использовать</h5>
+        <ul><li><b>Мягкое "нет".</b> Откажи в одной мелкой просьбе без объяснений.</li>
+        <li><b>Чья это повестка?</b> Выпишите три "надо" и отметьте: моё или чужое.</li>
+        <li><b>Дыхание 4-4-6.</b> Вдох 4 сек, задержка 4, выдох 6.</li></ul>
+        <div class="example">Пример: коллега просит помочь. Вместо долгого объяснения — короткое "не смогу, занят своим проектом".</div>`},
+    water: { title:'🌊 ДОЗИРОВАННО · Не буди прошлое', content:`<h4><span class="seal-mini">水</span>День Воды — день осторожности</h4>
+        <p>Вода в вашей карте — это <b>Братство (比劫)</b>. Для слабой Ян Воды дополнительная Вода <b>будит прошлое</b>: ностальгию, самокопание.</p>
+        <h5>Почему "осторожно"</h5>
+        <p>Вода — ваша родная стихия, но её избыток размывает русло. Вы начинаете плавать в собственных мыслях.</p>
+        <h5>Что значит "короткая подпитка"</h5>
+        <ul><li><b>5–15 минут, не больше.</b> Прогулка у воды, чай, плавание.</li>
+        <li><b>Сразу в Дерево.</b> После подпитки — действие: запись звука, прогулка без цели.</li>
+        <li><b>Не ныряйте в самокопание.</b> Если ловите себя на "а вот раньше..." — стоп.</li></ul>
+        <div class="example">Пример: 10 минут пьёте чай у окна, слушаете дождь. Затем встаёте и идёте записывать звук мокрого асфальта.</div>`},
+    metal: { title:'⚙️ ИСТОЧНИК · Завершение цикла', content:`<h4><span class="seal-mini">金</span>День Металла — день структуры</h4>
+        <p>Металл — ваш <b>главный полезный бог</b>. Он не "разрушитель", а <b>источник</b>: Металл порождает Воду, Вода питает Дерево.</p>
+        <h5>Цикл Пяти Элементов</h5>
+        <p style="text-align:center;font-size:1.1em;margin:14px 0"><b>Металл ⚙️ → Вода 🌊 → Дерево 🌳</b></p>
+        <h5>Как использовать Металл правильно</h5>
+        <ul><li><b>Завершённость малых циклов.</b> 15-минутный этюд → стоп → следующий.</li>
+        <li><b>Фиксация находки.</b> Записали звук → подписали → в архив.</li>
+        <li><b>Чёткие границы.</b> "Нет" без объяснений.</li>
+        <li><b>Дыхательные практики.</b> Металл = лёгкие в ТКМ. Вдох 4, задержка 4, выдох 6.</li>
+        <li><b>Разгрузка.</b> Удалить 5 старых файлов, закрыть 5 вкладок.</li></ul>
+        <div class="example">Пример: поставьте таймер на 15 минут. Делайте одно дело. Когда прозвенит — стоп.</div>`}
+  },
+  quote: {
+    wood: { title:'📜 О поиске как результате', content:`<h4><span class="seal-mini">道</span>Философия поиска</h4>
+        <p>В западной культуре поиск считается <b>подготовкой</b> к результату. В даосской традиции поиск — это и есть жизнь.</p>
+        <h5>Чжуан-цзы о пути</h5>
+        <div class="example">"Не беги вместо лошади, иначе истощишь свои силы. Не летай вместо птицы, иначе износишь свои крылья. Будь спокоен, как безмятежный лотос, и добьёшься успеха спонтанно."</div>
+        <h5>Как это применимо к вам</h5>
+        <p>Ваша карта — слабая Ян Вода с доминирующим Деревом. Вы <b>по природе</b> исследователь. Когда вы "просто идёте и смотрите" — вы уже делаете главное.</p>`},
+    fire: { title:'📜 О делении без погони', content:`<h4><span class="seal-mini">火</span>Философия урожая</h4>
+        <p>"Делись находками, но не гонись за паром. Река важнее." Огонь — это результат, но результат ради результата превращается в пепел.</p>
+        <div class="example">Пример: выложить запись "потому что хочется поделиться" vs "потому что нужно набрать подписчиков". Первое питает, второе истощает.</div>`},
+    earth: { title:'📜 О гибкости под давлением', content:`<h4><span class="seal-mini">土</span>Философия обтекания</h4>
+        <p>"Плотина не враг. Она учит воду копить и обтекать."</p>
+        <h5>Когда давят — стань глубже, а не твёрже</h5>
+        <p>Твёрдая вода — это лёд. Лёд хрупкий. Глубокая вода — мягкая, но её невозможно сломать.</p>
+        <div class="example">Пример: начальник ставит нереальный дедлайн. Лёд: "это невозможно". Глубина: "понял, сделаю минимум жизнеспособного".</div>`},
+    water: { title:'📜 О воде и прошлом', content:`<h4><span class="seal-mini">水</span>Философия течения</h4>
+        <p>"Осторожно: вода будит прошлое. Короткая подпитка — и в дерево."</p>
+        <h5>Почему вода будит прошлое</h5>
+        <p>Вода течёт вниз, к истокам. Когда вы погружаетесь в водную энергию, вы неизбежно начинаете вспоминать.</p>
+        <div class="example">Пример: 10 минут грусти о прошлом → встать → записать звук → архив. Цикл: вода наполнила, дерево вывело в действие.</div>`},
+    metal: { title:'📜 О завершённости как опоре', content:`<h4><span class="seal-mini">金</span>Философия цикла</h4>
+        <p>"Металл питает Воду, Вода питает Дерево. Завершённость — это опора."</p>
+        <h5>Почему незавершённость истощает</h5>
+        <p>Каждый открытый цикл — это <b>утечка энергии</b>. Ваш разум держит его в фоне. 10 таких циклов = усталость без видимой причины.</p>
+        <div class="example">Пример: вместо "смонтировать подкаст" (3 часа) → "выбрать один фрагмент, наложить эффект, сохранить" (15 минут).</div>`}
+  },
+  meaning: {
+    main: { title:'📖 Зачем это всё', content:`<h4><span class="seal-mini">易</span>Ба-Цзы как инструмент самонаблюдения</h4>
+        <p>Ба-Цзы — это <b>не предсказание судьбы</b>. Это циклическая система самонаблюдения, построенная на тысячелетних наблюдениях за тем, как природные ритмы влияют на психику.</p>
+        <p>Сегодняшний «столп дня» — это <b>метафора погоды</b> для вашего внутреннего состояния.</p>
+        <h5>Таблица настройки внимания</h5>
+        <table>
+          <tr><th>Стихия дня</th><th>Метафора</th><th>На что обратить внимание</th></tr>
+          <tr><td><b style="color:var(--c-wood);white-space:nowrap">🌳 Дерево</b></td><td>Рост, поиск</td><td>Эксперимент, новые маршруты, вопросы без ответов</td></tr>
+          <tr><td><b style="color:var(--c-fire);white-space:nowrap">🔥 Огонь</b></td><td>Реализация</td><td>Показать находку, завершить малый цикл, поделиться</td></tr>
+          <tr><td><b style="color:var(--c-earth);white-space:nowrap">🟫 Земля</b></td><td>Давление</td><td>Границы, «мягкое нет», чья это повестка?</td></tr>
+          <tr><td><b style="color:var(--c-water);white-space:nowrap">🌊 Вода</b></td><td>Глубина</td><td>Короткая подпитка, не нырять в прошлое, своя колея</td></tr>
+          <tr><td><b style="color:var(--c-metal);white-space:nowrap">⚙️ Металл</b></td><td>Структура</td><td>Завершить малый цикл, дыхание, разгрузка, чёткое «нет»</td></tr>
+        </table>
+        <h5>Главный принцип</h5>
+        <p style="font-size:1.1em;text-align:center;margin:16px 0"><b>Решение всегда остаётся за вами.</b></p>
+        <p>Карта — это компас, а не рельсы. Она показывает направление, но не диктует маршрут.</p>`}
+  },
+  foundation: {
+    main: { title:'🔬 Математическая модель Ба-Цзы', content:`<h4><span class="seal-mini">数</span>Астрофизика и Ба-Цзы</h4>
+        <p>Ба-Цзы — это не магия. Это <b>циклическая система</b>, основанная на наблюдении за положением Солнца.</p>
+        <h5>1. Время рождения</h5>
+        <p>Часы показывают <b>гражданское время</b> (UTC + смещение пояса). Но биологические ритмы зависят от <b>истинного солнечного времени</b>.</p>
+        <p>Формула: <b>TST = UTC + (долгота/15) + уравнение времени</b></p>
+        <p>Уравнение времени — разница между средним и истинным солнечным временем. Диапазон: от −14.2 до +16.4 минут.</p>
+        <h5>2. Положение Солнца</h5>
+        <p>Долгота Солнца рассчитывается по формулам <b>Жана Меуса</b> ("Астрономические алгоритмы", 1991). Точность: СКО ≈ 2.3 минуты.</p>
+        <p>Год меняется при долготе Солнца 315° (立春). Месяц — каждые 30°. День — 60-дневный цикл. Час — 2-часовые интервалы.</p>
+        <h5>3. Почему это работает</h5>
+        <p>Сезонные изменения влияют на фотопериод, температуру, геомагнитную активность. Ба-Цзы кодирует эти факторы в символическую систему.</p>
+        <h5>4. Точность и ограничения</h5>
+        <p>Приложение предупреждает о пограничных случаях (±10 минут от двухчасовки). Ба-Цзы — это <b>инструмент рефлексии</b>, а не точная наука.</p>`}
+  }
+};
+
+// === СОДЕРЖИМОЕ ПОЛНОЭКРАННЫХ СВИТКОВ ===
+const SCROLL_CONTENT = {
+  gods: function(chart) {
+    if (!chart) return '<p>Сначала рассчитайте карту.</p>';
+    let html = `<h4><span class="seal-mini">十</span>10 Богов вашей карты</h4>
+      <p>«10 Богов» — это роли, которые играют стихии относительно вашего Хозяина Дня. Каждый бог проявляется в определённых жизненных ситуациях.</p>`;
+    const keys = ['hour', 'day', 'month', 'year'];
+    const presentGods = new Set();
+    keys.forEach(k => {
+        let [s] = chart.pillars[k];
+        if (!isNaN(s)) presentGods.add(Bazi.tenGod(chart.dm, s));
+    });
+    for (let cat = 0; cat < 5; cat++) {
+        for (let same = 0; same <= 1; same++) {
+            const name = Bazi.GODS[cat][same];
+            const info = Bazi.GODS_LONG[name];
+            const isPresent = presentGods.has(name);
+            html += `<div style="margin:14px 0;padding:12px;border-left:3px solid ${isPresent ? 'var(--seal)' : 'var(--ink-faint)'};background:${isPresent ? 'rgba(166,58,43,.04)' : 'transparent'};border-radius:0 4px 4px 0">
+                <h5 style="margin:0 0 6px 0;color:${isPresent ? 'var(--seal)' : 'var(--ink-soft)'}">${name}${isPresent ? ' ✓ в вашей карте' : ''} <span style="opacity:0.6;font-weight:400">— ${info.short}</span></h5>
+                <p style="margin:4px 0">${info.desc}</p>
+                <p style="margin:4px 0;font-style:italic"><b>Как применить:</b> ${info.apply}</p>
+            </div>`;
+        }
+    }
+    return html;
+  },
+  balance: function(chart) {
+    if (!chart) return '<p>Сначала рассчитайте карту.</p>';
+    const bal = chart.balance;
+    const max = Math.max(...Object.values(bal));
+    const min = Math.min(...Object.values(bal));
+    let html = `<h4><span class="seal-mini">五</span>Силы карты · Баланс стихий</h4>
+      <p>Баланс показывает, сколько каждой стихии в вашей карте. <b>Избыток</b> стихии даёт её качества в избытке, <b>недостаток</b> — создаёт слепые зоны.</p>
+      <h5>Ваш баланс</h5>
+      <table>
+        <tr><th>Стихия</th><th>Доля</th><th>Интерпретация</th></tr>`;
+    const interpretations = {
+      wood: {low:'Мало инициативы, трудно начинать новое',high:'Много идей, но сложно доводить до конца'},
+      fire: {low:'Трудно завершать, не хватает энергии результата',high:'Яркость, но риск выгорания'},
+      earth: {low:'Нестабильность, трудно держать границы',high:'Стабильность, но риск застоя'},
+      metal: {low:'Трудно завершать циклы, нет структуры',high:'Чёткость, но риск жёсткости'},
+      water: {low:'Мало гибкости, трудно адаптироваться',high:'Глубина, но риск самокопания'}
+    };
+    Bazi.ELEMS.forEach(e => {
+      const v = bal[e];
+      const level = v < 15 ? 'low' : v > 30 ? 'high' : 'mid';
+      const text = level === 'mid' ? 'Сбалансировано' : interpretations[e][level];
+      html += `<tr>
+        <td style="color:var(--c-${e})"><b>${Bazi.ELEM_RU[e]}</b></td>
+        <td>${v.toFixed(1)}%</td>
+        <td>${text}</td>
+      </tr>`;
+    });
+    html += `</table>
+      <h5>Как использовать</h5>
+      <p><b>Слабые стихии</b> — это ваши слепые зоны. Их нужно <b>восполнять</b> через практики, окружение, время года.</p>
+      <p><b>Сильные стихии</b> — это ваши ресурсы, но в избытке они становятся ловушкой. Их нужно <b>направлять</b>, а не подавлять.</p>
+      <div class="example">Пример: у вас избыток Огня (42%) и недостаток Воды (12%). Значит, вам нужно регулярно "охлаждаться" — прогулки у воды, медитация, сон. Иначе Огонь сожжёт вас изнутри.</div>`;
+    return html;
+  },
+  master: function(chart) {
+    if (!chart) return '<p>Сначала рассчитайте карту.</p>';
+    const dm = Bazi.STEMS[chart.dm];
+    const descriptions = {
+      wood: {yang:'Ян Дерево (Цзя 甲) — высокое дерево, растущее в небо. Вы — стратег, видите дальнюю перспективу. Ваша сила — в росте и развитии.',yin:'Инь Дерево (И 乙) — лоза, гибкая и адаптивная. Вы находите обходные пути там, где другие ломаются.'},
+      fire: {yang:'Ян Огонь (Бин 丙) — солнце, освещающее всё. Вы — лидер, вдохновитель, источник энергии для других.',yin:'Инь Огонь (Дин 丁) — лампада, огонь в очаге. Вы согреваете близких, ваш свет тихий, но тёплый.'},
+      earth: {yang:'Ян Земля (У 戊) — гора, скала. Вы — опора для других, стабильность и надёжность.',yin:'Инь Земля (Цзи 己) — возделанная почва, сад. Вы питаете и выращиваете, из вас растёт жизнь.'},
+      metal: {yang:'Ян Металл (Гэн 庚) — топор, необработанная руда. Вы режете лишнее, принимаете жёсткие решения.',yin:'Инь Металл (Синь 辛) — клинок, украшение. Вы точны, элегантны, цените красоту в деталях.'},
+      water: {yang:'Ян Вода (Жэнь 壬) — большая река, океан. Вы гибки, адаптивны, обтекаете препятствия.',yin:'Инь Вода (Гуй 癸) — роса, дождь. Вы проникаете везде, ваша сила — в мягкости и проникновении.'}
+    };
+    const isYang = chart.dm % 2 === 0;
+    const desc = descriptions[chart.dmEl][isYang ? 'yang' : 'yin'];
+    const strongText = chart.strong ? 'Сильная' : 'Слабая';
+    const favText = chart.fav.map(e => Bazi.ELEM_RU[e]).join(', ');
+    
+    return `<h4><span class="seal-mini">日</span>Хозяин Дня · ${dm[1]} (${Bazi.ELEM_RU[chart.dmEl]})</h4>
+      <p><b>Хозяин Дня</b> — это вы. Ствол дня рождения определяет вашу базовую природу, темперамент, способ взаимодействия с миром.</p>
+      <h5>Ваша природа</h5>
+      <p style="font-size:1.05em">${desc}</p>
+      <h5>Сила карты: ${strongText}</h5>
+      <p>${strongText === 'Сильная' ? 'Ваш Хозяин Дня имеет много поддержки в карте. Вы самодостаточны, но можете быть упрямы. Полезно давать — Выход, Деньги, Власть.' : 'Ваш Хозяин Дня нуждается в поддержке. Вы чувствительны к окружению. Полезно получать — Ресурс, Собраты.'}</p>
+      <h5>Полезные стихии: ${favText}</h5>
+      <p>Это стихии, которые восполняют недостающее в вашей карте. Когда они приходят в день, месяц или год — вам легче, вы чувствуете поддержку.</p>
+      <div class="example">Как использовать: в дни полезных стихий делайте важное. В дни вредных — отдыхайте и не принимайте решений.</div>`;
+  },
+  luck: function(chart) {
+    if (!chart || !chart.luck) return '<p>Укажите пол в форме, чтобы рассчитать периоды удачи.</p>';
+    const L = chart.luck;
+    let html = `<h4><span class="seal-mini">運</span>Периоды жизни · Да Юнь (大运)</h4>
+      <p><b>Да Юнь</b> — это 10-летние периоды вашей жизни. Каждый период приносит свою стихию и меняет "погоду" вашей карты.</p>
+      <h5>Ваши параметры</h5>
+      <p><b>Направление:</b> ${L.forward ? 'прямое' : 'обратное'} (зависит от полярности года рождения и пола)</p>
+      <p><b>Старт:</b> в ${L.age.toFixed(1)} лет</p>
+      <h5>Ваши периоды</h5>
+      <table>
+        <tr><th>Возраст</th><th>Столп</th><th>Стихия</th><th>Бог</th></tr>`;
+    L.pillars.forEach(p => {
+      const stem = Bazi.STEMS[p.stem];
+      const branch = Bazi.BRANCHES[p.branch];
+      const god = Bazi.tenGod(chart.dm, p.stem);
+      html += `<tr>
+        <td>${p.age} лет</td>
+        <td style="font-family:'Noto Serif SC',serif;font-size:18px">${stem[0]}${branch[0]}</td>
+        <td style="color:var(--c-${stem[2]})">${Bazi.ELEM_RU[stem[2]]}</td>
+        <td>${god}</td>
+      </tr>`;
+    });
+    html += `</table>
+      <h5>Как использовать</h5>
+      <p>Каждый 10-летний период — это <b>новая глава</b>. Если период приносит полезные стихии — это время роста. Если вредные — время учёбы и терпения.</p>
+      <div class="example">Пример: если сейчас у вас период Металла, а Металл — ваш полезный бог, значит ближайшие 10 лет — время структуры, завершения циклов, чётких границ.</div>`;
+    return html;
+  },
+  mode: function(chart) {
+    if (!chart) return '<p>Сначала рассчитайте карту.</p>';
+    const mode = MODES[currentMode];
+    const explanations = {
+      wood: {why:'Дерево — ваша полезная стихия (Выход). Когда день приносит Дерево, ваш внутренний поток усиливается. Вы чувствуете лёгкость, любопытство, желание идти без плана.',how:'Идите без карты. Замечайте, а не производите. Экспериментируйте. Три находки за прогулку ценнее одного завершённого проекта.'},
+      fire: {why:'Огонь — это Деньги (результат) в вашей карте. Когда день приносит Огонь, энергия поддерживает завершение и проявление того, что уже созрело.',how:'Покажите одну находку. Не гонитесь за результатом — это демонстрация, не продажа. Соберите урожай месяца.'},
+      earth: {why:'Земля — это Власть (давление) в вашей карте. Когда день приносит Землю, рамки и дедлайны усиливаются.',how:'Мягкое "нет". Чья это повестка? Дыхание 4-4-6. Не ломайте давление — обтекайте его.'},
+      water: {why:'Вода — это Братство в вашей карте. Для слабой Ян Воды дополнительная Вода будит прошлое: ностальгию, самокопание, сравнение себя с другими.',how:'Короткая подпитка (5–15 мин у воды) и сразу в действие. Не ныряйте в самокопание. Идите своей колеей.'},
+      metal: {why:'Металл — ваш главный полезный бог. Металл порождает Воду, Вода питает Дерево. Это дни восполнения источника.',how:'Завершайте малые циклы. Дыхательные практики. Чёткие границы. Разгрузка пространства.'}
+    };
+    const exp = explanations[currentMode];
+    return `<h4><span class="seal-mini">${
+      currentMode === 'wood' ? '木' : currentMode === 'fire' ? '火' : currentMode === 'earth' ? '土' : currentMode === 'water' ? '水' : '金'
+    }</span>${mode.name}</h4>
+      <p style="font-size:1.1em;font-style:italic;margin:14px 0">"${mode.advice}"</p>
+      <h5>Почему сегодня этот режим</h5>
+      <p>${exp.why}</p>
+      <h5>Как использовать</h5>
+      <p>${exp.how}</p>
+      <div class="example">Сегодняшний режим — это не приговор, а <b>погода</b>. Как в дождь берут зонт, так и сегодня используйте подходящие практики из списка ниже.</div>`;
+  }
+};
+
 // === ПОИСК ГОРОДА ===
-let selectedCity = null;
-const citySearch = document.getElementById('citySearch');
+const citySearch = document.getElementById('auth-city');
 const citySuggest = document.getElementById('citySuggest');
-const cityInfo = document.getElementById('cityInfo');
-const cityData = document.getElementById('cityData');
+const cityInfo = document.getElementById('city-info');
 
 citySearch.addEventListener('input', function() {
     const q = this.value.trim();
     if (q.length < 2) { citySuggest.style.display = 'none'; return; }
-    
-    const results = GEO.getAllCities().filter(c => 
-        c.name.toLowerCase().replace('ё','е').includes(q.toLowerCase().replace('ё','е'))
-    ).slice(0, 10);
-    
+    const results = GEO.searchCities(q, 10);
     if (results.length === 0) { citySuggest.style.display = 'none'; return; }
-    
-    citySuggest.innerHTML = results.map(c => 
-        `<div onclick="selectCity('${c.realName || c.name}', ${c.lat}, ${c.lon}, '${c.tz}')">
-            ${c.name}${c.realName ? ' <span style="opacity:0.6;font-size:11px;">→ ' + c.realName + '</span>' : ''}
+    citySuggest.innerHTML = results.map(c =>
+        `<div onclick="selectCity('${c.realName || c.name}', ${c.lat}, ${c.lon}, '${c.tz}', '${c.displayName || c.name}')">
+            <div style="font-weight:600">${c.displayName || c.name}</div>
+            ${c.realName ? '<div class="alias">alias → '+c.realName+'</div>' : ''}
         </div>`
     ).join('');
     citySuggest.style.display = 'block';
 });
 
-function selectCity(name, lat, lon, tz) {
+function selectCity(name, lat, lon, tz, displayName) {
     selectedCity = {name, lat, lon, tz};
     citySearch.value = name;
-    cityData.value = JSON.stringify({name, lat, lon, tz});
-    cityInfo.textContent = `${name} · ${lat.toFixed(4)}, ${lon.toFixed(4)} · ${tz}`;
+    cityInfo.textContent = displayName || name;
     citySuggest.style.display = 'none';
 }
 
 document.addEventListener('click', function(e) {
-    if (!e.target.closest('#citySearch') && !e.target.closest('#citySuggest')) {
+    if (!e.target.closest('#auth-city') && !e.target.closest('#citySuggest')) {
         citySuggest.style.display = 'none';
     }
 });
 
-// === РАСЧЁТ КАРТЫ ===
 function buildChart() {
-    const dateVal = document.getElementById('birthDate').value;
-    const timeVal = document.getElementById('birthTime').value;
-    const gender = document.getElementById('b-gender').value;
-    const zi = document.getElementById('ziSchool').value;
-    const oldStyle = document.getElementById('old-style').checked;
-    
-    if (!dateVal || !timeVal) return alert('Введите дату и время');
+    const dateVal = document.getElementById('auth-birthdate').value;
+    const timeVal = document.getElementById('auth-birthtime').value;
+    const gender = document.getElementById('auth-gender').value;
+    const zi = document.getElementById('auth-zi').value;
+    const oldStyle = false;
+
+    if (!dateVal || !/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) return alert('Введите дату рождения');
+    if (!timeVal || !/^\d{2}:\d{2}$/.test(timeVal)) return alert('Введите время рождения');
     if (!selectedCity) return alert('Выберите город из списка');
 
     const [y, m, d] = dateVal.split('-').map(Number);
     const offset = GEO.getOffset(selectedCity.tz, y, m, d);
-    
-    const chart = Bazi.build(dateVal, timeVal, selectedCity.lon, offset, gender, oldStyle, zi);
-    
-    document.getElementById('bazi-result').style.display = 'block';
-    
-    let shiftMin = Math.round((chart.solar.getTime() - new Date(dateVal+'T'+timeVal+':00Z').getTime()) / 60000);
-    document.getElementById('b-solar-info').innerHTML = 
-        `Истинное солнечное время: ${chart.solar.toISOString().substr(11, 5)} ` +
-        `(сдвиг ${shiftMin} мин) · ${selectedCity.name} · UTC${offset >= 0 ? '+' : ''}${offset}`;
+    if (typeof offset !== 'number' || isNaN(offset)) return alert('Не удалось определить часовой пояс');
+
+    let chart;
+    try {
+        chart = Bazi.build(dateVal, timeVal, selectedCity.lon, offset, gender, oldStyle, zi);
+    } catch(e) {
+        return alert('Ошибка расчёта: ' + e.message);
+    }
+    currentChart = chart;
+
+    // Правильный расчёт сдвига по формуле из MODEL.md
+    const [hh, mm] = timeVal.split(':').map(Number);
+    const eot = Bazi.eotMinutes(Bazi.jdOf(new Date(Date.UTC(y, m-1, d, hh - offset, mm))));
+    const shiftMin = Math.round((selectedCity.lon/15 - offset) * 60 + eot);
+
+    document.getElementById('b-solar-info').innerHTML =
+        `<b>${selectedCity.name}</b><br>Истинное солнечное время: ${chart.solar.toISOString().substr(11, 5)} ` +
+        `(сдвиг ${shiftMin} мин) · UTC${offset >= 0 ? '+' : ''}${offset}`;
 
     const container = document.getElementById('b-pillars');
     container.innerHTML = '';
@@ -638,29 +1154,65 @@ function buildChart() {
                     <div class="pillar-hanzi" style="color:${colorBranch}">${branch[0]}</div>
                     <div class="pillar-ru">${branch[1]} · ${Bazi.ELEM_RU[Bazi.BRANCH_EL[b]]}</div>
                 </div>
-                <div style="font-size:11px; opacity:0.7; margin-top:4px;">${god}</div>
-            </div>
-        `;
+                <div class="pillar-god">${god}</div>
+            </div>`;
     });
 
-    let balHtml = '<div class="balance-bars">';
-    Bazi.ELEMS.forEach(e => {
-        let v = chart.balance[e];
-        balHtml += `<div class="bal-row">
-            <div class="bal-label">${Bazi.ELEM_RU[e]}</div>
-            <div class="bal-bar"><div class="bal-fill" style="width:${v}%; background:${COLORS[e]}"></div></div>
-            <div class="bal-val">${v.toFixed(1)}%</div>
-        </div>`;
-    });
-    balHtml += '</div>';
-    document.getElementById('b-balance').innerHTML = balHtml;
+    try {
+        const godsTable = document.getElementById('b-gods');
+        godsTable.innerHTML = '';
+        const allGods = [];
+        for (let cat = 0; cat < 5; cat++) {
+            for (let same = 0; same <= 1; same++) {
+                const name = Bazi.GODS[cat][same];
+                allGods.push({name, desc: Bazi.GODS_DESC[name] || ''});
+            }
+        }
+        const presentGods = new Set();
+        keys.forEach(k => {
+            let [s] = chart.pillars[k];
+            if (!isNaN(s)) presentGods.add(Bazi.tenGod(chart.dm, s));
+        });
+        allGods.forEach(g => {
+            const isPresent = presentGods.has(g.name);
+            godsTable.innerHTML += `<tr class="${isPresent ? 'present' : ''}">
+                <td>${g.name}${isPresent ? ' ✓' : ''}</td>
+                <td>${g.desc}</td>
+            </tr>`;
+        });
+    } catch(e) { console.error('Ошибка 10 Богов:', e); }
 
-    const dm = Bazi.STEMS[chart.dm];
-    const strongText = chart.strong ? 'Сильная карта' : 'Слабая карта';
-    const favText = 'Полезные стихии: ' + chart.fav.map(e => Bazi.ELEM_RU[e]).join(', ');
-    document.getElementById('b-strength').innerHTML = 
-        `<b>${dm[1]} (${Bazi.ELEM_RU[dm[2]]})</b> — Хозяин Дня<br>
-         ${strongText} · ${favText}`;
+    try {
+        const bal = chart.balance || {wood:20, fire:20, earth:20, metal:20, water:20};
+        let balHtml = '<div class="balance-bars">';
+        Bazi.ELEMS.forEach(e => {
+            let v = bal[e] || 0;
+            balHtml += `<div class="bal-row">
+                <div class="bal-label">${Bazi.ELEM_RU[e]}</div>
+                <div class="bal-bar"><div class="bal-fill" style="width:${v}%; background:${COLORS[e]}"></div></div>
+                <div class="bal-val">${v.toFixed(1)}%</div>
+            </div>`;
+        });
+        balHtml += '</div>';
+        document.getElementById('b-balance').innerHTML = balHtml;
+        document.getElementById('b-radar').innerHTML = drawRadar(bal);
+    } catch(e) { console.error('Ошибка баланса:', e); }
+
+    try {
+        const dm = Bazi.STEMS[chart.dm];
+        const strongText = chart.strong ? 'Сильная карта' : 'Слабая карта';
+        const favText = 'Полезные стихии: ' + (chart.fav || []).map(e => Bazi.ELEM_RU[e]).join(', ');
+        const dmDesc = chart.dmEl === 'water' ? (chart.dm % 2 === 0 ? 'Ян Вода' : 'Инь Вода') + ' — большая река, гибкая и адаптивная' :
+                       chart.dmEl === 'wood' ? (chart.dm % 2 === 0 ? 'Ян' : 'Инь') + ' Дерево — рост, поиск, творчество' :
+                       chart.dmEl === 'fire' ? (chart.dm % 2 === 0 ? 'Ян' : 'Инь') + ' Огонь — реализация, результат' :
+                       chart.dmEl === 'earth' ? (chart.dm % 2 === 0 ? 'Ян' : 'Инь') + ' Земля — стабильность, давление' :
+                       (chart.dm % 2 === 0 ? 'Ян' : 'Инь') + ' Металл — структура, завершённость';
+        document.getElementById('b-master').innerHTML =
+            `<b>${dm[1]} (${Bazi.ELEM_RU[dm[2]]})</b> — Хозяин Дня<br>
+             <i>${dmDesc}</i><br>
+             ${strongText} · ${favText}<br>
+             <span style="font-size:11px;opacity:0.6;margin-top:6px;display:inline-block">нажмите, чтобы узнать больше →</span>`;
+    } catch(e) { console.error('Ошибка силы:', e); }
 
     const luckSec = document.getElementById('b-luck-wrap');
     const luckGrid = document.getElementById('b-luck-grid');
@@ -697,19 +1249,13 @@ function buildChart() {
         ziNotice.innerHTML = '';
     }
 
-    const warnEl = document.getElementById('b-warn');
-    if (chart.warn && chart.warn.length) {
-        warnEl.style.display = 'block';
-        warnEl.innerHTML = '⚠️ ' + chart.warn.join('<br>⚠️ ');
-    } else {
-        warnEl.style.display = 'none';
-    }
+    document.getElementById('bazi-result').style.display = 'block';
+    return chart;
 }
 
-// === ДАННЫЕ СВИТКА ===
 const STEMS=[
  {cn:'甲',py:'Jiǎ',ru:'Цзя',el:'wood',elRu:'Ян Дерево',tgRu:'Ши Шэнь · Выход',meta:'дерево, растущее в небо'},
- {cn:'乙',py:'Yǐ',ru:'И',el:'wood',elRu:'Инь Дерево',tgRu:'Шан Гуан · Дерзкий Выход',meta:'лоза, ищущая свет'},
+ {cn:'乙',py:'Yǐ',ru:'И',el:'wood',elRu:'Инь Дерево',tgRu:'Шан Гуань · Дерзкий Выход',meta:'лоза, ищущая свет'},
  {cn:'丙',py:'Bǐng',ru:'Бин',el:'fire',elRu:'Ян Огонь',tgRu:'Пянь Цай · Деньги',meta:'солнце'},
  {cn:'丁',py:'Dīng',ru:'Дин',el:'fire',elRu:'Инь Огонь',tgRu:'Чжэн Цай · Деньги',meta:'лампада'},
  {cn:'戊',py:'Wù',ru:'У',el:'earth',elRu:'Ян Земля',tgRu:'Ци Ша · Власть',meta:'гора, скала'},
@@ -806,27 +1352,63 @@ const QUOTES=[
 ];
 
 const DICT=[
- {t:'Главный полезный бог',en:'Useful God 用神',d:'Для вашей карты (обычная слабая Ян Вода) это Гэн Цзинь (Металл). Он восполняет источник воды.'},
+ {t:'Главный полезный бог',en:'Useful God 用神',d:'Элемент, который восполняет недостающее в карте. Для слабой Ян Воды — Металл (Гэн Цзинь).'},
  {t:'Металл как Источник',en:'Metal as Source',d:'Металл порождает Воду, Вода порождает Дерево. Это не разрушитель, а опора: завершённость, границы, дыхание.'},
  {t:'Выход',en:'Output 食伤',d:'Дерево. То, что вы порождаете: творчество, поиск. Ваш главный поток.'},
- {t:'Слабая карта',en:'Weak Day Master',d:'Жэнь Вода весной, без корней Металла. Нуждается в поддержке источника, а не в подавлении.'},
+ {t:'Слабая карта',en:'Weak Day Master',d:'Хозяин Дня слаб — нуждается в поддержке Ресурса (Металл для Воды) и Собратов (Вода).'},
+ {t:'Сильная карта',en:'Strong Day Master',d:'Хозяин Дня силён — полезен Выход (Дерево для Воды), Деньги (Огонь), Власть (Земля).'},
  {t:'Истинное солнечное время',en:'True Solar Time',d:'Поправка на долготу и уравнение времени. Критична для точного определения часового столпа.'},
  {t:'Час Цзы',en:'Zi Hour 子时',d:'23:00–01:00. Три школы расходятся: ранний (сутки с 23:00), поздний (сутки с 00:00), полночь.'},
  {t:'Столп дня',en:'Day Pillar',d:'Ствол + ветвь текущего дня: погода на твоем лесу.'},
- {t:'Карма',en:'Karma',d:'Глубина рефлексии. Начисляется за честные записи, а не за "успех".'}
+ {t:'Карма',en:'Karma',d:'Глубина рефлексии. Начисляется за честные записи, а не за "успех".'},
+ {t:'Роли стихий',en:'Ten Gods 十神',d:'Роли элементов относительно Хозяина Дня: Выход, Деньги, Власть, Ресурс, Собрат.'}
 ];
 
-// === ЛОГИКА СВИТКА ===
 const App={
- user:null,ex:null,init(){
+ user:null,ex:null,
+ init(){
   this.user=JSON.parse(localStorage.getItem('flow_user')||'null');
-  if(!this.user){show('auth');return;}
-  show('home');
   document.body.classList.add('size-'+(localStorage.getItem('flow_size')||'medium'));
   if(localStorage.getItem('flow_theme')==='dark')document.body.classList.add('dark');
-  this.renderToday();Dict.render();App.renderArchive();App.upProfile();
+  show('auth');
+  const savedUser = JSON.parse(localStorage.getItem('flow_user')||'null');
+  if (savedUser) {
+      document.getElementById('auth-name').value = savedUser.name || '';
+      document.getElementById('auth-phone').value = savedUser.phone || '';
+  }
+  const savedBirth = JSON.parse(localStorage.getItem('flow_birth')||'null');
+  if (savedBirth) {
+      document.getElementById('auth-birthdate').value = savedBirth.date;
+      document.getElementById('auth-birthtime').value = savedBirth.time;
+      document.getElementById('auth-gender').value = savedBirth.gender;
+      document.getElementById('auth-zi').value = savedBirth.zi;
+      if (savedBirth.city) {
+          selectedCity = savedBirth.city;
+          document.getElementById('auth-city').value = savedBirth.city.name;
+          document.getElementById('city-info').textContent = savedBirth.city.name;
+      }
+  }
+  Settings.updateSizeButtons();
+  Dict.render();App.renderArchive();App.upProfile();
  },
- renderToday(){
+ enterHome(){
+  show('home');
+  this.renderToday();
+ }
+};
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('active',b.dataset.s===id));
+  if (id === 'home') {
+      document.getElementById('btn-meaning').classList.remove('active');
+      document.getElementById('btn-foundation').style.display = 'none';
+      currentOpenScroll = null;
+  }
+}
+
+App.renderToday=function(){
   const now=new Date();
   const diff=Math.floor((now-new Date(2000,0,7))/86400000);
   const si=((diff%10)+10)%10, bi=((diff%12)+12)%12;
@@ -846,22 +1428,14 @@ const App={
   if(rel.length) html+='<div class="line">Связь с картой: '+rel.join('; ')+'.</div>';
   const mode=MODES[s.el];
   document.getElementById('advice-text').textContent=mode.advice;
-  html+='<div class="rational"><div class="r-title"><span>⚖️</span>Рациональный взгляд</div>';
-  html+='<p><b>Твоя карта — обычная слабая Ян Вода.</b> Главный полезный бог — Металл (Гэн Цзинь), вспомогательный — Огонь (Бин Хо). Металл не разрушает твоё Дерево, он питает Воду, которая питает Дерево.</p>';
-  html+='<p>Решение всегда за тобой. Карта лишь подсказывает: <b>сегодня восполни то, чего не хватает</b>.</p></div>';
   document.getElementById('p-desc').innerHTML=html;
   document.getElementById('mode-badge').textContent=mode.emoji+' '+mode.name;
   const q=QUOTES[diff%QUOTES.length];
   document.getElementById('quote-text').textContent='«'+q.t+'»';
+  currentMode = s.el;
+  currentQuoteMode = s.el;
   Ex.render(mode.mode);
- }
 };
-
-function show(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('screen-'+id).classList.add('active');
-  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('active',b.dataset.s===id));
-}
 
 const Auth={
  login(){
@@ -870,9 +1444,18 @@ const Auth={
   if(p.length<5){alert('Введите телефон');return;}
   App.user={name:n,phone:p,karma:0};
   localStorage.setItem('flow_user',JSON.stringify(App.user));
-  App.init();
+  localStorage.setItem('flow_birth',JSON.stringify({
+      date:document.getElementById('auth-birthdate').value,
+      time:document.getElementById('auth-birthtime').value,
+      gender:document.getElementById('auth-gender').value,
+      zi:document.getElementById('auth-zi').value,
+      city:selectedCity
+  }));
+  buildChart();
+  App.enterHome();
+  App.upProfile();
  },
- logout(){localStorage.removeItem('flow_user');location.reload();},
+ logout(){localStorage.removeItem('flow_user');localStorage.removeItem('flow_birth');location.reload();},
  hardReset(){if(confirm('Стереть всё?')){localStorage.clear();location.reload();}}
 };
 
@@ -967,7 +1550,7 @@ App.renderArchive=function(){
  const n=JSON.parse(localStorage.getItem('flow_notes')||'[]');
  const l=document.getElementById('archive-list');
  l.innerHTML='';
- if(!n.length){l.innerHTML='<p style="color:var(--ink-soft);text-align:center;padding:40px">Свиток пуст. Начни с практики дня.</p>';return;}
+ if(!n.length){l.innerHTML='<p style="color:var(--ink-soft);text-align:center;padding:40px">Дневник пуст. Начни с практики дня.</p>';return;}
  n.forEach(x=>{
   const d=document.createElement('div');
   d.className='item';
@@ -982,30 +1565,39 @@ App.upProfile=function(){
 };
 
 const Settings={
- sizes:['small','medium','large'],
- currentIdx:1,
+ sizes:['xxs','xs','small','medium','large','xl','xxl'],
+ sizeLabels:['Очень мелкий','Мелкий','Малый','Средний','Крупный','Очень крупный','Максимальный'],
+ currentIdx:3,
  init(){
   try{
    const s=localStorage.getItem('flow_size')||'medium';
    this.currentIdx=this.sizes.indexOf(s);
-   if(this.currentIdx<0)this.currentIdx=1;
-  }catch(e){this.currentIdx=1;}
+   if(this.currentIdx<0)this.currentIdx=3;
+  }catch(e){this.currentIdx=3;}
+  this.updateSizeButtons();
+ },
+ updateSizeButtons(){
+  const btns = document.querySelectorAll('#size-sel button');
+  btns.forEach((btn, i) => {
+    btn.classList.toggle('active', i === this.currentIdx);
+  });
  },
  setSize(s){
-  document.body.classList.remove('size-small','size-medium','size-large');
+  document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
   document.body.classList.add('size-'+s);
   this.currentIdx=this.sizes.indexOf(s);
+  if(this.currentIdx<0)this.currentIdx=3;
   try{localStorage.setItem('flow_size',s);}catch(e){}
+  this.updateSizeButtons();
+  toast('Размер: '+this.sizeLabels[this.currentIdx]);
  },
  zoomIn(){
   this.currentIdx=Math.min(this.currentIdx+1,this.sizes.length-1);
   this.setSize(this.sizes[this.currentIdx]);
-  toast('Размер: '+['Малый','Средний','Крупный'][this.currentIdx]);
  },
  zoomOut(){
   this.currentIdx=Math.max(this.currentIdx-1,0);
   this.setSize(this.sizes[this.currentIdx]);
-  toast('Размер: '+['Малый','Средний','Крупный'][this.currentIdx]);
  },
  setTheme(t){
   document.body.classList.toggle('dark',t==='dark');
