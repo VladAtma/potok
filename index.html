@@ -12,7 +12,8 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}</script>
 <script src="geo.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="texts.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --ink:#2e2417; --ink-soft:rgba(46,36,23,.62); --ink-faint:rgba(46,36,23,.2);
@@ -108,21 +109,9 @@ body.dark .inner-scroll{background:linear-gradient(180deg,rgba(42,33,24,.85),rgb
   background:rgba(166,58,43,.06);border-left:3px solid var(--seal);
   padding:10px 14px;margin:10px 0;border-radius:0 3px 3px 0;font-style:italic;
 }
-.inner-scroll table{
-  width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;
-  table-layout:fixed;
-}
-.inner-scroll th,.inner-scroll td{
-  text-align:left;padding:10px 8px;
-  border-bottom:1px dashed var(--ink-faint);
-  vertical-align:top;
-  line-height:1.5;
-}
-.inner-scroll th{
-  color:var(--ink);font-weight:600;
-  border-bottom:2px solid var(--ink-faint);
-  text-transform:uppercase;letter-spacing:1px;font-size:12px;
-}
+.inner-scroll table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;table-layout:fixed}
+.inner-scroll th,.inner-scroll td{text-align:left;padding:10px 8px;border-bottom:1px dashed var(--ink-faint);vertical-align:top;line-height:1.5}
+.inner-scroll th{color:var(--ink);font-weight:600;border-bottom:2px solid var(--ink-faint);text-transform:uppercase;letter-spacing:1px;font-size:12px}
 .inner-scroll th:nth-child(1),.inner-scroll td:nth-child(1){width:28%}
 .inner-scroll th:nth-child(2),.inner-scroll td:nth-child(2){width:22%}
 .inner-scroll th:nth-child(3),.inner-scroll td:nth-child(3){width:50%}
@@ -152,7 +141,6 @@ body.dark .inner-scroll{background:linear-gradient(180deg,rgba(42,33,24,.85),rgb
 .gods-table td:first-child{font-weight:600;color:var(--seal)}
 .gods-table td:last-child{opacity:0.8;font-style:italic}
 .gods-table tr.present td{background:rgba(166,58,43,.04)}
-.warn-msg{color:var(--seal);font-size:13px;text-align:center;margin-top:10px;padding:10px;border:1px solid var(--seal-soft);border-radius:4px;background:var(--seal-soft)}
 .zi-notice{margin-top:15px;padding:12px;border:1px dashed var(--seal);border-radius:4px;background:rgba(166,58,43,0.05);font-size:13px}
 .zi-notice h4{margin-bottom:8px;color:var(--seal)}
 .advice-card,.advice-card-quote{margin:22px 0;padding:22px 24px;border:2px solid var(--seal);border-radius:4px;background:linear-gradient(135deg,rgba(166,58,43,.06),rgba(166,58,43,.01));position:relative;box-shadow:0 4px 14px rgba(166,58,43,.12)}
@@ -235,6 +223,15 @@ body.dark .auth input,body.dark .auth select{background:rgba(0,0,0,.25)}
 .master-block b{color:var(--seal);font-size:calc(var(--fs-body) + 2px)}
 .clickable-title{cursor:pointer;transition:all .3s}
 .clickable-title:hover{color:var(--seal);background:rgba(166,58,43,.08);padding:2px 6px;border-radius:3px}
+.rational-content{max-height:0;overflow:hidden;transition:max-height 0.4s ease-out,opacity 0.4s,padding 0.4s;opacity:0;padding:0 18px;border-left:2px solid var(--ink-faint);background:rgba(255,255,255,0.05);border-radius:0 4px 4px 0;font-size:calc(var(--fs-body) - 2px);color:var(--ink-soft);line-height:1.65;margin-top:10px}
+body.dark .rational-content{background:rgba(0,0,0,0.1)}
+.rational-content.open{max-height:3000px;opacity:1;padding:16px 18px}
+.rational-content p{margin:6px 0}
+.rational-content b{color:var(--ink);font-weight:600}
+.rational-title{font-size:var(--fs-cap);letter-spacing:3px;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:5px 0 8px 0;transition:color 0.3s;border-bottom:1px dashed var(--ink-faint)}
+.rational-title:hover{color:var(--seal)}
+.rational-title .arrow{margin-left:auto;font-size:12px;transition:transform 0.4s}
+.rational-title.open .arrow{transform:rotate(180deg)}
 @media (max-width:480px){
   body{padding:20px 8px 110px}
   .inner{padding:24px 18px 32px}
@@ -274,7 +271,7 @@ body.dark .auth input,body.dark .auth select{background:rgba(0,0,0,.25)}
           <div class="sub">БА-ЦЗЫ ЕЖЕДНЕВНИК</div>
           <div class="form">
             <label>Имя</label><input id="auth-name" placeholder="Владислав">
-            <label>Телефон</label><input id="auth-phone" type="tel" placeholder="+7 900 000 00 00">
+            <label>Телефон (необязательно)</label><input id="auth-phone" type="tel" placeholder="+7 900 000 00 00">
             <div class="section">
               <div class="section-title">Данные рождения</div>
               <label>Дата рождения</label><input type="date" id="auth-birthdate" value="1978-02-09">
@@ -316,6 +313,24 @@ body.dark .auth input,body.dark .auth select{background:rgba(0,0,0,.25)}
           <div class="advice-label"><span class="ico">📜</span>Наставление дня</div>
           <div class="advice-text scroll-peek" id="quote-text" onclick="toggleInner('quote')"></div>
           <div class="inner-scroll" id="inner-quote"></div>
+        </div>
+
+        <div class="rational-wrap" style="margin-top:26px;margin-bottom:26px">
+          <div class="rational-title" onclick="toggleRational()" id="rat-title">
+            <span class="ico">⚖️</span> Рациональный взгляд
+            <span class="arrow">▼</span>
+          </div>
+          <div class="rational-content" id="rat-content">
+            <p><b>Ба-Цзы — это не гороскоп и не предсказание судьбы.</b> Это система, основанная на положении Солнца (24 солнечных термина), которая через <b>Дневного повелителя, сезонную силу, корни и полезного бога</b> оценивает «структурное качество» карты, а через <b>10-летние периоды удачи (Да Юнь)</b> — временную динамику.</p>
+            <p><b>Ядро чтения карты:</b><br>
+            1. <b>Дневной повелитель</b> — кто вы (один из десяти небесных стволов)<br>
+            2. <b>Сезон</b> — сильны вы или слабы в месяце рождения<br>
+            3. <b>Корни</b> — есть ли у вас опора в земных ветвях<br>
+            4. <b>Полезный бог</b> — какой элемент необходим для баланса карты</p>
+            <p><b>10-летние периоды удачи важнее годовых прогнозов.</b> Неблагоприятный 10-летний период, даже при благоприятном годе, трудно изменить; благоприятный 10-летний период — это «сезон», когда стоит действовать.</p>
+            <p>Ба-Цзы — это <b>компас</b>, а не рельсы. Он показывает направление и временные рамки, но не диктует каждый шаг. Решение всегда остаётся за вами.</p>
+            <div id="rat-personal"></div>
+          </div>
         </div>
 
         <div class="divider"></div>
@@ -463,31 +478,162 @@ let currentQuoteMode = 'wood';
 let selectedCity = null;
 let currentOpenScroll = null;
 let currentChart = null;
+let currentCtx = null;
 
 // === TOGGLE ДЛЯ ВНУТРЕННИХ СВИТКОВ НАВ/ЦИТАТА ===
 function toggleInner(type) {
-  const mode = type === 'nav' ? currentMode : currentQuoteMode;
-  const data = INNER_SCROLLS[type] && INNER_SCROLLS[type][mode];
-  if (!data) return;
+  if (!currentCtx) return;
+  const role = TEXTS.ROLES[currentCtx.role];
+  if (!role) return;
   const container = document.getElementById('inner-' + type);
   const peek = container.previousElementSibling;
   if (container.classList.contains('open')) {
     container.classList.remove('open');
     peek.classList.remove('open');
   } else {
-    container.innerHTML = data.content;
+    if (type === 'nav') {
+      container.innerHTML = role.nav(currentCtx) + TEXTS.shade(currentCtx);
+    } else {
+      container.innerHTML = role.quote(currentCtx);
+    }
     container.classList.add('open');
     peek.classList.add('open');
   }
 }
 
+function toggleRational() {
+  document.getElementById('rat-title').classList.toggle('open');
+  document.getElementById('rat-content').classList.toggle('open');
+}
+
 // === ОТКРЫТИЕ ПОЛНОЭКРАННЫХ СВИТКОВ ===
 function openScroll(type) {
-  const data = SCROLL_CONTENT[type];
-  if (!data) return;
-  document.getElementById(type + '-content').innerHTML = data(currentChart);
+  if (!currentCtx) return;
+  const c = currentCtx;
+  let html = '';
+  if (type === 'gods') {
+    html = buildGodsContent(c);
+  } else if (type === 'balance') {
+    html = buildBalanceContent(c);
+  } else if (type === 'master') {
+    html = buildMasterContent(c);
+  } else if (type === 'luck') {
+    html = buildLuckContent(c);
+  } else if (type === 'mode') {
+    const role = TEXTS.ROLES[c.role];
+    html = `<h4><span class="seal-mini">${c.E.seal}</span>${role.name}</h4>
+      <p style="font-size:1.1em;font-style:italic;margin:14px 0">"${role.advice(c)}"</p>
+      <h5>Почему сегодня этот режим</h5>
+      <p>${role.why(c)}</p>
+      <h5>Как использовать</h5>
+      <p>${role.how(c)}</p>
+      <div class="example">Сегодняшний режим — это не приговор, а <b>погода</b>. Как в дождь берут зонт, так и сегодня используйте подходящие практики из списка ниже.</div>`;
+  }
+  document.getElementById(type + '-content').innerHTML = html;
   show(type);
   window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function buildGodsContent(c) {
+  const keys = ['hour', 'day', 'month', 'year'];
+  const presentGods = new Set();
+  keys.forEach(k => {
+    let [s] = c.chart.pillars[k];
+    if (!isNaN(s)) presentGods.add(Bazi.tenGod(c.chart.dm, s));
+  });
+  let html = `<h4><span class="seal-mini">十</span>10 Богов вашей карты</h4>
+    <p>«10 Богов» — это роли, которые играют стихии относительно вашего Хозяина Дня.</p>`;
+  for (let cat = 0; cat < 5; cat++) {
+    for (let same = 0; same <= 1; same++) {
+      const name = Bazi.GODS[cat][same];
+      const info = Bazi.GODS_LONG[name];
+      const isPresent = presentGods.has(name);
+      html += `<div style="margin:14px 0;padding:12px;border-left:3px solid ${isPresent ? 'var(--seal)' : 'var(--ink-faint)'};background:${isPresent ? 'rgba(166,58,43,.04)' : 'transparent'};border-radius:0 4px 4px 0">
+        <h5 style="margin:0 0 6px 0;color:${isPresent ? 'var(--seal)' : 'var(--ink-soft)'}">${name}${isPresent ? ' ✓ в вашей карте' : ''} <span style="opacity:0.6;font-weight:400">— ${info.short}</span></h5>
+        <p style="margin:4px 0">${info.desc}</p>
+        <p style="margin:4px 0;font-style:italic"><b>Как применить:</b> ${info.apply}</p>
+      </div>`;
+    }
+  }
+  return html;
+}
+
+function buildBalanceContent(c) {
+  const bal = c.chart.balance;
+  let html = `<h4><span class="seal-mini">五</span>Силы карты · Баланс стихий</h4>
+    <p>Баланс показывает, сколько каждой стихии в вашей карте.</p>
+    <h5>Ваш баланс</h5>
+    <table><tr><th>Стихия</th><th>Доля</th><th>Интерпретация</th></tr>`;
+  const interpretations = {
+    wood: {low:'Мало инициативы, трудно начинать новое',high:'Много идей, но сложно доводить до конца'},
+    fire: {low:'Трудно завершать, не хватает энергии результата',high:'Яркость, но риск выгорания'},
+    earth: {low:'Нестабильность, трудно держать границы',high:'Стабильность, но риск застоя'},
+    metal: {low:'Трудно завершать циклы, нет структуры',high:'Чёткость, но риск жёсткости'},
+    water: {low:'Мало гибкости, трудно адаптироваться',high:'Глубина, но риск самокопания'}
+  };
+  TEXTS.EL_ORDER.forEach(e => {
+    const v = bal[e] || 0;
+    const level = v < 15 ? 'low' : v > 30 ? 'high' : 'mid';
+    const text = level === 'mid' ? 'Сбалансировано' : interpretations[e][level];
+    html += `<tr><td style="color:var(--c-${e})"><b>${TEXTS.EL[e].N}</b></td><td>${v.toFixed(1)}%</td><td>${text}</td></tr>`;
+  });
+  html += `</table>
+    <h5>Как использовать</h5>
+    <p><b>Слабые стихии</b> — это ваши слепые зоны. Их нужно <b>восполнять</b> через практики, окружение, время года.</p>
+    <p><b>Сильные стихии</b> — это ваши ресурсы, но в избытке они становятся ловушкой. Их нужно <b>направлять</b>, а не подавлять.</p>`;
+  return html;
+}
+
+function buildMasterContent(c) {
+  const dm = Bazi.STEMS[c.chart.dm];
+  const descriptions = {
+    wood: {yang:'Ян Дерево (Цзя 甲) — высокое дерево, растущее в небо. Вы — стратег, видите дальнюю перспективу.',yin:'Инь Дерево (И 乙) — лоза, гибкая и адаптивная. Вы находите обходные пути там, где другие ломаются.'},
+    fire: {yang:'Ян Огонь (Бин 丙) — солнце, освещающее всё. Вы — лидер, вдохновитель.',yin:'Инь Огонь (Дин 丁) — лампада, огонь в очаге. Вы согреваете близких, ваш свет тихий, но тёплый.'},
+    earth: {yang:'Ян Земля (У 戊) — гора, скала. Вы — опора для других.',yin:'Инь Земля (Цзи 己) — возделанная почва. Вы питаете и выращиваете.'},
+    metal: {yang:'Ян Металл (Гэн 庚) — топор, необработанная руда. Вы режете лишнее.',yin:'Инь Металл (Синь 辛) — клинок, украшение. Вы точны, элегантны, цените красоту в деталях.'},
+    water: {yang:'Ян Вода (Жэнь 壬) — большая река, океан. Вы гибки, адаптивны, обтекаете препятствия.',yin:'Инь Вода (Гуй 癸) — роса, дождь. Вы проникаете везде, ваша сила — в мягкости.'}
+  };
+  const isYang = c.chart.dm % 2 === 0;
+  const desc = descriptions[c.chart.dmEl][isYang ? 'yang' : 'yin'];
+  const favText = c.chart.fav.map(e => TEXTS.EL[e].N).join(', ');
+  let structureHtml = '';
+  if (c.follow) {
+    structureHtml = TEXTS.followText(c);
+  } else {
+    structureHtml = `<p>${c.strong ? 'Ваш Хозяин Дня имеет много поддержки в карте. Вы самодостаточны, но можете быть упрямы. Полезно давать — Выход, Деньги, Власть.' : 'Ваш Хозяин Дня нуждается в поддержке. Вы чувствительны к окружению. Полезно получать — Ресурс, Собраты.'}</p>
+      <h5>Полезные стихии: ${favText}</h5>
+      <p>Это стихии, которые восполняют недостающее в вашей карте. Когда они приходят в день, месяц или год — вам легче, вы чувствуете поддержку.</p>`;
+  }
+  return `<h4><span class="seal-mini">日</span>Хозяин Дня · ${dm[1]} (${TEXTS.EL[c.chart.dmEl].N})</h4>
+    <p><b>Хозяин Дня</b> — это вы. Ствол дня рождения определяет вашу базовую природу, темперамент, способ взаимодействия с миром.</p>
+    <h5>Ваша природа</h5>
+    <p style="font-size:1.05em">${desc}</p>
+    <h5>Структура карты: ${c.chart.structure}</h5>
+    ${structureHtml}
+    <div class="example">Как использовать: в дни полезных стихий делайте важное. В дни вредных — отдыхайте и не принимайте решений.</div>`;
+}
+
+function buildLuckContent(c) {
+  if (!c.chart.luck) return '<p>Укажите пол в форме, чтобы рассчитать периоды удачи.</p>';
+  const L = c.chart.luck;
+  let html = `<h4><span class="seal-mini">運</span>Периоды жизни · Да Юнь (大运)</h4>
+    <p><b>Да Юнь</b> — это 10-летние периоды вашей жизни. <b>10-летние периоды удачи важнее годовых прогнозов.</b> Неблагоприятный 10-летний период, даже при благоприятном годе, трудно изменить; благоприятный 10-летний период — это «сезон», когда стоит действовать.</p>
+    <p>Подобно смене времён года, Да Юнь определяет макросреду. Неблагоприятный период — это «зима», когда нужно накапливать силы; благоприятный — «весна», когда стоит действовать. Годовые прогнозы — это лишь «погода» внутри сезона и не могут изменить общую тенденцию.</p>
+    <h5>Ваши параметры</h5>
+    <p><b>Направление:</b> ${L.forward ? 'прямое' : 'обратное'} (зависит от полярности года рождения и пола)</p>
+    <p><b>Старт:</b> в ${L.age.toFixed(1)} лет</p>
+    <h5>Ваши периоды</h5>
+    <table><tr><th>Возраст</th><th>Столп</th><th>Стихия</th><th>Бог</th></tr>`;
+  L.pillars.forEach(p => {
+    const stem = Bazi.STEMS[p.stem];
+    const branch = Bazi.BRANCHES[p.branch];
+    const god = Bazi.tenGod(c.chart.dm, p.stem);
+    html += `<tr><td>${p.age} лет</td><td style="font-family:'Noto Serif SC',serif;font-size:18px">${stem[0]}${branch[0]}</td><td style="color:var(--c-${stem[2]})">${TEXTS.EL[stem[2]].N}</td><td>${god}</td></tr>`;
+  });
+  html += `</table>
+    <h5>Как использовать</h5>
+    <p>Каждый 10-летний период — это <b>новая глава</b>. Если период приносит полезные стихии — это время роста. Если вредные — время учёбы и терпения.</p>`;
+  return html;
 }
 
 // === TOGGLE ДЛЯ "СМЫСЛ" ===
@@ -501,7 +647,11 @@ function toggleMeaning() {
     currentOpenScroll = 'meaning';
     document.getElementById('btn-meaning').classList.add('active');
     document.getElementById('btn-foundation').style.display = 'block';
-    document.getElementById('meaning-content').innerHTML = INNER_SCROLLS.meaning.main.content;
+    if (currentCtx) {
+      document.getElementById('meaning-content').innerHTML = TEXTS.meaningTable(currentCtx);
+    } else {
+      document.getElementById('meaning-content').innerHTML = TEXTS.meaningTable(TEXTS.ctx());
+    }
     show('meaning');
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
@@ -511,18 +661,36 @@ function toggleFoundation() {
   if (currentOpenScroll === 'foundation') {
     currentOpenScroll = 'meaning';
     document.getElementById('btn-foundation').classList.remove('active');
-    document.getElementById('meaning-content').innerHTML = INNER_SCROLLS.meaning.main.content;
+    if (currentCtx) {
+      document.getElementById('meaning-content').innerHTML = TEXTS.meaningTable(currentCtx);
+    } else {
+      document.getElementById('meaning-content').innerHTML = TEXTS.meaningTable(TEXTS.ctx());
+    }
     show('meaning');
   } else {
     currentOpenScroll = 'foundation';
     document.getElementById('btn-foundation').classList.add('active');
-    document.getElementById('foundation-content').innerHTML = INNER_SCROLLS.foundation.main.content;
+    document.getElementById('foundation-content').innerHTML = FOUNDATION_CONTENT;
     show('foundation');
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
 }
 
-// === ДВИЖОК БА-ЦЗЫ (исправленный) ===
+const FOUNDATION_CONTENT = `<h4><span class="seal-mini">数</span>Астрофизика и Ба-Цзы</h4>
+  <p>Ба-Цзы — это не магия. Это <b>циклическая система</b>, основанная на наблюдении за положением Солнца.</p>
+  <h5>1. Время рождения</h5>
+  <p>Часы показывают <b>гражданское время</b> (UTC + смещение пояса). Но биологические ритмы зависят от <b>истинного солнечного времени</b>.</p>
+  <p>Формула: <b>TST = UTC + (долгота/15) + уравнение времени</b></p>
+  <p>Уравнение времени — разница между средним и истинным солнечным временем. Диапазон: от −14.2 до +16.4 минут.</p>
+  <h5>2. Положение Солнца</h5>
+  <p>Долгота Солнца рассчитывается по формулам <b>Жана Меуса</b> ("Астрономические алгоритмы", 1991). Точность: СКО ≈ 2.3 минуты.</p>
+  <p>Год меняется при долготе Солнца 315° (立春). Месяц — каждые 30°. День — 60-дневный цикл. Час — 2-часовые интервалы.</p>
+  <h5>3. Почему это работает</h5>
+  <p>Сезонные изменения влияют на фотопериод, температуру, геомагнитную активность. Ба-Цзы кодирует эти факторы в символическую систему.</p>
+  <h5>4. Точность и ограничения</h5>
+  <p>Приложение предупреждает о пограничных случаях (±10 минут от двухчасовки). Ба-Цзы — это <b>инструмент рефлексии</b>, а не точная наука.</p>`;
+
+// === ДВИЖОК БА-ЦЗЫ ===
 const Bazi = (function() {
     const STEMS = [["甲","Цзя","wood"],["乙","И","wood"],["丙","Бин","fire"],["丁","Дин","fire"],["戊","У","earth"],
                    ["己","Цзи","earth"],["庚","Гэн","metal"],["辛","Синь","metal"],["壬","Жэнь","water"],["癸","Гуй","water"]];
@@ -560,10 +728,13 @@ const Bazi = (function() {
         "Чжэн Инь":{short:"Прямой Ресурс",desc:"Обучение, поддержка, традиция.",apply:"Время учиться у мастеров, читать классику."}
     };
 
+    function tenGodCat(dm, s) {
+        return ((Math.floor(s / 2) - Math.floor(dm / 2)) % 5 + 5) % 5;
+    }
+
     function tenGod(dm, s) {
-        let diff = (s - dm + 10) % 10;
-        let cat = Math.floor(diff / 2);
-        let isSame = (diff % 2 === 0);
+        let cat = tenGodCat(dm, s);
+        let isSame = (s % 2) === (dm % 2);
         return GODS[cat][isSame ? 0 : 1];
     }
 
@@ -600,15 +771,8 @@ const Bazi = (function() {
         return 4 * e;
     }
 
-    // ИСПРАВЛЕНО: точный расчёт дневного столпа через номер дня (как в Python)
-    // Базовая дата: 7 января 2000 = 甲子 (индекс 0)
-    const ZERO_ORDINAL = Date.UTC(2000, 0, 7); // миллисекунды
-    
     function dayPillarFromDate(y, m, d) {
-        // Вычисляем номер дня как в Python date.toordinal()
-        // Используем формулу для юлианского дня, затем нормализуем
-        const dateMs = Date.UTC(y, m - 1, d);
-        const daysSinceZero = Math.round((dateMs - ZERO_ORDINAL) / 86400000);
+        const daysSinceZero = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2000, 0, 7)) / 86400000);
         const i = ((daysSinceZero % 60) + 60) % 60;
         return [i % 10, i % 12];
     }
@@ -706,27 +870,19 @@ const Bazi = (function() {
         let mb = ((n + 2) % 12 + 12) % 12;
 
         let h = solar.getUTCHours();
-        
-        // ИСПРАВЛЕНО: используем календарную дату солнечного времени для дневного столпа
-        let solarY = solar.getUTCFullYear();
-        let solarM = solar.getUTCMonth() + 1;
-        let solarD = solar.getUTCDate();
-        
-        let dayForPillarY = solarY;
-        let dayForPillarM = solarM;
-        let dayForPillarD = solarD;
+        let dayForPillarY = solar.getUTCFullYear();
+        let dayForPillarM = solar.getUTCMonth() + 1;
+        let dayForPillarD = solar.getUTCDate();
         let stemForHour = null;
 
         if (h === 23) {
             if (zi === 'early') {
-                // Ранний Цзы: сутки с 23:00, следующий день
-                let nextDay = new Date(Date.UTC(solarY, solarM-1, solarD + 1));
+                let nextDay = new Date(Date.UTC(dayForPillarY, dayForPillarM-1, dayForPillarD + 1));
                 dayForPillarY = nextDay.getUTCFullYear();
                 dayForPillarM = nextDay.getUTCMonth() + 1;
                 dayForPillarD = nextDay.getUTCDate();
             } else if (zi === 'split') {
-                // Поздний Цзы: сутки с 00:00, но ствол часа от следующего дня
-                stemForHour = dayPillarFromDate(solarY, solarM, solarD + 1)[0];
+                stemForHour = dayPillarFromDate(dayForPillarY, dayForPillarM, dayForPillarD + 1)[0];
             }
         }
 
@@ -743,7 +899,6 @@ const Bazi = (function() {
         let resource = ELEMS[(e-1+5)%5];
         let brother = ELEMS[e];
         
-        // Детектор специальной структуры 从儿格 (Follow Output)
         let followOutput = (bal[resource] < 5) && (bal[brother] < 15) && (bal[output] > 35);
         let strong = (bal[ELEMS[e]] + bal[resource]) > 50;
         
@@ -788,7 +943,7 @@ const Bazi = (function() {
         return { pillars, solar, balance: bal, dm: ds, warn, luck, strong, fav, ziHour: h === 23, lam, dmEl, structure, ys, yb, ms, mb, db, hb };
     }
 
-    return { build, STEMS, BRANCHES, BRANCH_EL, HIDDEN, ELEMS, ELEM_RU, GODS, tenGod, eotMinutes, jdOf, GODS_DESC, GODS_LONG };
+    return { build, STEMS, BRANCHES, BRANCH_EL, HIDDEN, ELEMS, ELEM_RU, GODS, GODS_LONG, tenGod, tenGodCat, eotMinutes, jdOf, GODS_DESC };
 })();
 
 const COLORS = {wood: '#4a8c4a', fire: '#c8503a', earth: '#b08a3e', metal: '#8a8d96', water: '#3d6f9e'};
@@ -828,249 +983,6 @@ function drawRadar(balance) {
     svg += '</svg>';
     return svg;
 }
-
-// === РАЗВЁРНУТЫЕ ТЕКСТЫ ===
-const INNER_SCROLLS = {
-  nav: {
-    wood: { title:'🌳 СВОЙ ДЕНЬ · Поток поиска', content:`<h4><span class="seal-mini">木</span>День Дерева — день вашего потока</h4>
-        <p>Сегодня стихия дня совпадает с вашей полезной стихией. Это <b>редкий и ценный день</b> — используйте его по максимуму.</p>
-        <h5>Что происходит энергетически</h5>
-        <p>Дерево в карте — это ваш <b>Выход (食伤)</b>: творчество, поиск, эксперимент. Когда день приносит дополнительное Дерево, ваш внутренний поток усиливается.</p>
-        <h5>Как использовать</h5>
-        <ul><li><b>Идите без карты.</b> Сегодня не нужно планировать — доверьтесь импульсу.</li>
-        <li><b>Замечайте, а не производите.</b> Три находки за прогулку ценнее одного завершённого проекта.</li>
-        <li><b>Экспериментируйте.</b> Попробуйте то, что никогда не пробовали.</li></ul>
-        <div class="example">Пример: вместо монтажа вчерашней записи — выйдите на улицу с диктофоном и запишите 5 минут звука незнакомого места.</div>
-        <h5>Чего избегать</h5>
-        <ul><li>Жёстких дедлайнов и формальных встреч</li><li>Обучения "по учебнику от А до Я"</li><li>Самокритики за "непродуктивность"</li></ul>`},
-    fire: { title:'🔥 УРОЖАЙ · Реализация', content:`<h4><span class="seal-mini">火</span>День Огня — день результата</h4>
-        <p>Огонь в вашей карте — это <b>Деньги (财)</b>, следствие наполненности. Сегодня энергия дня поддерживает завершение.</p>
-        <h5>Как использовать</h5>
-        <ul><li><b>Покажите одну находку.</b> Не весь архив — одну запись, одну идею одному человеку.</li>
-        <li><b>Не гонитесь за результатом.</b> Огонь сегодня — это "демонстрация", не "продажа".</li>
-        <li><b>Соберите урожай месяца.</b> Откройте архив, выберите три лучшие находки.</li></ul>
-        <div class="example">Пример: отправьте другу одну полевую запись с подписью "слушал сегодня утром, подумал о тебе".</div>`},
-    earth: { title:'🟫 ПЛОТИНА · Обтекание', content:`<h4><span class="seal-mini">土</span>День Земли — день давления</h4>
-        <p>Земля в вашей карте — это <b>Власть (官杀)</b>: рамки, дедлайны, чужие ожидания.</p>
-        <h5>Философия обтекания</h5>
-        <p>Плотина не побеждает воду — она учит её течь иначе. Давление сегодня — не враг, а <b>форма</b>.</p>
-        <h5>Как использовать</h5>
-        <ul><li><b>Мягкое "нет".</b> Откажи в одной мелкой просьбе без объяснений.</li>
-        <li><b>Чья это повестка?</b> Выпишите три "надо" и отметьте: моё или чужое.</li>
-        <li><b>Дыхание 4-4-6.</b> Вдох 4 сек, задержка 4, выдох 6.</li></ul>
-        <div class="example">Пример: коллега просит помочь. Вместо долгого объяснения — короткое "не смогу, занят своим проектом".</div>`},
-    water: { title:'🌊 ДОЗИРОВАННО · Не буди прошлое', content:`<h4><span class="seal-mini">水</span>День Воды — день осторожности</h4>
-        <p>Вода в вашей карте — это <b>Братство (比劫)</b>. Для слабой Ян Воды дополнительная Вода <b>будит прошлое</b>: ностальгию, самокопание.</p>
-        <h5>Почему "осторожно"</h5>
-        <p>Вода — ваша родная стихия, но её избыток размывает русло. Вы начинаете плавать в собственных мыслях.</p>
-        <h5>Что значит "короткая подпитка"</h5>
-        <ul><li><b>5–15 минут, не больше.</b> Прогулка у воды, чай, плавание.</li>
-        <li><b>Сразу в Дерево.</b> После подпитки — действие: запись звука, прогулка без цели.</li>
-        <li><b>Не ныряйте в самокопание.</b> Если ловите себя на "а вот раньше..." — стоп.</li></ul>
-        <div class="example">Пример: 10 минут пьёте чай у окна, слушаете дождь. Затем встаёте и идёте записывать звук мокрого асфальта.</div>`},
-    metal: { title:'⚙️ ИСТОЧНИК · Завершение цикла', content:`<h4><span class="seal-mini">金</span>День Металла — день структуры</h4>
-        <p>Металл — ваш <b>главный полезный бог</b>. Он не "разрушитель", а <b>источник</b>: Металл порождает Воду, Вода питает Дерево.</p>
-        <h5>Цикл Пяти Элементов</h5>
-        <p style="text-align:center;font-size:1.1em;margin:14px 0"><b>Металл ⚙️ → Вода 🌊 → Дерево 🌳</b></p>
-        <h5>Как использовать Металл правильно</h5>
-        <ul><li><b>Завершённость малых циклов.</b> 15-минутный этюд → стоп → следующий.</li>
-        <li><b>Фиксация находки.</b> Записали звук → подписали → в архив.</li>
-        <li><b>Чёткие границы.</b> "Нет" без объяснений.</li>
-        <li><b>Дыхательные практики.</b> Металл = лёгкие в ТКМ. Вдох 4, задержка 4, выдох 6.</li>
-        <li><b>Разгрузка.</b> Удалить 5 старых файлов, закрыть 5 вкладок.</li></ul>
-        <div class="example">Пример: поставьте таймер на 15 минут. Делайте одно дело. Когда прозвенит — стоп.</div>`}
-  },
-  quote: {
-    wood: { title:'📜 О поиске как результате', content:`<h4><span class="seal-mini">道</span>Философия поиска</h4>
-        <p>В западной культуре поиск считается <b>подготовкой</b> к результату. В даосской традиции поиск — это и есть жизнь.</p>
-        <h5>Чжуан-цзы о пути</h5>
-        <div class="example">"Не беги вместо лошади, иначе истощишь свои силы. Не летай вместо птицы, иначе износишь свои крылья. Будь спокоен, как безмятежный лотос, и добьёшься успеха спонтанно."</div>
-        <h5>Как это применимо к вам</h5>
-        <p>Ваша карта — слабая Ян Вода с доминирующим Деревом. Вы <b>по природе</b> исследователь. Когда вы "просто идёте и смотрите" — вы уже делаете главное.</p>`},
-    fire: { title:'📜 О делении без погони', content:`<h4><span class="seal-mini">火</span>Философия урожая</h4>
-        <p>"Делись находками, но не гонись за паром. Река важнее." Огонь — это результат, но результат ради результата превращается в пепел.</p>
-        <div class="example">Пример: выложить запись "потому что хочется поделиться" vs "потому что нужно набрать подписчиков". Первое питает, второе истощает.</div>`},
-    earth: { title:'📜 О гибкости под давлением', content:`<h4><span class="seal-mini">土</span>Философия обтекания</h4>
-        <p>"Плотина не враг. Она учит воду копить и обтекать."</p>
-        <h5>Когда давят — стань глубже, а не твёрже</h5>
-        <p>Твёрдая вода — это лёд. Лёд хрупкий. Глубокая вода — мягкая, но её невозможно сломать.</p>
-        <div class="example">Пример: начальник ставит нереальный дедлайн. Лёд: "это невозможно". Глубина: "понял, сделаю минимум жизнеспособного".</div>`},
-    water: { title:'📜 О воде и прошлом', content:`<h4><span class="seal-mini">水</span>Философия течения</h4>
-        <p>"Осторожно: вода будит прошлое. Короткая подпитка — и в дерево."</p>
-        <h5>Почему вода будит прошлое</h5>
-        <p>Вода течёт вниз, к истокам. Когда вы погружаетесь в водную энергию, вы неизбежно начинаете вспоминать.</p>
-        <div class="example">Пример: 10 минут грусти о прошлом → встать → записать звук → архив. Цикл: вода наполнила, дерево вывело в действие.</div>`},
-    metal: { title:'📜 О завершённости как опоре', content:`<h4><span class="seal-mini">金</span>Философия цикла</h4>
-        <p>"Металл питает Воду, Вода питает Дерево. Завершённость — это опора."</p>
-        <h5>Почему незавершённость истощает</h5>
-        <p>Каждый открытый цикл — это <b>утечка энергии</b>. Ваш разум держит его в фоне. 10 таких циклов = усталость без видимой причины.</p>
-        <div class="example">Пример: вместо "смонтировать подкаст" (3 часа) → "выбрать один фрагмент, наложить эффект, сохранить" (15 минут).</div>`}
-  },
-  meaning: {
-    main: { title:'📖 Зачем это всё', content:`<h4><span class="seal-mini">易</span>Ба-Цзы как инструмент самонаблюдения</h4>
-        <p>Ба-Цзы — это <b>не предсказание судьбы</b>. Это циклическая система самонаблюдения, построенная на тысячелетних наблюдениях за тем, как природные ритмы влияют на психику.</p>
-        <p>Сегодняшний «столп дня» — это <b>метафора погоды</b> для вашего внутреннего состояния.</p>
-        <h5>Таблица настройки внимания</h5>
-        <table>
-          <tr><th>Стихия дня</th><th>Метафора</th><th>На что обратить внимание</th></tr>
-          <tr><td><b style="color:var(--c-wood);white-space:nowrap">🌳 Дерево</b></td><td>Рост, поиск</td><td>Эксперимент, новые маршруты, вопросы без ответов</td></tr>
-          <tr><td><b style="color:var(--c-fire);white-space:nowrap">🔥 Огонь</b></td><td>Реализация</td><td>Показать находку, завершить малый цикл, поделиться</td></tr>
-          <tr><td><b style="color:var(--c-earth);white-space:nowrap">🟫 Земля</b></td><td>Давление</td><td>Границы, «мягкое нет», чья это повестка?</td></tr>
-          <tr><td><b style="color:var(--c-water);white-space:nowrap">🌊 Вода</b></td><td>Глубина</td><td>Короткая подпитка, не нырять в прошлое, своя колея</td></tr>
-          <tr><td><b style="color:var(--c-metal);white-space:nowrap">⚙️ Металл</b></td><td>Структура</td><td>Завершить малый цикл, дыхание, разгрузка, чёткое «нет»</td></tr>
-        </table>
-        <h5>Главный принцип</h5>
-        <p style="font-size:1.1em;text-align:center;margin:16px 0"><b>Решение всегда остаётся за вами.</b></p>
-        <p>Карта — это компас, а не рельсы. Она показывает направление, но не диктует маршрут.</p>`}
-  },
-  foundation: {
-    main: { title:'🔬 Математическая модель Ба-Цзы', content:`<h4><span class="seal-mini">数</span>Астрофизика и Ба-Цзы</h4>
-        <p>Ба-Цзы — это не магия. Это <b>циклическая система</b>, основанная на наблюдении за положением Солнца.</p>
-        <h5>1. Время рождения</h5>
-        <p>Часы показывают <b>гражданское время</b> (UTC + смещение пояса). Но биологические ритмы зависят от <b>истинного солнечного времени</b>.</p>
-        <p>Формула: <b>TST = UTC + (долгота/15) + уравнение времени</b></p>
-        <p>Уравнение времени — разница между средним и истинным солнечным временем. Диапазон: от −14.2 до +16.4 минут.</p>
-        <h5>2. Положение Солнца</h5>
-        <p>Долгота Солнца рассчитывается по формулам <b>Жана Меуса</b> ("Астрономические алгоритмы", 1991). Точность: СКО ≈ 2.3 минуты.</p>
-        <p>Год меняется при долготе Солнца 315° (立春). Месяц — каждые 30°. День — 60-дневный цикл. Час — 2-часовые интервалы.</p>
-        <h5>3. Почему это работает</h5>
-        <p>Сезонные изменения влияют на фотопериод, температуру, геомагнитную активность. Ба-Цзы кодирует эти факторы в символическую систему.</p>
-        <h5>4. Точность и ограничения</h5>
-        <p>Приложение предупреждает о пограничных случаях (±10 минут от двухчасовки). Ба-Цзы — это <b>инструмент рефлексии</b>, а не точная наука.</p>`}
-  }
-};
-
-// === СОДЕРЖИМОЕ ПОЛНОЭКРАННЫХ СВИТКОВ ===
-const SCROLL_CONTENT = {
-  gods: function(chart) {
-    if (!chart) return '<p>Сначала рассчитайте карту.</p>';
-    let html = `<h4><span class="seal-mini">十</span>10 Богов вашей карты</h4>
-      <p>«10 Богов» — это роли, которые играют стихии относительно вашего Хозяина Дня. Каждый бог проявляется в определённых жизненных ситуациях.</p>`;
-    const keys = ['hour', 'day', 'month', 'year'];
-    const presentGods = new Set();
-    keys.forEach(k => {
-        let [s] = chart.pillars[k];
-        if (!isNaN(s)) presentGods.add(Bazi.tenGod(chart.dm, s));
-    });
-    for (let cat = 0; cat < 5; cat++) {
-        for (let same = 0; same <= 1; same++) {
-            const name = Bazi.GODS[cat][same];
-            const info = Bazi.GODS_LONG[name];
-            const isPresent = presentGods.has(name);
-            html += `<div style="margin:14px 0;padding:12px;border-left:3px solid ${isPresent ? 'var(--seal)' : 'var(--ink-faint)'};background:${isPresent ? 'rgba(166,58,43,.04)' : 'transparent'};border-radius:0 4px 4px 0">
-                <h5 style="margin:0 0 6px 0;color:${isPresent ? 'var(--seal)' : 'var(--ink-soft)'}">${name}${isPresent ? ' ✓ в вашей карте' : ''} <span style="opacity:0.6;font-weight:400">— ${info.short}</span></h5>
-                <p style="margin:4px 0">${info.desc}</p>
-                <p style="margin:4px 0;font-style:italic"><b>Как применить:</b> ${info.apply}</p>
-            </div>`;
-        }
-    }
-    return html;
-  },
-  balance: function(chart) {
-    if (!chart) return '<p>Сначала рассчитайте карту.</p>';
-    const bal = chart.balance;
-    let html = `<h4><span class="seal-mini">五</span>Силы карты · Баланс стихий</h4>
-      <p>Баланс показывает, сколько каждой стихии в вашей карте. <b>Избыток</b> стихии даёт её качества в избытке, <b>недостаток</b> — создаёт слепые зоны.</p>
-      <h5>Ваш баланс</h5>
-      <table>
-        <tr><th>Стихия</th><th>Доля</th><th>Интерпретация</th></tr>`;
-    const interpretations = {
-      wood: {low:'Мало инициативы, трудно начинать новое',high:'Много идей, но сложно доводить до конца'},
-      fire: {low:'Трудно завершать, не хватает энергии результата',high:'Яркость, но риск выгорания'},
-      earth: {low:'Нестабильность, трудно держать границы',high:'Стабильность, но риск застоя'},
-      metal: {low:'Трудно завершать циклы, нет структуры',high:'Чёткость, но риск жёсткости'},
-      water: {low:'Мало гибкости, трудно адаптироваться',high:'Глубина, но риск самокопания'}
-    };
-    Bazi.ELEMS.forEach(e => {
-      const v = bal[e];
-      const level = v < 15 ? 'low' : v > 30 ? 'high' : 'mid';
-      const text = level === 'mid' ? 'Сбалансировано' : interpretations[e][level];
-      html += `<tr>
-        <td style="color:var(--c-${e})"><b>${Bazi.ELEM_RU[e]}</b></td>
-        <td>${v.toFixed(1)}%</td>
-        <td>${text}</td>
-      </tr>`;
-    });
-    html += `</table>
-      <h5>Как использовать</h5>
-      <p><b>Слабые стихии</b> — это ваши слепые зоны. Их нужно <b>восполнять</b> через практики, окружение, время года.</p>
-      <p><b>Сильные стихии</b> — это ваши ресурсы, но в избытке они становятся ловушкой. Их нужно <b>направлять</b>, а не подавлять.</p>
-      <div class="example">Пример: у вас избыток Огня (42%) и недостаток Воды (12%). Значит, вам нужно регулярно "охлаждаться" — прогулки у воды, медитация, сон. Иначе Огонь сожжёт вас изнутри.</div>`;
-    return html;
-  },
-  master: function(chart) {
-    if (!chart) return '<p>Сначала рассчитайте карту.</p>';
-    const dm = Bazi.STEMS[chart.dm];
-    const descriptions = {
-      wood: {yang:'Ян Дерево (Цзя 甲) — высокое дерево, растущее в небо. Вы — стратег, видите дальнюю перспективу. Ваша сила — в росте и развитии.',yin:'Инь Дерево (И 乙) — лоза, гибкая и адаптивная. Вы находите обходные пути там, где другие ломаются.'},
-      fire: {yang:'Ян Огонь (Бин 丙) — солнце, освещающее всё. Вы — лидер, вдохновитель, источник энергии для других.',yin:'Инь Огонь (Дин 丁) — лампада, огонь в очаге. Вы согреваете близких, ваш свет тихий, но тёплый.'},
-      earth: {yang:'Ян Земля (У 戊) — гора, скала. Вы — опора для других, стабильность и надёжность.',yin:'Инь Земля (Цзи 己) — возделанная почва, сад. Вы питаете и выращиваете, из вас растёт жизнь.'},
-      metal: {yang:'Ян Металл (Гэн 庚) — топор, необработанная руда. Вы режете лишнее, принимаете жёсткие решения.',yin:'Инь Металл (Синь 辛) — клинок, украшение. Вы точны, элегантны, цените красоту в деталях.'},
-      water: {yang:'Ян Вода (Жэнь 壬) — большая река, океан. Вы гибки, адаптивны, обтекаете препятствия.',yin:'Инь Вода (Гуй 癸) — роса, дождь. Вы проникаете везде, ваша сила — в мягкости и проникновении.'}
-    };
-    const isYang = chart.dm % 2 === 0;
-    const desc = descriptions[chart.dmEl][isYang ? 'yang' : 'yin'];
-    
-    return `<h4><span class="seal-mini">日</span>Хозяин Дня · ${dm[1]} (${Bazi.ELEM_RU[chart.dmEl]})</h4>
-      <p><b>Хозяин Дня</b> — это вы. Ствол дня рождения определяет вашу базовую природу, темперамент, способ взаимодействия с миром.</p>
-      <h5>Ваша природа</h5>
-      <p style="font-size:1.05em">${desc}</p>
-      <h5>Структура карты: ${chart.structure}</h5>
-      <p>${chart.structure.includes('从儿') ? 'Ваша карта — специальная структура "Следование за Выходом". Вода настолько слаба и безопорна, а Дерево так сильно, что карте выгоднее не сопротивляться потоку, а течь с ним. Полезные стихии: Дерево (Выход) и Огонь (продолжение потока).' : chart.strong ? 'Ваш Хозяин Дня имеет много поддержки в карте. Вы самодостаточны, но можете быть упрямы. Полезно давать — Выход, Деньги, Власть.' : 'Ваш Хозяин Дня нуждается в поддержке. Вы чувствительны к окружению. Полезно получать — Ресурс, Собраты.'}</p>
-      <h5>Полезные стихии: ${chart.fav.map(e => Bazi.ELEM_RU[e]).join(', ')}</h5>
-      <p>Это стихии, которые восполняют недостающее в вашей карте. Когда они приходят в день, месяц или год — вам легче, вы чувствуете поддержку.</p>
-      <div class="example">Как использовать: в дни полезных стихий делайте важное. В дни вредных — отдыхайте и не принимайте решений.</div>`;
-  },
-  luck: function(chart) {
-    if (!chart || !chart.luck) return '<p>Укажите пол в форме, чтобы рассчитать периоды удачи.</p>';
-    const L = chart.luck;
-    let html = `<h4><span class="seal-mini">運</span>Периоды жизни · Да Юнь (大运)</h4>
-      <p><b>Да Юнь</b> — это 10-летние периоды вашей жизни. Каждый период приносит свою стихию и меняет "погоду" вашей карты.</p>
-      <h5>Ваши параметры</h5>
-      <p><b>Направление:</b> ${L.forward ? 'прямое' : 'обратное'} (зависит от полярности года рождения и пола)</p>
-      <p><b>Старт:</b> в ${L.age.toFixed(1)} лет</p>
-      <h5>Ваши периоды</h5>
-      <table>
-        <tr><th>Возраст</th><th>Столп</th><th>Стихия</th><th>Бог</th></tr>`;
-    L.pillars.forEach(p => {
-      const stem = Bazi.STEMS[p.stem];
-      const branch = Bazi.BRANCHES[p.branch];
-      const god = Bazi.tenGod(chart.dm, p.stem);
-      html += `<tr>
-        <td>${p.age} лет</td>
-        <td style="font-family:'Noto Serif SC',serif;font-size:18px">${stem[0]}${branch[0]}</td>
-        <td style="color:var(--c-${stem[2]})">${Bazi.ELEM_RU[stem[2]]}</td>
-        <td>${god}</td>
-      </tr>`;
-    });
-    html += `</table>
-      <h5>Как использовать</h5>
-      <p>Каждый 10-летний период — это <b>новая глава</b>. Если период приносит полезные стихии — это время роста. Если вредные — время учёбы и терпения.</p>
-      <div class="example">Пример: если сейчас у вас период Металла, а Металл — ваш полезный бог, значит ближайшие 10 лет — время структуры, завершения циклов, чётких границ.</div>`;
-    return html;
-  },
-  mode: function(chart) {
-    if (!chart) return '<p>Сначала рассчитайте карту.</p>';
-    const mode = MODES[currentMode];
-    const explanations = {
-      wood: {why:'Дерево — ваша полезная стихия (Выход). Когда день приносит Дерево, ваш внутренний поток усиливается. Вы чувствуете лёгкость, любопытство, желание идти без плана.',how:'Идите без карты. Замечайте, а не производите. Экспериментируйте. Три находки за прогулку ценнее одного завершённого проекта.'},
-      fire: {why:'Огонь — это Деньги (результат) в вашей карте. Когда день приносит Огонь, энергия поддерживает завершение и проявление того, что уже созрело.',how:'Покажите одну находку. Не гонитесь за результатом — это демонстрация, не продажа. Соберите урожай месяца.'},
-      earth: {why:'Земля — это Власть (давление) в вашей карте. Когда день приносит Землю, рамки и дедлайны усиливаются.',how:'Мягкое "нет". Чья это повестка? Дыхание 4-4-6. Не ломайте давление — обтекайте его.'},
-      water: {why:'Вода — это Братство в вашей карте. Для слабой Ян Воды дополнительная Вода будит прошлое: ностальгию, самокопание, сравнение себя с другими.',how:'Короткая подпитка (5–15 мин у воды) и сразу в действие. Не ныряйте в самокопание. Идите своей колеей.'},
-      metal: {why:'Металл — ваш главный полезный бог. Металл порождает Воду, Вода питает Дерево. Это дни восполнения источника.',how:'Завершайте малые циклы. Дыхательные практики. Чёткие границы. Разгрузка пространства.'}
-    };
-    const exp = explanations[currentMode];
-    return `<h4><span class="seal-mini">${
-      currentMode === 'wood' ? '木' : currentMode === 'fire' ? '火' : currentMode === 'earth' ? '土' : currentMode === 'water' ? '水' : '金'
-    }</span>${mode.name}</h4>
-      <p style="font-size:1.1em;font-style:italic;margin:14px 0">"${mode.advice}"</p>
-      <h5>Почему сегодня этот режим</h5>
-      <p>${exp.why}</p>
-      <h5>Как использовать</h5>
-      <p>${exp.how}</p>
-      <div class="example">Сегодняшний режим — это не приговор, а <b>погода</b>. Как в дождь берут зонт, так и сегодня используйте подходящие практики из списка ниже.</div>`;
-  }
-};
 
 // === ПОИСК ГОРОДА ===
 const citySearch = document.getElementById('auth-city');
@@ -1127,7 +1039,6 @@ function buildChart() {
     }
     currentChart = chart;
 
-    // Правильный расчёт сдвига по формуле из MODEL.md
     const [hh, mm] = timeVal.split(':').map(Number);
     const eot = Bazi.eotMinutes(Bazi.jdOf(new Date(Date.UTC(y, m-1, d, hh - offset, mm))));
     const shiftMin = Math.round((selectedCity.lon/15 - offset) * 60 + eot);
@@ -1257,117 +1168,11 @@ function buildChart() {
     return chart;
 }
 
-const STEMS=[
- {cn:'甲',py:'Jiǎ',ru:'Цзя',el:'wood',elRu:'Ян Дерево',tgRu:'Ши Шэнь · Выход',meta:'дерево, растущее в небо'},
- {cn:'乙',py:'Yǐ',ru:'И',el:'wood',elRu:'Инь Дерево',tgRu:'Шан Гуань · Дерзкий Выход',meta:'лоза, ищущая свет'},
- {cn:'丙',py:'Bǐng',ru:'Бин',el:'fire',elRu:'Ян Огонь',tgRu:'Пянь Цай · Деньги',meta:'солнце'},
- {cn:'丁',py:'Dīng',ru:'Дин',el:'fire',elRu:'Инь Огонь',tgRu:'Чжэн Цай · Деньги',meta:'лампада'},
- {cn:'戊',py:'Wù',ru:'У',el:'earth',elRu:'Ян Земля',tgRu:'Ци Ша · Власть',meta:'гора, скала'},
- {cn:'己',py:'Jǐ',ru:'Цзи',el:'earth',elRu:'Инь Земля',tgRu:'Чжэн Гуань · Власть',meta:'возделанная почва'},
- {cn:'庚',py:'Gēng',ru:'Гэн',el:'metal',elRu:'Ян Металл',tgRu:'Пянь Инь · Ресурс',meta:'топор, руда'},
- {cn:'辛',py:'Xīn',ru:'Синь',el:'metal',elRu:'Инь Металл',tgRu:'Чжэн Инь · Ресурс',meta:'клинок, украшение'},
- {cn:'壬',py:'Rén',ru:'Жэнь',el:'water',elRu:'Ян Вода',tgRu:'Би Цзянь · Братство',meta:'река, океан'},
- {cn:'癸',py:'Guǐ',ru:'Гуй',el:'water',elRu:'Инь Вода',tgRu:'Цзе Цай · Братство',meta:'роса, дождь'}
-];
-const BRANCHES=[
- {cn:'子',an:'Крыса',anEn:'Rat',el:'water',hid:['Gui (Роса)'],note:'вода, полночь'},
- {cn:'丑',an:'Бык',anEn:'Ox',el:'earth',hid:['Ji (Почва)','Gui (Роса)','Xin (Клинок)'],note:'влажная земля'},
- {cn:'寅',an:'Тигр',anEn:'Tiger',el:'wood',hid:['Jia (Дерево)','Bing (Солнце)','Wu (Гора)'],note:'рассвет леса'},
- {cn:'卯',an:'Кролик',anEn:'Rabbit',el:'wood',hid:['Yi (Лоза)'],note:'чистое дерево'},
- {cn:'辰',an:'Дракон',anEn:'Dragon',el:'earth',hid:['Wu (Гора)','Yi (Лоза)','Gui (Роса)'],note:'водохранилище'},
- {cn:'巳',an:'Змея',anEn:'Snake',el:'fire',hid:['Bing (Солнце)','Geng (Топор)','Wu (Гора)'],note:'огонь, рождение металла'},
- {cn:'午',an:'Лошадь',anEn:'Horse',el:'fire',hid:['Ding (Лампада)','Ji (Почва)'],note:'полдень'},
- {cn:'未',an:'Коза',anEn:'Goat',el:'earth',hid:['Ji (Почва)','Ding (Лампада)','Yi (Лоза)'],note:'закат'},
- {cn:'申',an:'Обезьяна',anEn:'Monkey',el:'metal',hid:['Geng (Топор)','Ren (Река)','Wu (Гора)'],note:'источник воды'},
- {cn:'酉',an:'Петух',anEn:'Rooster',el:'metal',hid:['Xin (Клинок)'],note:'чистый металл'},
- {cn:'戌',an:'Собака',anEn:'Dog',el:'earth',hid:['Wu (Гора)','Xin (Клинок)','Ding (Лампада)'],note:'пепел'},
- {cn:'亥',an:'Свинья',anEn:'Pig',el:'water',hid:['Ren (Река)','Jia (Дерево)'],note:'большая вода'}
-];
+// === ДАННЫЕ СВИТКА (теперь из texts.js) ===
 const CLASH={'子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳'};
 const COMB={'子':'丑','丑':'子','寅':'亥','亥':'寅','卯':'戌','戌':'卯','辰':'酉','酉':'辰','巳':'申','申':'巳','午':'未','未':'午'};
 const NATAL=['午','寅','寅','巳'];
 const NATAL_NAMES={'午':'годом Лошади','寅':'месяцем/днём Тигра','巳':'часом Змеи'};
-
-const MODES={
- wood:{emoji:'🌳',name:'СВОЙ ДЕНЬ · Поток поиска',mode:'wood',advice:'Ты дома. Иди без плана, ищи, экспериментируй.'},
- fire:{emoji:'🔥',name:'УРОЖАЙ · Реализация',mode:'fire',advice:'Делись находками. Покажи одну запись, одну идею.'},
- earth:{emoji:'🟫',name:'ПЛОТИНА · Обтекание',mode:'earth',advice:'Давление. Не спорь с рамками — обтекай.'},
- water:{emoji:'🌊',name:'ДОЗИРОВАННО · Не буди прошлое',mode:'water',advice:'Осторожно: вода будит прошлое. Короткая подпитка — и в дерево.'},
- metal:{emoji:'⚙️',name:'ИСТОЧНИК · Завершение цикла',mode:'metal',advice:'Металл питает Воду. Заверши малый цикл, обозначь границу.'}
-};
-
-const EX=[
-{id:'W01',ru:'Слепая тропа',en:'Blind Path',mode:'wood',dur:'15–40 мин',d:'Сверни там, где никогда не сворачивал. Без карты. Три находки.'},
-{id:'W02',ru:'Одна минута места',en:'One Minute Place',mode:'wood',dur:'5–30 мин',d:'Замри в новом месте, закрой глаза на 60 секунд. Запиши 2 минуты звука.'},
-{id:'W03',ru:'Новый ограничитель',en:'New Constraint',mode:'wood',dur:'15–45 мин',d:'Этюд в Reaper: только один плагин, или три дорожки, или только низы.'},
-{id:'W04',ru:'Вопрос без ответа',en:'Open Question',mode:'wood',dur:'5–20 мин',d:'Сформулируй вопрос, который интересно не решать, а исследовать.'},
-{id:'W05',ru:'Микро-экосистема',en:'Micro Ecosystem',mode:'wood',dur:'10–30 мин',d:'Десять минут изучай один объект: трещину, кору, гул трансформатора.'},
-{id:'W06',ru:'Чужой маршрут',en:'Reverse Route',mode:'wood',dur:'15–40 мин',d:'Пройди привычный путь в обратную сторону или другим транспортом.'},
-{id:'W07',ru:'Звуковой ландшафт',en:'Soundscape',mode:'wood',dur:'15–45 мин',d:'Запиши 5 минут звука нового места. Не монтируй — просто архивируй.'},
-{id:'W08',ru:'Случайный компас',en:'Random Compass',mode:'wood',dur:'10–30 мин',d:'Ткни пальцем в карту наугад. Иди в ту сторону 15 минут.'},
-{id:'W09',ru:'Три изменения',en:'Three Changes',mode:'wood',dur:'10–25 мин',d:'Найди три вещи на обычном маршруте, изменившиеся с прошлой недели.'},
-{id:'W10',ru:'Новый способ записи',en:'New Method',mode:'wood',dur:'15–40 мин',d:'Запиши звук непривычно: телефон в кармане, под мостом, из окна.'},
-{id:'W11',ru:'Карта ощущений',en:'Feeling Map',mode:'wood',dur:'15–35 мин',d:'Иди маршрут, отмечая не расстояния, а где тело расслабляется и где сжимается.'},
-{id:'W12',ru:'Экспедиция без цели',en:'Purposeless Walk',mode:'wood',dur:'20–60 мин',d:'Час без цели. Иди туда, куда тянет. Вернись с одной находкой.'},
-{id:'W13',ru:'Пять тишин',en:'Five Silences',mode:'wood',dur:'15–40 мин',d:'Найди пять разных видов тишины в одном районе.'},
-{id:'W14',ru:'Тень и свет',en:'Light Study',mode:'wood',dur:'10–30 мин',d:'Час наблюдай, как тень от одного предмета меняет форму.'},
-{id:'F01',ru:'Инвентаризация находок',en:'Inventory',mode:'fire',dur:'10–20 мин',d:'Открой архив за месяц. Выбери три лучшие. Ничего не производи.'},
-{id:'F02',ru:'Одна находка наружу',en:'One Find Out',mode:'fire',dur:'5–10 мин',d:'Покажи одну запись или идею одному человеку. Без цели продать.'},
-{id:'F03',ru:'Что уже выросло?',en:'What Grew',mode:'fire',dur:'5–15 мин',d:'Выпиши три возможности, пришедшие сами за последний месяц.'},
-{id:'F04',ru:'Цена вслух',en:'Price Aloud',mode:'fire',dur:'3–5 мин',d:'Назови цену своей работе вслух. Только вслух, никому не отправляя.'},
-{id:'F05',ru:'Архив по атмосфере',en:'Mood Archive',mode:'fire',dur:'15–30 мин',d:'Разложи файлы не по качеству, а по настроению: ветер, гул, тишина.'},
-{id:'F06',ru:'Итоговая зарисовка',en:'Season Sketch',mode:'fire',dur:'15–40 мин',d:'Собери коллаж или монтаж из находок сезона.'},
-{id:'F07',ru:'Разбор недели',en:'Week Review',mode:'fire',dur:'10–20 мин',d:'Просмотри заметки недели: что питало, что ограничивало?'},
-{id:'F08',ru:'Карта связей',en:'Link Map',mode:'fire',dur:'15–30 мин',d:'Соедини схемами: как идея А связана с Б и В.'},
-{id:'F09',ru:'Кураторство пяти',en:'Curate Five',mode:'fire',dur:'10–25 мин',d:'Подбери пять лучших находок по одной теме-настроению.'},
-{id:'E01',ru:'Прозрачный поток',en:'Clear Flow',mode:'earth',dur:'5–10 мин',d:'Переформулируй дедлайн в «точки обмена находками». Напиши текст.'},
-{id:'E02',ru:'Мягкое нет',en:'Soft No',mode:'earth',dur:'3–5 мин',d:'Откажи в одной мелкой просьбе без объяснений и извинений.'},
-{id:'E03',ru:'Водный щит',en:'Water Shield',mode:'earth',dur:'5–10 мин',d:'Дыхание 4-4-6 и образ потока, огибающего критику.'},
-{id:'E04',ru:'Чья это повестка?',en:'Whose Agenda',mode:'earth',dur:'5–10 мин',d:'Выпиши три «надо» и отметь: моё или чужое.'},
-{id:'E05',ru:'Рутина как эксперимент',en:'Routine Lab',mode:'earth',dur:'10–20 мин',d:'Сделай бытовое дело новым способом: иной порядок, иная скорость.'},
-{id:'E06',ru:'Плохой дубль',en:'Bad Take',mode:'earth',dur:'5–15 мин',d:'Запиши заведомый брак — кривой звук, кривой текст. Не удаляй.'},
-{id:'E07',ru:'Стоп-ресёрч',en:'No Research',mode:'earth',dur:'10–20 мин',d:'Ноль вкладок и туториалов. Только руки и то, что уже есть.'},
-{id:'E08',ru:'Инструмент-минимум',en:'Min Tool',mode:'earth',dur:'10–15 мин',d:'Сделай что-то на телефоне вместо студийного сетапа.'},
-{id:'E09',ru:'Один якорь',en:'One Anchor',mode:'earth',dur:'3–10 мин',d:'Выбери один ритуал дня и сделай его полностью осознанно.'},
-{id:'B01',ru:'Короткая подпитка',en:'Short Refill',mode:'water',dur:'5–10 мин',d:'Прогулка у воды, чай, плавание. Наполни себя — и сразу в дерево.'},
-{id:'B02',ru:'Движение-поток',en:'Moving Flow',mode:'water',dur:'15–30 мин',d:'Вело или пешком. Физический поток питает воду, но не задерживайся.'},
-{id:'B03',ru:'Единомышленник',en:'Kindred',mode:'water',dur:'5–15 мин',d:'Напиши одному человеку из сферы. Обменяйтесь одной находкой. Коротко.'},
-{id:'B04',ru:'Своя колея',en:'Own Lane',mode:'water',dur:'10–20 мин',d:'Иди своим маршрутом, не сверяясь с чужими треками.'},
-{id:'B05',ru:'Возвращение к своим',en:'Back to Self',mode:'water',dur:'10–20 мин',d:'Переслушай свои старые записи. Прими свой путь. Но не застревай.'},
-{id:'M01',ru:'Фиксация находки',en:'Capture Find',mode:'metal',dur:'5–10 мин',d:'Запиши одну сегодняшнюю находку в архив. Заверши малый цикл поиска.'},
-{id:'M02',ru:'Дыхание 4-4-6',en:'Breath 4-4-6',mode:'metal',dur:'5 мин',d:'Вдох 4 сек, задержка 4, выдох 6. Металл = лёгкие. Восстанови источник.'},
-{id:'M03',ru:'Чёткое нет',en:'Clear No',mode:'metal',dur:'3 мин',d:'Откажи в одной мелкой просьбе без объяснений. Обозначь границу.'},
-{id:'M04',ru:'15-минутный этюд',en:'15-Min Etude',mode:'metal',dur:'15 мин',d:'Поставь таймер. Делай одно дело. Когда прозвенит — стоп. Заверши цикл.'},
-{id:'M05',ru:'Режим тишины',en:'Silence Mode',mode:'metal',dur:'10–20 мин',d:'Выключи уведомления. 10 минут полной тишины. Металл любит чистоту.'},
-{id:'M06',ru:'Разгрузка пространства',en:'Unload Space',mode:'metal',dur:'5–10 мин',d:'Удали 5 старых файлов, закрой 5 вкладок. Освободи место для потока.'}
-];
-
-const QUOTES=[
- {t:'Ты не вода, которая ищет русло. Ты дерево, которое когда-то было водой. Расти.',m:'wood'},
- {t:'Поиск — это не подготовка к результату. Поиск — это и есть результат.',m:'wood'},
- {t:'Неопределённость — не хаос. Это твоё рабочее пространство.',m:'wood'},
- {t:'Делись находками, но не гонись за паром. Река важнее.',m:'fire'},
- {t:'Плотина не враг. Она учит воду копить и обтекать.',m:'earth'},
- {t:'Когда давят — стань глубже, а не твёрже.',m:'earth'},
- {t:'Осторожно: вода будит прошлое. Короткая подпитка — и в дерево.',m:'water'},
- {t:'Металл питает Воду, Вода питает Дерево. Завершённость — это опора.',m:'metal'},
- {t:'Заверши малый цикл. Зафиксируй находку. Источник пополнен.',m:'metal'},
- {t:'Твоя задача — не прийти первым. Твоя задача — увидеть путь, которого нет у других.',m:'wood'}
-];
-
-const DICT=[
- {t:'Главный полезный бог',en:'Useful God 用神',d:'Элемент, который восполняет недостающее в карте. Для слабой Ян Воды — Металл (Гэн Цзинь).'},
- {t:'Металл как Источник',en:'Metal as Source',d:'Металл порождает Воду, Вода порождает Дерево. Это не разрушитель, а опора: завершённость, границы, дыхание.'},
- {t:'Выход',en:'Output 食伤',d:'Дерево. То, что вы порождаете: творчество, поиск. Ваш главный поток.'},
- {t:'Слабая карта',en:'Weak Day Master',d:'Хозяин Дня слаб — нуждается в поддержке Ресурса (Металл для Воды) и Собратов (Вода).'},
- {t:'Сильная карта',en:'Strong Day Master',d:'Хозяин Дня силён — полезен Выход (Дерево для Воды), Деньги (Огонь), Власть (Земля).'},
- {t:'从儿格',en:'Follow Output 从儿格',d:'Специальная структура: Хозяин Дня настолько слаб, что карте выгоднее следовать за Выходом, а не сопротивляться.'},
- {t:'Истинное солнечное время',en:'True Solar Time',d:'Поправка на долготу и уравнение времени. Критична для точного определения часового столпа.'},
- {t:'Час Цзы',en:'Zi Hour 子时',d:'23:00–01:00. Три школы расходятся: ранний (сутки с 23:00), поздний (сутки с 00:00), полночь.'},
- {t:'Столп дня',en:'Day Pillar',d:'Ствол + ветвь текущего дня: погода на твоем лесу.'},
- {t:'Карма',en:'Karma',d:'Глубина рефлексии. Начисляется за честные записи, а не за "успех".'},
- {t:'Роли стихий',en:'Ten Gods 十神',d:'Роли элементов относительно Хозяина Дня: Выход, Деньги, Власть, Ресурс, Собрат.'}
-];
 
 const App={
  user:null,ex:null,
@@ -1417,36 +1222,65 @@ App.renderToday=function(){
   const now=new Date();
   const diff=Math.floor((now-new Date(2000,0,7))/86400000);
   const si=((diff%10)+10)%10, bi=((diff%12)+12)%12;
-  const s=STEMS[si], b=BRANCHES[bi];
+  const s=Bazi.STEMS[si], b=Bazi.BRANCHES[bi];
   document.getElementById('dow').textContent=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
-  document.getElementById('p-cn').textContent=s.cn+b.cn;
-  document.getElementById('p-ru').textContent=s.ru+' '+b.an;
-  document.getElementById('p-en').textContent=s.py+' '+b.anEn;
-  let html='<div class="line"><b>'+s.cn+' '+s.py+'</b> — '+s.elRu+', «'+s.meta+'». Для твоей карты это <b>'+s.tgRu+'</b>.</div>';
-  html+='<div class="line"><b>'+b.cn+'</b> — '+b.an+' ('+b.anEn+'), '+{wood:'Дерево',fire:'Огонь',earth:'Земля',metal:'Металл',water:'Вода'}[b.el]+'; «'+b.note+'». Скрыто: '+b.hid.join(', ')+'.</div>';
-  let rel=[];
-  NATAL.forEach(nb=>{
-    if(CLASH[b.cn]===nb) rel.push('столкновение с '+NATAL_NAMES[nb]+' — трясёт, держи русло');
-    if(COMB[b.cn]===nb) rel.push('слияние с '+NATAL_NAMES[nb]+' — течёт мягко');
-    if(b.cn===nb) rel.push('резонанс с '+NATAL_NAMES[nb]+' — привычный режим');
-  });
-  if(rel.length) html+='<div class="line">Связь с картой: '+rel.join('; ')+'.</div>';
-  const mode=MODES[s.el];
-  document.getElementById('advice-text').textContent=mode.advice;
+  document.getElementById('p-cn').textContent=s[0]+b[0];
+  document.getElementById('p-ru').textContent=s[1]+' '+b[1];
+  document.getElementById('p-en').textContent=s[0]+' '+b[1];
+  
+  let html='<div class="line"><b>'+s[0]+' '+s[0].toLowerCase()+'</b> — '+Bazi.ELEM_RU[s[2]]+', «'+(s[2]==='wood'?'дерево, растущее в небо':s[2]==='fire'?'солнце':s[2]==='earth'?'гора, скала':s[2]==='metal'?'топор, руда':'река, океан')+'».</div>';
+  html+='<div class="line"><b>'+b[0]+'</b> — '+b[1]+', '+Bazi.ELEM_RU[Bazi.BRANCH_EL[bi]]+'; «'+(bi===0?'вода, полночь':bi===1?'влажная земля':bi===2?'рассвет леса':bi===3?'чистое дерево':bi===4?'водохранилище':bi===5?'огонь, рождение металла':bi===6?'полдень':bi===7?'закат':bi===8?'источник воды':bi===9?'чистый металл':bi===10?'пепел':'большая вода')+'».</div>';
+  
+  if (currentChart) {
+      let rel=[];
+      NATAL.forEach(nb=>{
+        if(CLASH[b[0]]===nb) rel.push('столкновение с '+NATAL_NAMES[nb]+' — трясёт, держи русло');
+        if(COMB[b[0]]===nb) rel.push('слияние с '+NATAL_NAMES[nb]+' — течёт мягко');
+        if(b[0]===nb) rel.push('резонанс с '+NATAL_NAMES[nb]+' — привычный режим');
+      });
+      if(rel.length) html+='<div class="line">Связь с картой: '+rel.join('; ')+'.</div>';
+      
+      currentCtx = TEXTS.ctx(currentChart, si);
+      const role = TEXTS.ROLES[currentCtx.role];
+      document.getElementById('advice-text').textContent = role.advice(currentCtx);
+      document.getElementById('mode-badge').textContent = role.name;
+      
+      const quotesForRole = TEXTS.QUOTES.filter(q => q.role === currentCtx.role);
+      const q = quotesForRole[diff % quotesForRole.length] || TEXTS.QUOTES[0];
+      document.getElementById('quote-text').textContent = '«' + (typeof q.t === 'function' ? q.t(currentCtx) : q.t) + '»';
+      
+      updatePersonalRational(currentCtx);
+  } else {
+      document.getElementById('advice-text').textContent = 'Введите данные рождения, чтобы увидеть навигацию.';
+      document.getElementById('mode-badge').textContent = '—';
+      document.getElementById('quote-text').textContent = '«Поиск — это не подготовка к результату. Поиск — это и есть результат.»';
+  }
+  
   document.getElementById('p-desc').innerHTML=html;
-  document.getElementById('mode-badge').textContent=mode.emoji+' '+mode.name;
-  const q=QUOTES[diff%QUOTES.length];
-  document.getElementById('quote-text').textContent='«'+q.t+'»';
-  currentMode = s.el;
-  currentQuoteMode = s.el;
-  Ex.render(mode.mode);
+  Ex.render();
 };
+
+function updatePersonalRational(c) {
+    const personalDiv = document.getElementById('rat-personal');
+    if (!personalDiv) return;
+    let html = '<hr style="border:none;border-top:1px dashed var(--ink-faint);margin:15px 0">';
+    html += '<p><b>Ваша карта:</b> Хозяин Дня — <b>' + c.dmName + '</b>. ';
+    html += (c.strong ? 'Сильная' : 'Слабая') + ' карта. ';
+    html += 'Структура: ' + c.chart.structure + '. ';
+    html += 'Полезные стихии: <b>' + c.fav.map(e => TEXTS.EL[e].N).join(', ') + '</b>.</p>';
+    if (c.follow) {
+        html += '<p><b>Для вашей карты</b> (Следование за Выходом) главная формула — «Выход порождает Деньги». ' + c.OUT.N + ' питает ' + c.WEA.A + '. В жизни это творчество, которое выливается в результат.</p>';
+    } else if (c.resMain) {
+        html += '<p><b>Для вашей карты</b> главный полезный бог — ' + c.RES.N + '. ' + c.RES.N + ' порождает ' + c.DM.A + ', ' + c.DM.N + ' питает ' + c.OUT.A + '. Это опора, а не оковы.</p>';
+    }
+    html += '<p>Решение всегда за тобой. Карта лишь подсказывает: <b>сегодня восполни то, чего не хватает</b>.</p>';
+    personalDiv.innerHTML = html;
+}
 
 const Auth={
  login(){
   const n=document.getElementById('auth-name').value.trim()||'Исследователь';
   const p=document.getElementById('auth-phone').value.trim();
-  if(p.length<5){alert('Введите телефон');return;}
   App.user={name:n,phone:p,karma:0};
   localStorage.setItem('flow_user',JSON.stringify(App.user));
   localStorage.setItem('flow_birth',JSON.stringify({
@@ -1467,9 +1301,10 @@ const Auth={
 const Nav={go(s){show(s);if(s==='calendar')Cal.render();if(s==='archive')App.renderArchive();}};
 
 const Ex={
- last:JSON.parse(localStorage.getItem('flow_last')||'[]'),cur:'wood',
- pick(mode){
-  let pool=EX.filter(e=>e.mode===mode);
+ last:JSON.parse(localStorage.getItem('flow_last')||'[]'),
+ pick(){
+  if (!currentCtx) return [];
+  let pool=TEXTS.EX.filter(e=>e.role===currentCtx.role);
   let fresh=pool.filter(e=>!this.last.includes(e.id));
   if(fresh.length<3)fresh=pool;
   const sh=[...fresh].sort(()=>Math.random()-.5).slice(0,3);
@@ -1477,14 +1312,15 @@ const Ex={
   localStorage.setItem('flow_last',JSON.stringify(this.last));
   return sh;
  },
- render(mode){
-  this.cur=mode;
+ render(){
   const list=document.getElementById('exercise-list');
   list.innerHTML='';
-  this.pick(mode).forEach(e=>{
+  if (!currentCtx) { list.innerHTML = '<p style="color:var(--ink-soft);text-align:center;padding:20px">Введите данные рождения, чтобы увидеть практики.</p>'; return; }
+  this.pick().forEach(e=>{
    const d=document.createElement('div');
    d.className='ex';
-   d.innerHTML='<div class="t">'+e.ru+'<span class="en">'+e.en+'</span></div><div class="d">'+e.d+'</div><div class="m">'+e.dur+'</div>';
+   const text = TEXTS.exText(e, currentCtx);
+   d.innerHTML='<div class="t">'+e.ru+'<span class="en">'+e.en+'</span></div><div class="d">'+text+'</div><div class="m">'+e.dur+'</div>';
    d.onclick=()=>{
     document.querySelectorAll('.ex').forEach(x=>x.classList.remove('sel'));
     d.classList.add('sel');
@@ -1495,7 +1331,7 @@ const Ex={
    list.appendChild(d);
   });
  },
- shuffle(){this.render(this.cur);}
+ shuffle(){this.render();}
 };
 
 const Notes={
@@ -1526,11 +1362,12 @@ const Cal={
   for(let d=1;d<=dm;d++){
    const dt=new Date(now.getFullYear(),now.getMonth(),d);
    const diff=Math.floor((dt-new Date(2000,0,7))/86400000);
-   const s=STEMS[((diff%10)+10)%10],b=BRANCHES[((diff%12)+12)%12];
+   const si=((diff%10)+10)%10, bi=((diff%12)+12)%12;
+   const s=Bazi.STEMS[si],b=Bazi.BRANCHES[bi];
    const div=document.createElement('div');
-   div.className='cd '+s.el;
+   div.className='cd '+s[2];
    if(d===now.getDate())div.classList.add('today');
-   div.innerHTML='<div class="n">'+d+'</div><div class="p">'+s.cn+b.cn+'</div>';
+   div.innerHTML='<div class="n">'+d+'</div><div class="p">'+s[0]+b[0]+'</div>';
    g.appendChild(div);
   }
  }
@@ -1540,8 +1377,10 @@ const Dict={
  render(f){
   const l=document.getElementById('dict-list');
   l.innerHTML='';
+  const c = currentCtx || TEXTS.ctx();
+  const items = TEXTS.dict(c);
   const q=(f||'').toLowerCase();
-  DICT.filter(t=>!q||t.t.toLowerCase().includes(q)||t.en.toLowerCase().includes(q)).forEach(t=>{
+  items.filter(t=>!q||t.t.toLowerCase().includes(q)||t.en.toLowerCase().includes(q)).forEach(t=>{
    const d=document.createElement('div');
    d.className='item';
    d.innerHTML='<span class="term">'+t.t+'</span><span class="en2">'+t.en+'</span><div class="def">'+t.d+'</div>';
