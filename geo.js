@@ -2,6 +2,53 @@ const GEO = (function() {
 const CITIES = {
 "Москва": {lat:55.7558,lon:37.6173,tz:"Europe/Moscow",aliases:[],country:"Россия"},
 "Санкт-Петербург": {lat:59.9343,lon:30.3351,tz:"Europe/Moscow",aliases:["Ленинград","Петроград","Питер","СПб"],country:"Россия"},
+"Коломна": {lat:55.0925,lon:38.7706,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Серпухов": {lat:54.9157,lon:37.4111,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Дмитров": {lat:56.3464,lon:37.5194,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Клин": {lat:56.3306,lon:36.7286,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Егорьевск": {lat:55.3800,lon:39.0336,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Орехово-Зуево": {lat:55.8067,lon:38.9617,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Ногинск": {lat:55.8672,lon:38.4411,tz:"Europe/Moscow",aliases:["Богородск"],country:"Россия"},
+"Пушкино": {lat:56.0111,lon:37.8550,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Сергиев Посад": {lat:56.3000,lon:38.1333,tz:"Europe/Moscow",aliases:["Загорск"],country:"Россия"},
+"Одинцово": {lat:55.6794,lon:37.2811,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Красногорск": {lat:55.8333,lon:37.3333,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Долгопрудный": {lat:55.9333,lon:37.5167,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Реутов": {lat:55.7583,lon:37.8617,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Жуковский": {lat:55.5950,lon:38.1200,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Раменское": {lat:55.5667,lon:38.2333,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Щёлково": {lat:55.9167,lon:38.0333,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Фрязино": {lat:55.9600,lon:38.0500,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Ивантеевка": {lat:55.9700,lon:37.9200,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Зеленоград": {lat:55.9833,lon:37.1833,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Троицк": {lat:55.4833,lon:37.3000,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Чехов": {lat:55.1500,lon:37.4667,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Домодедово": {lat:55.4333,lon:37.7667,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Видное": {lat:55.5500,lon:37.7000,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Лыткарино": {lat:55.5833,lon:37.9000,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Дзержинский": {lat:55.6267,lon:37.8433,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Котельники": {lat:55.6667,lon:37.8667,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Лобня": {lat:56.0167,lon:37.4667,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Дубна": {lat:56.7333,lon:37.1667,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Кимры": {lat:56.8667,lon:37.3500,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Калязин": {lat:57.2500,lon:37.7833,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Углич": {lat:57.5272,lon:38.3175,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Переславль-Залесский": {lat:56.7333,lon:38.8500,tz:"Europe/Moscow",aliases:["Переславль"],country:"Россия"},
+"Ростов": {lat:57.1833,lon:39.4167,tz:"Europe/Moscow",aliases:["Ростов Великий"],country:"Россия"},
+"Суздаль": {lat:56.4272,lon:40.4522,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Муром": {lat:55.5750,lon:42.0500,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Ковров": {lat:56.3611,lon:41.3194,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Гусь-Хрустальный": {lat:55.6167,lon:40.6500,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Вязники": {lat:56.2500,lon:42.1667,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Александров": {lat:56.3944,lon:38.7167,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Киржач": {lat:56.1500,lon:38.8667,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Покров": {lat:55.9167,lon:39.1667,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Петушки": {lat:55.9333,lon:39.4500,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Собинка": {lat:56.0000,lon:39.8000,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Юрьев-Польский": {lat:56.5000,lon:39.6667,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Кольчугино": {lat:56.3333,lon:39.4000,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Струнино": {lat:56.3833,lon:38.5833,tz:"Europe/Moscow",aliases:[],country:"Россия"},
+"Карабаново": {lat:56.3167,lon:38.7000,tz:"Europe/Moscow",aliases:[],country:"Россия"},
 "Псков": {lat:57.8136,lon:28.3496,tz:"Europe/Moscow",aliases:[],country:"Россия"},
 "Новосибирск": {lat:55.0084,lon:82.9357,tz:"Asia/Novosibirsk",aliases:[],country:"Россия"},
 "Екатеринбург": {lat:56.8389,lon:60.6057,tz:"Asia/Yekaterinburg",aliases:["Свердловск"],country:"Россия"},
@@ -147,76 +194,99 @@ const CITIES = {
 "Калинковичи": {lat:52.1280,lon:29.3250,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
 "Осиповичи": {lat:53.3000,lon:28.6330,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
 "Вилейка": {lat:54.4900,lon:26.9170,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
-"Лунинец": {lat:52.2470,lon:26.8060,tz:"Europe/Minsk",aliases:[],country:"Беларусь"}
+"Лунинец": {lat:52.2470,lon:26.8060,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Марьина Горка": {lat:53.5167,lon:28.1500,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Столбцы": {lat:53.4333,lon:26.8000,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Дзержинск": {lat:53.7333,lon:27.1333,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Узда": {lat:53.4667,lon:27.8833,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Червень": {lat:53.6833,lon:28.4833,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Березино": {lat:53.8333,lon:29.4667,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Крупки": {lat:54.3167,lon:29.1000,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Лепель": {lat:54.8833,lon:28.7000,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Чашники": {lat:54.7500,lon:29.3667,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Сенно": {lat:54.4000,lon:29.7000,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Толочин": {lat:54.2833,lon:30.3000,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Дубровно": {lat:54.5667,lon:30.6833,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Городок": {lat:55.4500,lon:29.9833,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Лиозно": {lat:54.4333,lon:31.1000,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Миоры": {lat:55.6333,lon:27.7167,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Глубокое": {lat:55.1333,lon:27.5000,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Поставы": {lat:55.1167,lon:26.8500,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Докшицы": {lat:55.4667,lon:27.8000,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Ушачи": {lat:55.1000,lon:28.1833,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Шумилино": {lat:55.2167,lon:30.0500,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Бешенковичи": {lat:54.8333,lon:30.1833,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Россоны": {lat:55.9167,lon:28.0167,tz:"Europe/Minsk",aliases:[],country:"Беларусь"},
+"Верхнедвинск": {lat:55.8667,lon:27.9333,tz:"Europe/Minsk",aliases:[],country:"Беларусь"}
 };
 
 const _fmtCache = {};
 function _fmt(tz){
-  if(!_fmtCache[tz]){
-    _fmtCache[tz] = new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',
-      year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
-  }
-  return _fmtCache[tz];
+if(!_fmtCache[tz]){
+_fmtCache[tz] = new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',
+year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
+}
+return _fmtCache[tz];
 }
 
 function _offsetAtUtc(tz, utcMs){
-  const parts = {};
-  _fmt(tz).formatToParts(new Date(utcMs)).forEach(function(p){ parts[p.type] = p.value; });
-  let h = +parts.hour; if(h === 24) h = 0;
-  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, h, +parts.minute, +parts.second);
-  return Math.round((asUtc - Math.floor(utcMs/1000)*1000) / 60000);
+const parts = {};
+_fmt(tz).formatToParts(new Date(utcMs)).forEach(function(p){ parts[p.type] = p.value; });
+let h = +parts.hour; if(h === 24) h = 0;
+const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, h, +parts.minute, +parts.second);
+return Math.round((asUtc - Math.floor(utcMs/1000)*1000) / 60000);
 }
 
 const TZ_FALLBACK = {
-  "Europe/Moscow":3, "Europe/Minsk":3, "Europe/Simferopol":3, "Europe/Kirov":3, "Europe/Volgograd":3,
-  "Europe/Kaliningrad":2, "Europe/Samara":4, "Europe/Saratov":4, "Europe/Ulyanovsk":4, "Europe/Astrakhan":4,
-  "Asia/Yekaterinburg":5, "Asia/Omsk":6, "Asia/Novosibirsk":7, "Asia/Barnaul":7, "Asia/Tomsk":7, "Asia/Novokuznetsk":7,
-  "Asia/Krasnoyarsk":7, "Asia/Irkutsk":8, "Asia/Chita":9, "Asia/Yakutsk":9, "Asia/Vladivostok":10, "Asia/Sakhalin":11,
-  "Asia/Magadan":11, "Asia/Kamchatka":12, "Asia/Anadyr":12
+"Europe/Moscow":3, "Europe/Minsk":3, "Europe/Simferopol":3, "Europe/Kirov":3, "Europe/Volgograd":3,
+"Europe/Kaliningrad":2, "Europe/Samara":4, "Europe/Saratov":4, "Europe/Ulyanovsk":4, "Europe/Astrakhan":4,
+"Asia/Yekaterinburg":5, "Asia/Omsk":6, "Asia/Novosibirsk":7, "Asia/Barnaul":7, "Asia/Tomsk":7, "Asia/Novokuznetsk":7,
+"Asia/Krasnoyarsk":7, "Asia/Irkutsk":8, "Asia/Chita":9, "Asia/Yakutsk":9, "Asia/Vladivostok":10, "Asia/Sakhalin":11,
+"Asia/Magadan":11, "Asia/Kamchatka":12, "Asia/Anadyr":12
 };
 
 function getOffset(tz, year, month, day, hh, mm){
-  if(hh === undefined) hh = 12;
-  if(mm === undefined) mm = 0;
-  try{
-    const local = Date.UTC(year, month-1, day, hh, mm);
-    let o = _offsetAtUtc(tz, local);
-    let o2 = _offsetAtUtc(tz, local - o*60000);
-    if(o2 !== o){ o = o2; o2 = _offsetAtUtc(tz, local - o*60000); }
-    return o2 / 60;
-  }catch(e){
-    return (tz in TZ_FALLBACK) ? TZ_FALLBACK[tz] : 3;
-  }
+if(hh === undefined) hh = 12;
+if(mm === undefined) mm = 0;
+try{
+const local = Date.UTC(year, month-1, day, hh, mm);
+let o = _offsetAtUtc(tz, local);
+let o2 = _offsetAtUtc(tz, local - o*60000);
+if(o2 !== o){ o = o2; o2 = _offsetAtUtc(tz, local - o*60000); }
+return o2 / 60;
+}catch(e){
+return (tz in TZ_FALLBACK) ? TZ_FALLBACK[tz] : 3;
+}
 }
 
 function getAllCities(){
-  const r=[];
-  for(let n in CITIES){
-    const c=CITIES[n];
-    r.push({name:n, ...c, displayName:n+(c.country?' — '+c.country:'')});
-    if(c.aliases){
-      c.aliases.forEach(a=>r.push({name:a, realName:n, ...c, displayName:a+' → '+n}));
-    }
-  }
-  return r.sort((a,b)=>a.name.localeCompare(b.name));
+const r=[];
+for(let n in CITIES){
+const c=CITIES[n];
+r.push({name:n, ...c, displayName:n+(c.country?' — '+c.country:'')});
+if(c.aliases){
+c.aliases.forEach(a=>r.push({name:a, realName:n, ...c, displayName:a+' → '+n}));
+}
+}
+return r.sort((a,b)=>a.name.localeCompare(b.name));
 }
 
 function norm(t){ return String(t).toLowerCase().replace(/ё/g,'е').trim(); }
 
 function searchCities(query, limit){
-  limit = limit || 10;
-  const q = norm(query);
-  if(!q) return [];
-  const all = getAllCities();
-  const starts = all.filter(c => norm(c.name).startsWith(q));
-  if(starts.length >= limit) return starts.slice(0, limit);
-  const contains = all.filter(c => !starts.includes(c) && norm(c.name).includes(q));
-  return [...starts, ...contains].slice(0, limit);
+limit = limit || 10;
+const q = norm(query);
+if(!q) return [];
+const all = getAllCities();
+const starts = all.filter(c => norm(c.name).startsWith(q));
+if(starts.length >= limit) return starts.slice(0, limit);
+const contains = all.filter(c => !starts.includes(c) && norm(c.name).includes(q));
+return [...starts, ...contains].slice(0, limit);
 }
 
 function find(query){
-  const results = searchCities(query, 1);
-  return results.length ? results[0] : null;
+const results = searchCities(query, 1);
+return results.length ? results[0] : null;
 }
 
 return {CITIES, getOffset, getAllCities, searchCities, find};
