@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>流 · Поток — Ба-Цзы ежедневник</title>
+<title>Поток — Ба-Цзы ежедневник</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#a63a2b">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -50,7 +50,7 @@ body{
 .paper{position:relative;margin:-8px 10px;min-height:60vh}
 .paper::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(700px 300px at 15% 8%,rgba(140,100,40,.10),transparent 60%),radial-gradient(600px 400px at 85% 90%,rgba(110,70,25,.12),transparent 55%),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px),linear-gradient(180deg,var(--paper1),var(--paper2) 45%,var(--paper3));filter:url(#rough);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .inner{position:relative;z-index:1;padding:34px 30px 40px}
-.seal{position:absolute;top:20px;right:20px;z-index:2;width:52px;height:52px;border:3px solid var(--seal);border-radius:6px;color:var(--seal);display:grid;place-items:center;font-size:26px;transform:rotate(-7deg);opacity:.85;filter:url(#rough);background:var(--seal-soft)}
+.seal{position:absolute;top:20px;right:20px;z-index:2;width:52px;height:52px;border:3px solid var(--seal);border-radius:6px;color:var(--seal);display:grid;place-items:center;font-size:18px;transform:rotate(-7deg);opacity:.85;filter:url(#rough);background:var(--seal-soft);font-weight:700}
 .screen{display:none}.screen.active{display:block;animation:ink .5s ease}
 @keyframes ink{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
 .top{margin-bottom:6px}
@@ -186,7 +186,8 @@ body.dark .cd{background:rgba(0,0,0,.2)}
 .cd .p{font-family:'Noto Serif SC',serif}
 .cd.wood{background:rgba(90,140,70,.18)}.cd.fire{background:rgba(190,80,50,.16)}.cd.earth{background:rgba(150,115,60,.18)}.cd.metal{background:rgba(140,140,145,.16)}.cd.water{background:rgba(70,110,150,.16)}
 .cd.today{border:2px solid var(--seal)}
-.item{padding:16px 6px;border-bottom:1px dashed var(--ink-faint)}
+.item{padding:16px 6px;border-bottom:1px dashed var(--ink-faint);cursor:pointer;transition:background .2s}
+.item:hover{background:rgba(166,58,43,.05)}
 .item .term{font-weight:600;color:var(--seal);font-size:calc(var(--fs-body) + 1px)}
 .item .en2{color:var(--ink-soft);font-size:var(--fs-cap);margin-left:8px;font-style:italic}
 .item .def{margin-top:6px;line-height:1.7}
@@ -236,7 +237,7 @@ body.dark .rational-content{background:rgba(0,0,0,0.1)}
   body{padding:20px 8px 110px}
   .inner{padding:24px 18px 32px}
   .advice-card,.advice-card-quote{padding:18px 16px}
-  .seal{width:44px;height:44px;font-size:22px;top:14px;right:14px}
+  .seal{width:44px;height:44px;font-size:16px;top:14px;right:14px}
   .roll-btn{right:56px;font-size:10px;padding:4px 10px}
   .font-zoom{top:10px;right:10px}
   .font-zoom button{width:36px;height:36px;font-size:16px}
@@ -262,12 +263,12 @@ body.dark .rational-content{background:rgba(0,0,0,0.1)}
     <button class="roll-btn meaning" id="btn-meaning" onclick="toggleMeaning()">Смысл</button>
   </div>
   <div class="paper">
-    <div class="seal brush">流</div>
+    <div class="seal brush">Поток</div>
     <div class="inner">
 
       <section id="screen-auth" class="screen active">
         <div class="auth">
-          <h1 class="brush">流</h1>
+          <h1 class="brush">Поток</h1>
           <div class="sub">БА-ЦЗЫ ЕЖЕДНЕВНИК</div>
           <div class="form">
             <label>Имя</label><input id="auth-name" placeholder="Владислав">
@@ -278,7 +279,7 @@ body.dark .rational-content{background:rgba(0,0,0,0.1)}
               <label>Время по часам</label><input type="time" id="auth-birthtime" value="10:30">
               <label>Место рождения</label>
               <div style="position:relative">
-                <input type="text" id="auth-city" placeholder="Ленинград, Горький, Минск..." autocomplete="off">
+                <input type="text" id="auth-city" placeholder="Коломна, Ленинград, Минск..." autocomplete="off">
                 <div id="citySuggest"></div>
               </div>
               <div style="font-size:12px;color:var(--ink-soft);margin-top:5px" id="city-info">Выберите город из списка</div>
@@ -315,7 +316,7 @@ body.dark .rational-content{background:rgba(0,0,0,0.1)}
           <div class="inner-scroll" id="inner-quote"></div>
         </div>
 
-        <div class="rational-wrap" style="margin-top:26px;margin-bottom:26px">
+        <div style="margin-top:26px;margin-bottom:26px">
           <div class="rational-title" onclick="toggleRational()" id="rat-title">
             <span class="ico">⚖️</span> Рациональный взгляд
             <span class="arrow">▼</span>
@@ -365,7 +366,7 @@ body.dark .rational-content{background:rgba(0,0,0,0.1)}
         <div style="text-align:center">
           <div class="mode-badge" id="mode-badge" onclick="openScroll('mode')"></div>
         </div>
-        <div class="label">Практика дня <button class="dice brush" onclick="Ex.shuffle()" title="Перемешать">換</button></div>
+        <div class="label">Практика дня <button class="dice brush" onclick="Ex.shuffle()" title="Перемешать">🔄</button></div>
         <div class="ex-list" id="exercise-list"></div>
 
         <div class="divider"></div>
@@ -425,6 +426,14 @@ body.dark .rational-content{background:rgba(0,0,0,0.1)}
         <div class="label">Словарь <button class="icon-btn" onclick="Nav.go('home')">✕</button></div>
         <input type="text" id="dict-search" placeholder="Поиск термина..." oninput="Dict.search()">
         <div id="dict-list"></div>
+        <div id="dict-detail" style="display:none;margin-top:20px;padding:16px;border:1.5px solid var(--seal);border-radius:4px;background:linear-gradient(135deg,rgba(166,58,43,.04),rgba(166,58,43,.01));">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h4 id="dict-detail-title" style="margin:0;color:var(--seal);font-size:calc(var(--fs-body) + 2px);"></h4>
+            <button class="icon-btn" onclick="Dict.closeDetail()" style="font-size:18px;">✕</button>
+          </div>
+          <div id="dict-detail-en" style="font-size:12px;color:var(--ink-soft);font-style:italic;margin-bottom:12px;"></div>
+          <div id="dict-detail-desc" style="line-height:1.7;font-size:calc(var(--fs-body) - 1px);"></div>
+        </div>
       </section>
 
       <section id="screen-archive" class="screen">
@@ -464,10 +473,10 @@ body.dark .rational-content{background:rgba(0,0,0,0.1)}
 </div>
 
 <nav class="nav"><div class="nav-in">
-  <button class="nb active" data-s="home" onclick="Nav.go('home')"><span class="brush">今</span><span>Сегодня</span></button>
-  <button class="nb" data-s="calendar" onclick="Nav.go('calendar')"><span class="brush">曆</span><span>Календарь</span></button>
-  <button class="nb" data-s="dictionary" onclick="Nav.go('dictionary')"><span class="brush">文</span><span>Словарь</span></button>
-  <button class="nb" data-s="archive" onclick="Nav.go('archive')"><span class="brush">巻</span><span>Дневник</span></button>
+  <button class="nb active" data-s="home" onclick="Nav.go('home')"><span class="brush">📅</span><span>Сегодня</span></button>
+  <button class="nb" data-s="calendar" onclick="Nav.go('calendar')"><span class="brush">🗓</span><span>Календарь</span></button>
+  <button class="nb" data-s="dictionary" onclick="Nav.go('dictionary')"><span class="brush">📖</span><span>Словарь</span></button>
+  <button class="nb" data-s="archive" onclick="Nav.go('archive')"><span class="brush">📝</span><span>Дневник</span></button>
 </div></nav>
 
 <div class="toast" id="toast"></div>
@@ -541,7 +550,7 @@ function buildGodsContent(c) {
     let [s] = c.chart.pillars[k];
     if (!isNaN(s)) presentGods.add(Bazi.tenGod(c.chart.dm, s));
   });
-  let html = `<h4><span class="seal-mini">十</span>10 Богов вашей карты</h4>
+  let html = `<h4><span class="seal-mini">10</span>10 Богов вашей карты</h4>
     <p>«10 Богов» — это роли, которые играют стихии относительно вашего Хозяина Дня.</p>`;
   for (let cat = 0; cat < 5; cat++) {
     for (let same = 0; same <= 1; same++) {
@@ -560,7 +569,7 @@ function buildGodsContent(c) {
 
 function buildBalanceContent(c) {
   const bal = c.chart.balance;
-  let html = `<h4><span class="seal-mini">五</span>Силы карты · Баланс стихий</h4>
+  let html = `<h4><span class="seal-mini">5</span>Силы карты · Баланс стихий</h4>
     <p>Баланс показывает, сколько каждой стихии в вашей карте.</p>
     <h5>Ваш баланс</h5>
     <table><tr><th>Стихия</th><th>Доля</th><th>Интерпретация</th></tr>`;
@@ -587,11 +596,11 @@ function buildBalanceContent(c) {
 function buildMasterContent(c) {
   const dm = Bazi.STEMS[c.chart.dm];
   const descriptions = {
-    wood: {yang:'Ян Дерево (Цзя 甲) — высокое дерево, растущее в небо. Вы — стратег, видите дальнюю перспективу.',yin:'Инь Дерево (И 乙) — лоза, гибкая и адаптивная. Вы находите обходные пути там, где другие ломаются.'},
-    fire: {yang:'Ян Огонь (Бин 丙) — солнце, освещающее всё. Вы — лидер, вдохновитель.',yin:'Инь Огонь (Дин 丁) — лампада, огонь в очаге. Вы согреваете близких, ваш свет тихий, но тёплый.'},
-    earth: {yang:'Ян Земля (У 戊) — гора, скала. Вы — опора для других.',yin:'Инь Земля (Цзи 己) — возделанная почва. Вы питаете и выращиваете.'},
-    metal: {yang:'Ян Металл (Гэн 庚) — топор, необработанная руда. Вы режете лишнее.',yin:'Инь Металл (Синь 辛) — клинок, украшение. Вы точны, элегантны, цените красоту в деталях.'},
-    water: {yang:'Ян Вода (Жэнь 壬) — большая река, океан. Вы гибки, адаптивны, обтекаете препятствия.',yin:'Инь Вода (Гуй 癸) — роса, дождь. Вы проникаете везде, ваша сила — в мягкости.'}
+    wood: {yang:'Ян Дерево (Цзя) — высокое дерево, растущее в небо. Вы — стратег, видите дальнюю перспективу.',yin:'Инь Дерево (И) — лоза, гибкая и адаптивная. Вы находите обходные пути там, где другие ломаются.'},
+    fire: {yang:'Ян Огонь (Бин) — солнце, освещающее всё. Вы — лидер, вдохновитель.',yin:'Инь Огонь (Дин) — лампада, огонь в очаге. Вы согреваете близких, ваш свет тихий, но тёплый.'},
+    earth: {yang:'Ян Земля (У) — гора, скала. Вы — опора для других.',yin:'Инь Земля (Цзи) — возделанная почва. Вы питаете и выращиваете.'},
+    metal: {yang:'Ян Металл (Гэн) — топор, необработанная руда. Вы режете лишнее.',yin:'Инь Металл (Синь) — клинок, украшение. Вы точны, элегантны, цените красоту в деталях.'},
+    water: {yang:'Ян Вода (Жэнь) — большая река, океан. Вы гибки, адаптивны, обтекаете препятствия.',yin:'Инь Вода (Гуй) — роса, дождь. Вы проникаете везде, ваша сила — в мягкости.'}
   };
   const isYang = c.chart.dm % 2 === 0;
   const desc = descriptions[c.chart.dmEl][isYang ? 'yang' : 'yin'];
@@ -604,7 +613,7 @@ function buildMasterContent(c) {
       <h5>Полезные стихии: ${favText}</h5>
       <p>Это стихии, которые восполняют недостающее в вашей карте. Когда они приходят в день, месяц или год — вам легче, вы чувствуете поддержку.</p>`;
   }
-  return `<h4><span class="seal-mini">日</span>Хозяин Дня · ${dm[1]} (${TEXTS.EL[c.chart.dmEl].N})</h4>
+  return `<h4><span class="seal-mini">День</span>Хозяин Дня · ${dm[1]} (${TEXTS.EL[c.chart.dmEl].N})</h4>
     <p><b>Хозяин Дня</b> — это вы. Ствол дня рождения определяет вашу базовую природу, темперамент, способ взаимодействия с миром.</p>
     <h5>Ваша природа</h5>
     <p style="font-size:1.05em">${desc}</p>
@@ -616,7 +625,7 @@ function buildMasterContent(c) {
 function buildLuckContent(c) {
   if (!c.chart.luck) return '<p>Укажите пол в форме, чтобы рассчитать периоды удачи.</p>';
   const L = c.chart.luck;
-  let html = `<h4><span class="seal-mini">運</span>Периоды жизни · Да Юнь (大运)</h4>
+  let html = `<h4><span class="seal-mini">Удача</span>Периоды жизни · Да Юнь</h4>
     <p><b>Да Юнь</b> — это 10-летние периоды вашей жизни. <b>10-летние периоды удачи важнее годовых прогнозов.</b> Неблагоприятный 10-летний период, даже при благоприятном годе, трудно изменить; благоприятный 10-летний период — это «сезон», когда стоит действовать.</p>
     <p>Подобно смене времён года, Да Юнь определяет макросреду. Неблагоприятный период — это «зима», когда нужно накапливать силы; благоприятный — «весна», когда стоит действовать. Годовые прогнозы — это лишь «погода» внутри сезона и не могут изменить общую тенденцию.</p>
     <h5>Ваши параметры</h5>
@@ -676,7 +685,7 @@ function toggleFoundation() {
   }
 }
 
-const FOUNDATION_CONTENT = `<h4><span class="seal-mini">数</span>Астрофизика и Ба-Цзы</h4>
+const FOUNDATION_CONTENT = `<h4><span class="seal-mini">Число</span>Астрофизика и Ба-Цзы</h4>
   <p>Ба-Цзы — это не магия. Это <b>циклическая система</b>, основанная на наблюдении за положением Солнца.</p>
   <h5>1. Время рождения</h5>
   <p>Часы показывают <b>гражданское время</b> (UTC + смещение пояса). Но биологические ритмы зависят от <b>истинного солнечного времени</b>.</p>
@@ -684,13 +693,13 @@ const FOUNDATION_CONTENT = `<h4><span class="seal-mini">数</span>Астрофи
   <p>Уравнение времени — разница между средним и истинным солнечным временем. Диапазон: от −14.2 до +16.4 минут.</p>
   <h5>2. Положение Солнца</h5>
   <p>Долгота Солнца рассчитывается по формулам <b>Жана Меуса</b> ("Астрономические алгоритмы", 1991). Точность: СКО ≈ 2.3 минуты.</p>
-  <p>Год меняется при долготе Солнца 315° (立春). Месяц — каждые 30°. День — 60-дневный цикл. Час — 2-часовые интервалы.</p>
+  <p>Год меняется при долготе Солнца 315° (Личунь). Месяц — каждые 30°. День — 60-дневный цикл. Час — 2-часовые интервалы.</p>
   <h5>3. Почему это работает</h5>
   <p>Сезонные изменения влияют на фотопериод, температуру, геомагнитную активность. Ба-Цзы кодирует эти факторы в символическую систему.</p>
   <h5>4. Точность и ограничения</h5>
   <p>Приложение предупреждает о пограничных случаях (±10 минут от двухчасовки). Ба-Цзы — это <b>инструмент рефлексии</b>, а не точная наука.</p>`;
 
-// === ДВИЖОК БА-ЦЗЫ ===
+// === ДВИЖОК БА-ЦЗЫ (ИСПРАВЛЕННЫЙ) ===
 const Bazi = (function() {
     const STEMS = [["甲","Цзя","wood"],["乙","И","wood"],["丙","Бин","fire"],["丁","Дин","fire"],["戊","У","earth"],
                    ["己","Цзи","earth"],["庚","Гэн","metal"],["辛","Синь","metal"],["壬","Жэнь","water"],["癸","Гуй","water"]];
@@ -754,7 +763,9 @@ const Bazi = (function() {
         let pert = (0.00154 * Math.cos(r * (216.57 + 45037.5082 * t)) - 0.00200 * Math.cos(r * (312.69 + 32964.3577 * t))
                   + 0.00179 * Math.sin(r * (350.74 + 445267.1142 * t - 0.00144 * t * t)) + 0.00178 * Math.sin(r * (231.19 + 20.20 * t)));
         let om = r * (125.04 - 1934.136 * t);
-        return (280.46646 + 36000.76983 * t + 0.0003032 * t * t + c + pert - 0.00569 - 0.00478 * Math.sin(om)) % 360;
+        let lon = 280.46646 + 36000.76983 * t + 0.0003032 * t * t + c + pert - 0.00569 - 0.00478 * Math.sin(om);
+        // ИСПРАВЛЕНО: нормализация отрицательных значений
+        return ((lon % 360) + 360) % 360;
     }
 
     function eotMinutes(jd) {
@@ -767,10 +778,12 @@ const Bazi = (function() {
         let alpha = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)) / r;
         let dpsi = -0.00478 * Math.sin(om) - 0.00037 * Math.sin(r * (2 * l0));
         let e = l0 - 0.0057183 - alpha + dpsi * Math.cos(eps);
-        e = ((e + 180) % 360) - 180;
+        // ИСПРАВЛЕНО: нормализация угла для дат до 2000 года
+        e = ((e + 180) % 360 + 360) % 360 - 180;
         return 4 * e;
     }
 
+    // ИСПРАВЛЕНО: точный расчёт через Math.round
     function dayPillarFromDate(y, m, d) {
         const daysSinceZero = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2000, 0, 7)) / 86400000);
         const i = ((daysSinceZero % 60) + 60) % 60;
@@ -899,6 +912,7 @@ const Bazi = (function() {
         let resource = ELEMS[(e-1+5)%5];
         let brother = ELEMS[e];
         
+        // Детектор специальной структуры 从儿格 (Follow Output)
         let followOutput = (bal[resource] < 5) && (bal[brother] < 15) && (bal[output] > 35);
         let strong = (bal[ELEMS[e]] + bal[resource]) > 50;
         
@@ -1028,7 +1042,8 @@ function buildChart() {
     if (!selectedCity) return alert('Выберите город из списка');
 
     const [y, m, d] = dateVal.split('-').map(Number);
-    const offset = GEO.getOffset(selectedCity.tz, y, m, d);
+    const [hh, mm] = timeVal.split(':').map(Number);
+    const offset = GEO.getOffset(selectedCity.tz, y, m, d, hh, mm);
     if (typeof offset !== 'number' || isNaN(offset)) return alert('Не удалось определить часовой пояс');
 
     let chart;
@@ -1039,7 +1054,7 @@ function buildChart() {
     }
     currentChart = chart;
 
-    const [hh, mm] = timeVal.split(':').map(Number);
+    // Правильный расчёт сдвига по формуле из MODEL.md
     const eot = Bazi.eotMinutes(Bazi.jdOf(new Date(Date.UTC(y, m-1, d, hh - offset, mm))));
     const shiftMin = Math.round((selectedCity.lon/15 - offset) * 60 + eot);
 
@@ -1168,7 +1183,6 @@ function buildChart() {
     return chart;
 }
 
-// === ДАННЫЕ СВИТКА (теперь из texts.js) ===
 const CLASH={'子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳'};
 const COMB={'子':'丑','丑':'子','寅':'亥','亥':'寅','卯':'戌','戌':'卯','辰':'酉','酉':'辰','巳':'申','申':'巳','午':'未','未':'午'};
 const NATAL=['午','寅','寅','巳'];
@@ -1376,16 +1390,34 @@ const Cal={
 const Dict={
  render(f){
   const l=document.getElementById('dict-list');
+  const detail=document.getElementById('dict-detail');
+  if(detail) detail.style.display='none';
   l.innerHTML='';
-  const c = currentCtx || TEXTS.ctx();
-  const items = TEXTS.dict(c);
+  const items = TEXTS.DICT || [];
   const q=(f||'').toLowerCase();
   items.filter(t=>!q||t.t.toLowerCase().includes(q)||t.en.toLowerCase().includes(q)).forEach(t=>{
    const d=document.createElement('div');
    d.className='item';
-   d.innerHTML='<span class="term">'+t.t+'</span><span class="en2">'+t.en+'</span><div class="def">'+t.d+'</div>';
+   d.onclick=function(){Dict.showDetail(t);};
+   d.innerHTML='<span class="term">'+t.t+'</span><span class="en2">'+t.en+'</span><div class="def" style="font-size:11px;opacity:0.7;margin-top:4px;">нажмите, чтобы прочитать →</div>';
    l.appendChild(d);
   });
+ },
+ showDetail(t){
+  const detail=document.getElementById('dict-detail');
+  const title=document.getElementById('dict-detail-title');
+  const en=document.getElementById('dict-detail-en');
+  const desc=document.getElementById('dict-detail-desc');
+  if(!detail) return;
+  title.textContent=t.t;
+  en.textContent=t.en;
+  desc.textContent=t.d;
+  detail.style.display='block';
+  detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+ },
+ closeDetail(){
+  const detail=document.getElementById('dict-detail');
+  if(detail) detail.style.display='none';
  },
  search(){this.render(document.getElementById('dict-search').value);}
 };
